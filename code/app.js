@@ -117,6 +117,21 @@ function showNote(el){
 }
 function hideTip(){tip.classList.remove("show");tipFor=null}
 
+const FIGS={phases:{cap:"Modèle de résolution de problèmes en quatre phases : schéma repris du programme du cycle 2 (le même schéma figure au programme du cycle 3).",svg:`<svg viewBox="0 0 520 330" role="img" aria-labelledby="figt"><title id="figt">Modèle en quatre phases : problème verbal, comprendre, situation comprise, modéliser, modèle mathématique, calculer, résultat des calculs, répondre, réponse communiquée, régulation</title>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1f6fc0"/></marker></defs>
+<g font-size="14" text-anchor="middle">
+<rect x="195" y="8" width="130" height="54" rx="8" fill="#7030a0"/><text x="260" y="31" fill="#fff">Problème</text><text x="260" y="50" fill="#fff">verbal</text>
+<rect x="20" y="128" width="130" height="54" rx="8" fill="#1f6fc0"/><text x="85" y="151" fill="#fff">Situation</text><text x="85" y="170" fill="#fff">comprise</text>
+<rect x="340" y="128" width="130" height="54" rx="8" fill="#1a9a4f"/><text x="405" y="151" fill="#fff">Modèle</text><text x="405" y="170" fill="#fff">mathématique</text>
+<rect x="20" y="236" width="130" height="54" rx="8" fill="#1f6fc0"/><text x="85" y="259" fill="#fff">Réponse</text><text x="85" y="278" fill="#fff">communiquée</text>
+<rect x="340" y="236" width="130" height="54" rx="8" fill="#1a9a4f"/><text x="405" y="259" fill="#fff">Résultat</text><text x="405" y="278" fill="#fff">des calculs</text>
+</g>
+<g stroke="currentColor" stroke-width="2" fill="none"><path d="M235 66L110 124" marker-end="url(#ah)"/><path d="M152 155H336" marker-end="url(#ah)"/><path d="M405 184V232" marker-end="url(#ah)"/><path d="M338 263H154" marker-end="url(#ah)"/></g>
+<path d="M85 188V230" stroke="#1f6fc0" stroke-width="2" fill="none" marker-start="url(#ahb)" marker-end="url(#ahb)"/>
+<g font-size="13" fill="currentColor"><text x="160" y="86" transform="rotate(-25 160 86)" text-anchor="middle">Comprendre</text><text x="244" y="146" text-anchor="middle">Modéliser</text><text x="413" y="212">Calculer</text><text x="246" y="254" text-anchor="middle">Répondre</text><text x="93" y="213" fill="#1f6fc0">Régulation</text></g>
+<g fill="none" stroke-width="1.5"><path d="M24 298q0 6 6 6h49l6 6l6-6h49q6 0 6-6" stroke="#1f6fc0"/><path d="M344 298q0 6 6 6h49l6 6l6-6h49q6 0 6-6" stroke="#1a9a4f"/></g>
+<g font-size="13" text-anchor="middle"><text x="85" y="326" fill="#1f6fc0">Monde réel</text><text x="405" y="326" fill="#1a9a4f">Domaine des mathématiques</text></g>
+</svg>`}};
 /* ---------- étape 3 : le panneau de détail ---------- */
 function box(title,arr,fmt,cls,c){
  const all=arr||[],shown=c==null?all:all.filter(it=>tagsOf(it).includes(c));
@@ -162,6 +177,7 @@ function renderDrawer(){
  }else if(!body&&!rv.length)body=`<p class="empty">Rien d’explicite dans les documents pour cette année${c!=null?" et cette "+WORD:""}.</p>`;
  if(c!=null&&hidden)body+=`<p class="more"><button type="button" id="unfilt2">${hidden} autre${hidden>1?"s":""} élément${hidden>1?"s":""} de l’année ne concerne${hidden>1?"nt":""} pas cette ${WORD} · tout voir</button></p>`;
  if(!seen("astuce"))body=`<p class="astuce"><span>Astuce : <kbd>←</kbd> <kbd>→</kbd> pour changer d’année, <kbd>Échap</kbd> pour fermer, bouton ${ic("maximize")} pour le plein écran.</span><button type="button" id="astok" aria-label="Masquer l’astuce">×</button></p>`+body;
+ if(x.fig&&FIGS[x.fig]&&c==null){const F=FIGS[x.fig];body=`<figure class="dfig">${F.svg}<figcaption>${esc(F.cap)} ${srcLink(i<6?"P2":"P3")}</figcaption></figure>`+body}
  if(rv.length)body=rv.map(([nid,t])=>`<p class="renvoi"><span>Voir aussi</span>${ic("chevron-right")}<button type="button" class="linkbtn" data-goto="${nid}" data-l="${i}">${esc(t)}</button></p>`).join("")+body;
  $("#dbody").innerHTML=body;
  const has={o:x.o,a:x.a,m:x.m,e:x.e,v:(x.v||[]).concat(c==null?(x.p||[]).map(t=>[txt(t),[]]):[])};
