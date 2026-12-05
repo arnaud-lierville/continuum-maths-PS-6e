@@ -165,7 +165,7 @@ function renderDrawer(){
  let any=false;
  document.querySelectorAll(".tog").forEach(t=>{const k=t.dataset.k,arr=has[k]||[],n=c==null?arr.length:arr.filter(it=>tagsOf(it).includes(c)).length;t.hidden=!n;if(n)any=true;t.setAttribute("aria-pressed",S[k])});
  $("#tools").hidden=!any;
- const cy=i<3?1:i<6?2:3;$("#edu").innerHTML=`<a href="${EDUSCOL[cy]}" target="_blank" rel="noopener">Textes et ressources du cycle ${cy} sur éduscol <span aria-hidden="true">↗</span></a>`;
+ const cy=i<3?1:i<6?2:3;$("#edu").innerHTML=`<button type="button" class="linkbtn" data-sources="${cy}">${ic("book-open")}Sources du cycle ${cy}</button>`;
  const pv=$("#prev"),nx=$("#next");
  pv.disabled=i===0;nx.disabled=i===LAST;
  pv.innerHTML=i?`<small>${ic("chevron-left")}${esc(LEVELS[i-1])}</small>${esc(n.L[i-1].t)}`:"";
@@ -235,7 +235,9 @@ document.addEventListener("click",ev=>{
  if(ev.target.closest("#close")){const l=st.l;go({l:null,c:null,hl:""});const b=document.querySelector(`#map .lvl[data-col="${l}"]`);if(b)b.focus({preventScroll:true});return}
  if(ev.target.closest("#change")){document.body.classList.toggle("pick-open");apply();if(document.body.classList.contains("pick-open"))$("#q").focus();return}
  if(ev.target.closest("#home")){goHome();return}
- if(ev.target.closest("[data-help]")){openHelp();return}
+ if(ev.target.closest("[data-help]")){if($("#sources").open)$("#sources").close();openHelp();return}
+ const sb=ev.target.closest("[data-sources]");if(sb){if($("#help").open)$("#help").close();openSources(+sb.dataset.sources||0);return}
+ if(ev.target.closest("[data-closesources]")){$("#sources").close();return}
  if(ev.target.closest("[data-closehelp]")){$("#help").close();return}
  if(ev.target.closest("[data-tour]")){seenWelcome();if($("#help").open)$("#help").close();startTour();return}
  if(ev.target.closest("#nothanks")){seenWelcome();return}
@@ -247,14 +249,51 @@ document.addEventListener("focusin",ev=>{if(T.on)return;const nt=ev.target.close
 addEventListener("scroll",()=>{if(!T.on)hideTip()},true);
 document.addEventListener("keydown",ev=>{
  if(T.on){if(ev.key==="Escape"){endTour();ev.preventDefault()}else if(ev.key==="ArrowRight"&&!ev.target.matches("button")){stepTour(1)}else if(ev.key==="ArrowLeft"&&!ev.target.matches("button")){stepTour(-1)}return}
- if($("#help").open)return;
+ if($("#help").open||$("#sources").open)return;
  if(ev.key==="Escape"){if(tipFor){hideTip();return}if(st.l!=null&&st.full){$("#full").click();return}if(st.l!=null){$("#close").click();return}if(document.body.classList.contains("pick-open")&&st.n){document.body.classList.remove("pick-open");apply()}return}
  if(ev.target.matches("input"))return;
  if(st.l!=null&&ev.target.closest("#drawer")){if(ev.key==="ArrowLeft"&&st.l>0)go({l:st.l-1});if(ev.key==="ArrowRight"&&st.l<LAST)go({l:st.l+1})}
 });
 $("#q").addEventListener("input",e=>search(e.target.value));
-const src=document.querySelector(".src");if(src)src.addEventListener("toggle",()=>{if(src.open){src.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});src.querySelector("summary").focus({preventScroll:true})}});
-addEventListener("hashchange",()=>{const a=st.n;if(fromHash()){if(a!==st.n)renderNotion();apply()}});
+
+addEventListener("hashchange",()=>{if(location.hash==="#sources"){openSources(0);return}const a=st.n;if(fromHash()){if(a!==st.n)renderNotion();apply()}});
+
+/* ---------- fenêtre Sources ---------- */
+function renderSources(){
+ const S=SOURCES_DOCS,ext=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t} <span aria-hidden="true">↗</span></a>`;
+ const old=d=>`<span class="sold">antérieur aux programmes en vigueur</span>`;
+ $("#srcbody").innerHTML=`
+ <section class="hsec"><h3>Programmes en vigueur</h3>
+  <div class="sprog">${S.cycles.map(c=>`<article class="stile" id="src-c${c.c}" tabindex="-1">
+   <p class="scyc"><b>${c.nom}</b><span>${esc(c.niveaux)}</span></p>
+   <p class="stit">${esc(c.prog.titre)}</p>
+   <p class="sbo">${esc(c.prog.bo)}</p>
+   ${c.prog.ref?`<p class="sref">${esc(c.prog.ref)}</p>`:`<p class="sref">&nbsp;</p>`}
+   <p class="svig"><span>En vigueur</span>${esc(c.prog.vig)}</p>
+   <p class="slnk">${ext(c.url,"Textes et ressources sur éduscol")}</p>
+  </article>`).join("")}</div>
+ </section>
+ <section class="hsec"><h3>Livrets d’accompagnement</h3>
+  <div class="sliv">${S.cycles.map(c=>`<div class="scol" data-c="${c.c}"><p class="scyc"><b>${c.nom}</b></p><ul>${c.docs.map(d=>`<li><span>${esc(d.titre.replace("Livret d’accompagnement ",""))}</span><em>${esc(d.date.replace("Version d","").replace(/^e /,"").replace(/^’/,""))}</em></li>`).join("")}</ul></div>`).join("")}</div>
+ </section>
+ <section class="hsec"><h3>Autres documents</h3>
+  <table class="stab"><tbody>${S.autres.map(d=>`<tr><td>${esc(d.titre)}</td><td>${esc(d.date)}</td><td>${d.k[0]==="G"?old(d):""}</td></tr>`).join("")}</tbody></table>
+ </section>
+ <section class="hsec hlast"><h3>Comment les dates sont établies</h3>
+  <ul class="hnotes"><li><b>Programmes</b> : date de l’arrêté et du Bulletin officiel ; rentrées d’application d’après le calendrier de mise en œuvre.</li>
+  <li><b>Livrets et guides</b> : date de la version du fichier utilisé (le document lui-même n’est pas daté). Une nouvelle version publiée sur éduscol peut modifier un exemple.</li></ul>
+ </section>`;
+}
+function openSources(c){
+ hideTip();renderSources();const d=$("#sources");if(!d.open)d.showModal();
+ try{history.replaceState(null,"","#sources")}catch(e){}
+ const t=c?document.getElementById("src-c"+c):null;
+ document.querySelectorAll("#sources .on").forEach(e=>e.classList.remove("on"));
+ if(t){t.classList.add("on");document.querySelector(`#sources .scol[data-c="${c}"]`)?.classList.add("on");t.scrollIntoView({block:"nearest"});t.focus({preventScroll:true})}
+ else d.querySelector(".close").focus();
+}
+$("#sources").addEventListener("close",()=>{setHash()});
+$("#sources").addEventListener("click",e=>{if(e.target===$("#sources"))$("#sources").close()});
 
 /* ---------- aide, bandeau, visite guidée ---------- */
 const seen=k=>{try{return localStorage.getItem("cont-ps6-"+k)==="1"}catch(e){return true}};
@@ -273,7 +312,8 @@ const STEPS=[
  {sel:".sum[data-sum='4']",t:"En bref",x:"Survolez le titre d’une année pour lire sa synthèse. Sur tablette, un premier toucher l’affiche, un second ouvre le détail.",set:()=>{tourNotion(null,null);requestAnimationFrame(()=>{const e=document.querySelector(".sum[data-sum='4']");if(e)showTip(e)})},tip:true,right:true},
  {sel:".cell[data-row='6'][data-col='4']",t:"Une case = une entrée, une année",x:"Cliquer sur une case ouvre le détail de cette entrée pour cette année-là : ici « Rang et nombres ordinaux » en CE1. Cliquer sur le nom de l’année ouvre tout le contenu de l’année.",set:()=>{tourNotion(null,null)}},
  {sel:"#drawer",t:"Le détail, filtré",x:"Seuls les objectifs, exemples et points de vigilance de l’entrée choisie sont affichés ; « Tout voir pour l’année » retire le filtre. Les pastilles « Afficher » masquent ou montrent une rubrique : ici « Objectifs » est active, « Exemples » est barrée, donc masquée ; un clic la réaffiche.",set:()=>{tourNotion(4,6,{e:false})},side:true},
- {sel:"#full",t:"Projeter et partager",x:"Le bouton plein écran agrandit le détail pour une projection ; ← → changent d’année, Échap revient en arrière. L’adresse de la page garde ce que vous regardez : copiez-la pour partager. Le bouton « Aide », en haut à droite, rouvre l’aide à tout moment.",set:()=>{tourNotion(4,6,{e:false})}}
+ {sel:"#full",t:"Projeter et partager",x:"Le bouton plein écran agrandit le détail pour une projection ; ← → changent d’année, Échap revient en arrière. L’adresse de la page garde ce que vous regardez : copiez-la pour partager. Le bouton « Aide », en haut à droite, rouvre l’aide à tout moment.",set:()=>{tourNotion(4,6,{e:false})}},
+ {sel:"#bar [data-sources]",t:"Les sources et leurs dates",x:"Le bouton « Sources » présente les textes utilisés, cycle par cycle : programmes avec leur Bulletin officiel et leur rentrée d’application, livrets et guides avec la date de leur version. Dans le détail d’une année, le lien « Sources du cycle » y mène directement.",set:()=>{tourNotion(null,null)}}
 ];
 function tourHome(){if(st.n||st.l!=null){st.n=null;st.l=null;st.c=null;st.hl="";apply()}$("#q").value="";$("#results").innerHTML="";renderPicker(null);document.body.classList.remove("pick-open")}
 function tourNotion(l,c,show){st.full=false;st.show=Object.assign({o:true,a:true,m:true,e:true,v:true},show||{});if(st.n!=="entiers"){st.n="entiers";st.l=null;st.c=null;renderNotion()}st.l=l;st.c=c;st.hl="";document.body.classList.remove("pick-open");apply()}
@@ -322,8 +362,10 @@ $("#tskip").addEventListener("click",endTour);
 addEventListener("resize",()=>{if(T.on)placeStep()});
 addEventListener("scroll",()=>{if(T.on)placeStep()},true);
 $("#tpop").addEventListener("keydown",e=>{if(e.key!=="Tab")return;const f=[...$("#tpop").querySelectorAll("button:not(:disabled)")];const a=f.indexOf(document.activeElement);if(e.shiftKey&&a<=0){f[f.length-1].focus();e.preventDefault()}else if(!e.shiftKey&&a===f.length-1){f[0].focus();e.preventDefault()}});
+const H0=location.hash;
 renderPicker(null);
 const deep=fromHash();if(deep)renderNotion();
 apply();
-if(!seen("welcome")&&!deep)$("#welcome").hidden=false;
+if(H0==="#sources")openSources(0);
+else if(!seen("welcome")&&!deep)$("#welcome").hidden=false;
 }

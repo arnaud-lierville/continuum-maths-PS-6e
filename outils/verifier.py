@@ -28,13 +28,19 @@ def corpus():
     return ' '.join(parts)
 def charger():
     fs=[os.path.join(R,'contenu','_communs.js')]+sorted(f for f in glob.glob(os.path.join(R,'contenu','*.js')) if not os.path.basename(f).startswith('_'))
-    js='\n'.join(open(f,encoding='utf-8').read() for f in fs)+'\nconsole.log(JSON.stringify({LEVELS,SOURCES,NOTIONS}))'
+    js='\n'.join(open(f,encoding='utf-8').read() for f in fs)+'\nconsole.log(JSON.stringify({LEVELS,SOURCES,NOTIONS,SOURCES_DOCS}))'
     r=subprocess.run(['node','-e',js],capture_output=True,text=True)
     if r.returncode: sys.exit("Erreur de syntaxe dans contenu/ :\n"+r.stderr[-1500:])
     return json.loads(r.stdout)
 RUB={'o':'Objectif','a':'À mémoriser','m':'Matériel','e':'Exemple','v':'Vigilance','p':'Culture'}
 def main():
     D=charger(); LV=D['LEVELS']; src=corpus(); pb=[]; rapport='--rapport' in sys.argv
+    docs=[c['prog'] for c in D['SOURCES_DOCS']['cycles']]+[d for c in D['SOURCES_DOCS']['cycles'] for d in c['docs']]+D['SOURCES_DOCS']['autres']
+    for d in docs:
+        p=os.path.join(R,'sources',d['fichier'])
+        if not os.path.exists(p): print(f"Attention : fichier absent dans sources/ : {d['fichier']}"); continue
+        h=hashlib.sha256(open(p,'rb').read()).hexdigest()[:16]
+        if h!=d['sha']: print(f"Attention : {d['titre']} a changé (empreinte {h} au lieu de {d['sha']}). Mettez à jour sa date et son empreinte dans contenu/_communs.js.")
     for n in D['NOTIONS']:
         nid=n['id']; nf=len(n['f']); ok=ex=da=0; lignes=[]
         if len(n['L'])!=len(LV): pb.append(f"{nid} : {len(n['L'])} niveaux au lieu de {len(LV)}")

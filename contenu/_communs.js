@@ -19,3 +19,36 @@ const DOMAINS=[
 /* Notions prévues, pas encore rédigées */
 const PLANNED=[["nc","Calcul mental et faits numériques"],["nc","Les quatre opérations"],["nc","Fractions"],["nc","Nombres décimaux"],["rp","Problèmes additifs, multiplicatifs, de partage"],["gm","Longueurs, masses, contenances"],["gm","Monnaie"],["gm","Temps et durées"],["eg","Solides et figures planes"],["eg","Repérage dans l’espace"],["ma","Motifs organisés et pensée algébrique"],["ma","Proportionnalité"],["ma","Données"],["pi","Programmation de déplacements"]];
 const NOTIONS=[];
+
+/* Sources : références, dates et rentrées d'application (fenêtre « Sources »).
+   Programmes : date du texte officiel. Livrets et guides : date de la version du fichier (métadonnées du PDF).
+   fichier + empreinte (SHA-256, 16 caractères) : contrôlés par outils/verifier.py */
+const SOURCES_DOCS={
+ cycles:[
+  {c:1,nom:"Cycle 1",niveaux:"Maternelle : avant 4 ans, dès 4 ans, dès 5 ans",url:"https://eduscol.education.gouv.fr/4674/acquerir-les-premiers-outils-mathematiques-cycle-1",
+   prog:{k:"P1",titre:"Programme d’enseignement pour l’acquisition des premiers outils mathématiques du cycle 1",ref:"Arrêté du 22 octobre 2024",bo:"BOENJS du 31 octobre 2024",vig:"Rentrée 2025",fichier:"Annexe 2 – Programme d’enseignement pour l’acquisition des premiers outils mathématiques du cycle 1-403815.pdf",sha:"d1473025200ad2f5"},
+   docs:[
+    {k:"L3",titre:"Livret d’accompagnement « avant 4 ans »",date:"Version de janvier 2026",fichier:"2025livretaccompagnementmathavant4ans-111939.pdf",sha:"cde97e6da7de36a0"},
+    {k:"L4",titre:"Livret d’accompagnement « à partir de 4 ans »",date:"Version de juillet 2025",fichier:"2025livretaccompagnementmathapartirde4anspdf-112368.pdf",sha:"8ff585ea7c7f2d6d"},
+    {k:"L5",titre:"Livret d’accompagnement « à partir de 5 ans »",date:"Version de novembre 2025",fichier:"2025livretaccompagnementmathapartirde5anspdf-123112.pdf",sha:"8ee67837e60fd085"}]},
+  {c:2,nom:"Cycle 2",niveaux:"CP, CE1, CE2",url:"https://eduscol.education.gouv.fr/4746/ressources-d-accompagnement-du-programme-de-mathematiques-au-cycle-2",
+   prog:{k:"P2",titre:"Programme de mathématiques du cycle 2",ref:"Arrêté du 22 octobre 2024",bo:"BOENJS du 31 octobre 2024",vig:"Rentrée 2025 : CP, CE1, CE2",fichier:"Annexe 4 – Programme de mathématiques du cycle 2-403821.pdf",sha:"0fe8dfba39f78215"},
+   docs:[
+    {k:"LCP",titre:"Livret d’accompagnement CP",date:"Version de juillet 2025",fichier:"2025livretaccompagnementmathcppdf-111984.pdf",sha:"ad5d669451653232"},
+    {k:"LCE1",titre:"Livret d’accompagnement CE1",date:"Version d’octobre 2025",fichier:"2025livretaccompagnementmathce1pdf-116325.pdf",sha:"150f0724bc2cfcce"},
+    {k:"LCE2",titre:"Livret d’accompagnement CE2",date:"Version de novembre 2025",fichier:"2025livretaccompagnementmathce2pdf-122974.pdf",sha:"711e6512c1100728"}]},
+  {c:3,nom:"Cycle 3",niveaux:"CM1, CM2, 6e",url:"https://eduscol.education.gouv.fr/5712/ressources-d-accompagnement-du-programme-de-mathematiques-au-cycle-3",
+   prog:{k:"P3",titre:"Programme de mathématiques du cycle 3",ref:"",bo:"BOENJS du 17 avril 2025",vig:"Rentrée 2025 : CM1, 6e · rentrée 2026 : CM2",fichier:"programme-de-math-matiques-pour-le-cycle-3-439827.pdf",sha:"f3f79a75ca8be7f5"},
+   docs:[
+    {k:"LCM1",titre:"Livret d’accompagnement CM1",date:"Version de septembre 2026",fichier:"2026livretaccompagnementmathematiquescm1-129268.pdf",sha:"d25d524b3efc31bb"},
+    {k:"LCM2",titre:"Livret d’accompagnement CM2",date:"Version d’août 2026",fichier:"2026-livret-accompagnement-mathematiques-cm2-128556.pdf",sha:"49c42efad4c6117a"},
+    {k:"L6",titre:"Livret d’accompagnement 6e",date:"Version d’avril 2026",fichier:"2026livretaccompagnementmaths6e-pdf-126656.pdf",sha:"c85a956238666921"}]}
+ ],
+ autres:[
+  {k:"GM",titre:"Guide « La construction du nombre à l’école maternelle »",date:"Version de septembre 2023",fichier:"guide-pour-enseigner-la-construction-du-nombre-l-ecole-maternelle-100773.pdf",sha:"540ae1740c9ded13"},
+  {k:"GCP",titre:"Guide « Pour enseigner les nombres, le calcul et la résolution de problèmes au CP »",date:"Version de septembre 2021",fichier:"guide-pour-enseigner-les-nombres-le-calcul-et-la-resolution-de-problemes-au-cp-68664.pdf",sha:"f2722f2db4f859a5"},
+  {k:"GCM",titre:"Guide « La résolution de problèmes mathématiques au cours moyen »",date:"Version de janvier 2022",fichier:"guide-resolution-de-problemes-cours-moyen-90990.pdf",sha:"e2d0649aab79bca3"},
+  {k:"GCOL",titre:"Guide « La résolution de problèmes mathématiques au collège »",date:"Version de janvier 2022",fichier:"guide-resolution-de-problemes-mathematiques-au-college-73914.pdf",sha:"d9832953fcfde74a"},
+  {k:"CAL",titre:"Calendrier de mise en œuvre des nouveaux programmes",date:"Document de juillet 2026",fichier:"calendriernouveauxprogrammes-129025.pdf",sha:"cdbefc6818f58933"}
+ ]
+};

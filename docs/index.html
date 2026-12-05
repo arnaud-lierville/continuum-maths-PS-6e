@@ -355,16 +355,54 @@ body.d-open .bartools .lbl{position:absolute;width:1px;height:1px;overflow:hidde
 .hlast{padding-bottom:24px}
 .hmk .da,.hmk .lp{cursor:default}
 .hleg i.lg{height:18px;margin-bottom:8px}
+/* fenêtre Sources */
+.srcdlg{width:min(1000px,94vw)}
+.sprog{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;align-items:stretch}
+.stile{background:var(--panel);border-radius:14px;padding:16px 16px 14px;display:flex;flex-direction:column;gap:6px;border:2px solid transparent;outline:none}
+.stile.on{border-color:var(--c)}
+.scyc{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:0 0 2px}
+.scyc b{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--c)}
+.scyc span{font-size:12px;color:var(--soft)}
+.stit{font-size:14px;line-height:1.35;color:var(--soft);min-height:2.7em;margin:0}
+.sbo{font-size:18px;font-weight:700;line-height:1.25;margin:4px 0 0}
+.sref{font-size:13px;color:var(--soft);margin:0}
+.svig{font-size:14px;margin:6px 0 0;padding-top:8px;border-top:1px solid var(--line)}
+.svig span{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--soft)}
+.slnk{margin-top:auto!important;padding-top:10px;font-size:13px}
+.slnk a,.stab a{color:var(--c);text-underline-offset:3px}
+.sliv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.scol{border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.scol.on{border-color:var(--c)}
+.scol ul{list-style:none;margin:8px 0 0;padding:0}
+.scol li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid var(--line);font-size:14px}
+.scol li:first-child{border-top:0}
+.scol li em{font-style:normal;color:var(--soft);white-space:nowrap}
+.stab{width:100%;border-collapse:collapse;font-size:14px}
+.stab td{padding:9px 10px;border-top:1px solid var(--line);vertical-align:top}
+.stab tr:first-child td{border-top:0}
+.stab td:nth-child(2){white-space:nowrap;color:var(--soft)}
+.stab td:last-child{text-align:right}
+.sold{display:inline-block;font-size:11px;color:var(--soft);border:1px dashed var(--line);border-radius:999px;padding:1px 8px;white-space:nowrap}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:8px 24px;flex-wrap:wrap;font-size:13px;color:var(--soft)}
+.foot p{margin:0;display:flex;gap:18px;flex-wrap:wrap}
+.linkbtn{display:inline-flex;align-items:center;gap:6px}
+.edu .linkbtn{font-size:14px}
+@media(max-width:600px){.stab td:nth-child(2){white-space:normal}.stab td:last-child{display:none}}
+.scyc span{display:block;width:100%}
+.stit{min-height:4.1em}
+.scol.on,.stile.on{background:var(--panel)}
+.scol.on{background:none}
+@media(max-width:600px){.stit{min-height:0}}
 
 </style>
 </head>
 <body class="s1">
 <div class="bar" id="bar"><div class="wrap">
  <p class="crumbbar" id="crumbbar"></p>
- <div class="bartools"><button type="button" data-tour title="Visite guidée"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h8.5a1 1 0 0 1 0 7h-11a1 1 0 0 0 0 7H15" /> <circle cx="18" cy="19" r="3" /> <circle cx="6" cy="5" r="3" /></svg><span class="lbl">Visite guidée</span></button><button type="button" data-help title="Aide"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5" /> <path d="M12 17h.01" /></svg><span class="lbl">Aide</span></button><button type="button" id="change" aria-expanded="false" title="Changer de notion ou chercher"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></svg><span class="lbl">Changer de notion</span></button><button type="button" id="home" title="Accueil"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg><span class="lbl">Accueil</span></button></div>
+ <div class="bartools"><button type="button" data-tour title="Visite guidée"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h8.5a1 1 0 0 1 0 7h-11a1 1 0 0 0 0 7H15" /> <circle cx="18" cy="19" r="3" /> <circle cx="6" cy="5" r="3" /></svg><span class="lbl">Visite guidée</span></button><button type="button" data-help title="Aide"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5" /> <path d="M12 17h.01" /></svg><span class="lbl">Aide</span></button><button type="button" data-sources title="Sources et dates des textes"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></svg><span class="lbl">Sources</span></button><button type="button" id="change" aria-expanded="false" title="Changer de notion ou chercher"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></svg><span class="lbl">Changer de notion</span></button><button type="button" id="home" title="Accueil"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg><span class="lbl">Accueil</span></button></div>
 </div></div>
 <header class="band top" id="top"><div class="wrap">
- <div class="topact"><button type="button" data-tour><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h8.5a1 1 0 0 1 0 7h-11a1 1 0 0 0 0 7H15" /> <circle cx="18" cy="19" r="3" /> <circle cx="6" cy="5" r="3" /></svg>Visite guidée</button><button type="button" data-help><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5" /> <path d="M12 17h.01" /></svg>Aide</button></div>
+ <div class="topact"><button type="button" data-tour><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h8.5a1 1 0 0 1 0 7h-11a1 1 0 0 0 0 7H15" /> <circle cx="18" cy="19" r="3" /> <circle cx="6" cy="5" r="3" /></svg>Visite guidée</button><button type="button" data-help><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5" /> <path d="M12 17h.01" /></svg>Aide</button><button type="button" data-sources><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></svg>Sources</button></div>
  <div class="intro">
   <h1>Continuum des apprentissages en mathématiques, de la petite section à la 6e</h1>
   <p class="lede">Cherchez un mot dans tous les programmes, ou choisissez une notion pour suivre son fil année après année.</p>
@@ -431,7 +469,7 @@ body.d-open .bartools .lbl{position:absolute;width:1px;height:1px;overflow:hidde
   <ul class="hnotes">
    <li>Les exemples sont une <b>sélection</b> : les programmes en proposent davantage.</li>
    <li>Multiples et diviseurs (CM1, CM2) seront traités dans une notion à part.</li>
-   <li>Textes complets sur éduscol : <a href="https://eduscol.education.gouv.fr/4674/acquerir-les-premiers-outils-mathematiques-cycle-1" target="_blank" rel="noopener">cycle 1 <span aria-hidden="true">↗</span></a>, <a href="https://eduscol.education.gouv.fr/4746/ressources-d-accompagnement-du-programme-de-mathematiques-au-cycle-2" target="_blank" rel="noopener">cycle 2 <span aria-hidden="true">↗</span></a>, <a href="https://eduscol.education.gouv.fr/5712/ressources-d-accompagnement-du-programme-de-mathematiques-au-cycle-3" target="_blank" rel="noopener">cycle 3 <span aria-hidden="true">↗</span></a> (connexion nécessaire).</li>
+   <li>Références et dates des textes : <button type="button" class="linkbtn" data-sources>fenêtre Sources</button>, avec les liens vers éduscol (connexion nécessaire).</li>
   </ul>
  </section>
  <section class="hsec"><h3>Naviguer</h3>
@@ -443,6 +481,7 @@ body.d-open .bartools .lbl{position:absolute;width:1px;height:1px;overflow:hidde
    <div><dt>Cliquer sur une année ou une entrée</dt><dd>Détail complet de l’année, ou de l’entrée à partir de sa première année</dd></div>
    <div><dt>Pastilles « Afficher »</dt><dd>Masquer ou montrer une rubrique du détail</dd></div>
    <div><dt>Bouton plein écran du détail</dt><dd>Agrandir pour projeter</dd></div>
+   <div><dt>Bouton « Sources »</dt><dd>Les textes utilisés, cycle par cycle, avec leur date et leur rentrée d’application</dd></div>
    <div><dt>Barre du haut</dt><dd>Changer de notion, chercher, revenir à l’accueil</dd></div>
   </dl>
   <p class="hkeys"><span><kbd>←</kbd> <kbd>→</kbd> changer d’année</span><span><kbd>Échap</kbd> quitter le plein écran, puis fermer le détail</span></p>
@@ -454,19 +493,15 @@ body.d-open .bartools .lbl{position:absolute;width:1px;height:1px;overflow:hidde
   </div>
  </section>
 </dialog>
+<dialog class="help srcdlg" id="sources" aria-labelledby="srct">
+ <div class="hhead"><div><h2 id="srct">Sources</h2><p class="hlead">Les textes officiels utilisés, avec leur date et leur rentrée d’application.</p></div><div class="hact"><button type="button" class="close" data-closesources aria-label="Fermer les sources" title="Fermer"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></svg></button></div></div>
+ <div id="srcbody"></div>
+</dialog>
 <div class="welcome" id="welcome" role="region" aria-label="Première visite" hidden><p><b>Première visite ?</b> Découvrez la page en une minute.</p><div><button type="button" class="tourbtn" data-tour><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h8.5a1 1 0 0 1 0 7h-11a1 1 0 0 0 0 7H15" /> <circle cx="18" cy="19" r="3" /> <circle cx="6" cy="5" r="3" /></svg>Visite guidée</button><button type="button" id="nothanks">Non merci</button></div></div>
 <div class="tour" id="tour" hidden><div class="tblock"></div><div class="thole" id="thole"></div>
  <div class="tpop" id="tpop" role="dialog" aria-modal="true" aria-labelledby="ttitle"><p class="tstep" id="tstep"></p><h3 id="ttitle"></h3><p id="ttext"></p>
   <div class="tbtns"><button type="button" id="tskip">Quitter</button><span><button type="button" id="tprev">Précédent</button><button type="button" id="tnext" class="tourbtn">Suivant</button></span></div></div></div>
-<footer class="band"><div class="wrap"><details class="src"><summary><svg class="ic chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>Sources et précautions de lecture</summary>
- <div class="srcgrid">
-  <div><h4><a href="https://eduscol.education.gouv.fr/4674/acquerir-les-premiers-outils-mathematiques-cycle-1" target="_blank" rel="noopener">Cycle 1 · éduscol <span aria-hidden="true">↗</span></a></h4><ul><li>Programme d’enseignement pour l’acquisition des premiers outils mathématiques du cycle 1 (arrêté du 22 octobre 2024, BO du 31 octobre 2024)</li><li>Livrets d’accompagnement « avant 4 ans », « à partir de 4 ans », « à partir de 5 ans » (2025)</li></ul></div>
-  <div><h4><a href="https://eduscol.education.gouv.fr/4746/ressources-d-accompagnement-du-programme-de-mathematiques-au-cycle-2" target="_blank" rel="noopener">Cycle 2 · éduscol <span aria-hidden="true">↗</span></a></h4><ul><li>Programme de mathématiques du cycle 2 (arrêté du 22 octobre 2024, BO du 31 octobre 2024)</li><li>Livrets d’accompagnement CP, CE1, CE2 (2025)</li></ul></div>
-  <div><h4><a href="https://eduscol.education.gouv.fr/5712/ressources-d-accompagnement-du-programme-de-mathematiques-au-cycle-3" target="_blank" rel="noopener">Cycle 3 · éduscol <span aria-hidden="true">↗</span></a></h4><ul><li>Programme de mathématiques du cycle 3 (BO du 17 avril 2025)</li><li>Livrets d’accompagnement CM1, CM2, 6e (2026)</li></ul></div>
-  <div><h4>Autres documents</h4><ul><li>Guides fondamentaux « La construction du nombre à l’école maternelle », « Pour enseigner les nombres, le calcul et la résolution de problèmes au CP », « La résolution de problèmes mathématiques au cours moyen » et « au collège »</li><li>Calendrier de mise en œuvre des nouveaux programmes (juillet 2026)</li></ul></div>
- </div>
- <p>Sans marque, un texte est repris mot pour mot de sa source, et tout ce qui figure entre « » est une citation exacte. L’étiquette « d’après » signale un texte abrégé ou reformulé à partir de la source indiquée. La mention « Lecture proposée » signale une rédaction propre au continuum : fil de la notion, bascules, entrées et leur codage, titres et synthèses des années. Les exemples sont une sélection : les programmes en proposent davantage. Aux cycles 1 et 2, la rubrique « À mémoriser » rassemble des exemples de réussite du programme ; au cycle 3, elle reprend les automatismes. Les liens éduscol s’ouvrent dans un nouvel onglet et nécessitent une connexion.</p>
-</details></div></footer>
+<footer class="band"><div class="wrap foot"><p>Textes de référence : programmes des cycles 1 et 2 (BOENJS du 31 octobre 2024) et du cycle 3 (BOENJS du 17 avril 2025), livrets d’accompagnement 2025-2026.</p><p><button type="button" class="linkbtn" data-sources><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></svg>Sources et dates des textes</button><button type="button" class="linkbtn" data-help>Précautions de lecture</button></p></div></footer>
 
 <script>
 /* Données du continuum PS–6e
@@ -490,6 +525,39 @@ const DOMAINS=[
 /* Notions prévues, pas encore rédigées */
 const PLANNED=[["nc","Calcul mental et faits numériques"],["nc","Les quatre opérations"],["nc","Fractions"],["nc","Nombres décimaux"],["rp","Problèmes additifs, multiplicatifs, de partage"],["gm","Longueurs, masses, contenances"],["gm","Monnaie"],["gm","Temps et durées"],["eg","Solides et figures planes"],["eg","Repérage dans l’espace"],["ma","Motifs organisés et pensée algébrique"],["ma","Proportionnalité"],["ma","Données"],["pi","Programmation de déplacements"]];
 const NOTIONS=[];
+
+/* Sources : références, dates et rentrées d'application (fenêtre « Sources »).
+   Programmes : date du texte officiel. Livrets et guides : date de la version du fichier (métadonnées du PDF).
+   fichier + empreinte (SHA-256, 16 caractères) : contrôlés par outils/verifier.py */
+const SOURCES_DOCS={
+ cycles:[
+  {c:1,nom:"Cycle 1",niveaux:"Maternelle : avant 4 ans, dès 4 ans, dès 5 ans",url:"https://eduscol.education.gouv.fr/4674/acquerir-les-premiers-outils-mathematiques-cycle-1",
+   prog:{k:"P1",titre:"Programme d’enseignement pour l’acquisition des premiers outils mathématiques du cycle 1",ref:"Arrêté du 22 octobre 2024",bo:"BOENJS du 31 octobre 2024",vig:"Rentrée 2025",fichier:"Annexe 2 – Programme d’enseignement pour l’acquisition des premiers outils mathématiques du cycle 1-403815.pdf",sha:"d1473025200ad2f5"},
+   docs:[
+    {k:"L3",titre:"Livret d’accompagnement « avant 4 ans »",date:"Version de janvier 2026",fichier:"2025livretaccompagnementmathavant4ans-111939.pdf",sha:"cde97e6da7de36a0"},
+    {k:"L4",titre:"Livret d’accompagnement « à partir de 4 ans »",date:"Version de juillet 2025",fichier:"2025livretaccompagnementmathapartirde4anspdf-112368.pdf",sha:"8ff585ea7c7f2d6d"},
+    {k:"L5",titre:"Livret d’accompagnement « à partir de 5 ans »",date:"Version de novembre 2025",fichier:"2025livretaccompagnementmathapartirde5anspdf-123112.pdf",sha:"8ee67837e60fd085"}]},
+  {c:2,nom:"Cycle 2",niveaux:"CP, CE1, CE2",url:"https://eduscol.education.gouv.fr/4746/ressources-d-accompagnement-du-programme-de-mathematiques-au-cycle-2",
+   prog:{k:"P2",titre:"Programme de mathématiques du cycle 2",ref:"Arrêté du 22 octobre 2024",bo:"BOENJS du 31 octobre 2024",vig:"Rentrée 2025 : CP, CE1, CE2",fichier:"Annexe 4 – Programme de mathématiques du cycle 2-403821.pdf",sha:"0fe8dfba39f78215"},
+   docs:[
+    {k:"LCP",titre:"Livret d’accompagnement CP",date:"Version de juillet 2025",fichier:"2025livretaccompagnementmathcppdf-111984.pdf",sha:"ad5d669451653232"},
+    {k:"LCE1",titre:"Livret d’accompagnement CE1",date:"Version d’octobre 2025",fichier:"2025livretaccompagnementmathce1pdf-116325.pdf",sha:"150f0724bc2cfcce"},
+    {k:"LCE2",titre:"Livret d’accompagnement CE2",date:"Version de novembre 2025",fichier:"2025livretaccompagnementmathce2pdf-122974.pdf",sha:"711e6512c1100728"}]},
+  {c:3,nom:"Cycle 3",niveaux:"CM1, CM2, 6e",url:"https://eduscol.education.gouv.fr/5712/ressources-d-accompagnement-du-programme-de-mathematiques-au-cycle-3",
+   prog:{k:"P3",titre:"Programme de mathématiques du cycle 3",ref:"",bo:"BOENJS du 17 avril 2025",vig:"Rentrée 2025 : CM1, 6e · rentrée 2026 : CM2",fichier:"programme-de-math-matiques-pour-le-cycle-3-439827.pdf",sha:"f3f79a75ca8be7f5"},
+   docs:[
+    {k:"LCM1",titre:"Livret d’accompagnement CM1",date:"Version de septembre 2026",fichier:"2026livretaccompagnementmathematiquescm1-129268.pdf",sha:"d25d524b3efc31bb"},
+    {k:"LCM2",titre:"Livret d’accompagnement CM2",date:"Version d’août 2026",fichier:"2026-livret-accompagnement-mathematiques-cm2-128556.pdf",sha:"49c42efad4c6117a"},
+    {k:"L6",titre:"Livret d’accompagnement 6e",date:"Version d’avril 2026",fichier:"2026livretaccompagnementmaths6e-pdf-126656.pdf",sha:"c85a956238666921"}]}
+ ],
+ autres:[
+  {k:"GM",titre:"Guide « La construction du nombre à l’école maternelle »",date:"Version de septembre 2023",fichier:"guide-pour-enseigner-la-construction-du-nombre-l-ecole-maternelle-100773.pdf",sha:"540ae1740c9ded13"},
+  {k:"GCP",titre:"Guide « Pour enseigner les nombres, le calcul et la résolution de problèmes au CP »",date:"Version de septembre 2021",fichier:"guide-pour-enseigner-les-nombres-le-calcul-et-la-resolution-de-problemes-au-cp-68664.pdf",sha:"f2722f2db4f859a5"},
+  {k:"GCM",titre:"Guide « La résolution de problèmes mathématiques au cours moyen »",date:"Version de janvier 2022",fichier:"guide-resolution-de-problemes-cours-moyen-90990.pdf",sha:"e2d0649aab79bca3"},
+  {k:"GCOL",titre:"Guide « La résolution de problèmes mathématiques au collège »",date:"Version de janvier 2022",fichier:"guide-resolution-de-problemes-mathematiques-au-college-73914.pdf",sha:"d9832953fcfde74a"},
+  {k:"CAL",titre:"Calendrier de mise en œuvre des nouveaux programmes",date:"Document de juillet 2026",fichier:"calendriernouveauxprogrammes-129025.pdf",sha:"cdbefc6818f58933"}
+ ]
+};
 
 /* Notion : Nombres entiers et numération */
 NOTIONS.push(
@@ -755,7 +823,7 @@ p:[
   ["Découverte de la numération sexagésimale paléo-babylonienne, qui repose sur les mêmes principes que le système utilisé pour exprimer des durées en heures, minutes et secondes", [], "Résumé du programme du cycle 3"]]}
 ]});
 
-const ICONS={"calculator": "<rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\" /> <line x1=\"8\" x2=\"16\" y1=\"6\" y2=\"6\" /> <line x1=\"16\" x2=\"16\" y1=\"14\" y2=\"18\" /> <path d=\"M16 10h.01\" /> <path d=\"M12 10h.01\" /> <path d=\"M8 10h.01\" /> <path d=\"M12 14h.01\" /> <path d=\"M8 14h.01\" /> <path d=\"M12 18h.01\" /> <path d=\"M8 18h.01\" />", "puzzle": "<path d=\"M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z\" />", "ruler": "<path d=\"M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z\" /> <path d=\"m14.5 12.5 2-2\" /> <path d=\"m11.5 9.5 2-2\" /> <path d=\"m8.5 6.5 2-2\" /> <path d=\"m17.5 15.5 2-2\" />", "shapes": "<path d=\"M8.3 10a.7.7 0 0 1-.626-1.079L11.4 3a.7.7 0 0 1 1.198-.043L16.3 8.9a.7.7 0 0 1-.572 1.1Z\" /> <rect x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"1\" /> <circle cx=\"17.5\" cy=\"17.5\" r=\"3.5\" />", "variable": "<path d=\"M8 21s-4-3-4-9 4-9 4-9\" /> <path d=\"M16 3s4 3 4 9-4 9-4 9\" /> <line x1=\"15\" x2=\"9\" y1=\"9\" y2=\"15\" /> <line x1=\"9\" x2=\"15\" y1=\"9\" y2=\"15\" />", "code-xml": "<path d=\"m18 16 4-4-4-4\" /> <path d=\"m6 8-4 4 4 4\" /> <path d=\"m14.5 4-5 16\" />", "chevron-left": "<path d=\"m15 18-6-6 6-6\" />", "chevron-right": "<path d=\"m9 18 6-6-6-6\" />", "chevron-down": "<path d=\"m6 9 6 6 6-6\" />", "route": "<path d=\"M9 5h8.5a1 1 0 0 1 0 7h-11a1 1 0 0 0 0 7H15\" /> <circle cx=\"18\" cy=\"19\" r=\"3\" /> <circle cx=\"6\" cy=\"5\" r=\"3\" />", "circle-help": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5\" /> <path d=\"M12 17h.01\" />", "house": "<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\" /> <path d=\"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\" />", "search": "<path d=\"m21 21-4.34-4.34\" /> <circle cx=\"11\" cy=\"11\" r=\"8\" />", "maximize": "<path d=\"M8 3H5a2 2 0 0 0-2 2v3\" /> <path d=\"M21 8V5a2 2 0 0 0-2-2h-3\" /> <path d=\"M3 16v3a2 2 0 0 0 2 2h3\" /> <path d=\"M16 21h3a2 2 0 0 0 2-2v-3\" />", "minimize": "<path d=\"M8 3v3a2 2 0 0 1-2 2H3\" /> <path d=\"M21 8h-3a2 2 0 0 1-2-2V3\" /> <path d=\"M3 16h3a2 2 0 0 1 2 2v3\" /> <path d=\"M16 21v-3a2 2 0 0 1 2-2h3\" />", "x": "<path d=\"M18 6 6 18\" /> <path d=\"m6 6 12 12\" />"};
+const ICONS={"book-open": "<path d=\"M12 5v16\" /> <path d=\"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z\" />", "calculator": "<rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\" /> <line x1=\"8\" x2=\"16\" y1=\"6\" y2=\"6\" /> <line x1=\"16\" x2=\"16\" y1=\"14\" y2=\"18\" /> <path d=\"M16 10h.01\" /> <path d=\"M12 10h.01\" /> <path d=\"M8 10h.01\" /> <path d=\"M12 14h.01\" /> <path d=\"M8 14h.01\" /> <path d=\"M12 18h.01\" /> <path d=\"M8 18h.01\" />", "puzzle": "<path d=\"M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z\" />", "ruler": "<path d=\"M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z\" /> <path d=\"m14.5 12.5 2-2\" /> <path d=\"m11.5 9.5 2-2\" /> <path d=\"m8.5 6.5 2-2\" /> <path d=\"m17.5 15.5 2-2\" />", "shapes": "<path d=\"M8.3 10a.7.7 0 0 1-.626-1.079L11.4 3a.7.7 0 0 1 1.198-.043L16.3 8.9a.7.7 0 0 1-.572 1.1Z\" /> <rect x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"1\" /> <circle cx=\"17.5\" cy=\"17.5\" r=\"3.5\" />", "variable": "<path d=\"M8 21s-4-3-4-9 4-9 4-9\" /> <path d=\"M16 3s4 3 4 9-4 9-4 9\" /> <line x1=\"15\" x2=\"9\" y1=\"9\" y2=\"15\" /> <line x1=\"9\" x2=\"15\" y1=\"9\" y2=\"15\" />", "code-xml": "<path d=\"m18 16 4-4-4-4\" /> <path d=\"m6 8-4 4 4 4\" /> <path d=\"m14.5 4-5 16\" />", "chevron-left": "<path d=\"m15 18-6-6 6-6\" />", "chevron-right": "<path d=\"m9 18 6-6-6-6\" />", "chevron-down": "<path d=\"m6 9 6 6 6-6\" />", "route": "<path d=\"M9 5h8.5a1 1 0 0 1 0 7h-11a1 1 0 0 0 0 7H15\" /> <circle cx=\"18\" cy=\"19\" r=\"3\" /> <circle cx=\"6\" cy=\"5\" r=\"3\" />", "circle-help": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5\" /> <path d=\"M12 17h.01\" />", "house": "<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\" /> <path d=\"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\" />", "search": "<path d=\"m21 21-4.34-4.34\" /> <circle cx=\"11\" cy=\"11\" r=\"8\" />", "maximize": "<path d=\"M8 3H5a2 2 0 0 0-2 2v3\" /> <path d=\"M21 8V5a2 2 0 0 0-2-2h-3\" /> <path d=\"M3 16v3a2 2 0 0 0 2 2h3\" /> <path d=\"M16 21h3a2 2 0 0 0 2-2v-3\" />", "minimize": "<path d=\"M8 3v3a2 2 0 0 1-2 2H3\" /> <path d=\"M21 8h-3a2 2 0 0 1-2-2V3\" /> <path d=\"M3 16h3a2 2 0 0 1 2 2v3\" /> <path d=\"M16 21v-3a2 2 0 0 1 2-2h3\" />", "x": "<path d=\"M18 6 6 18\" /> <path d=\"m6 6 12 12\" />"};
 const ic=(n,c)=>`<svg class="ic${c?" "+c:""}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]}</svg>`;
 /* Icônes : Lucide (lucide.dev), licence ISC */
 
@@ -926,7 +994,7 @@ function renderDrawer(){
  let any=false;
  document.querySelectorAll(".tog").forEach(t=>{const k=t.dataset.k,arr=has[k]||[],n=c==null?arr.length:arr.filter(it=>tagsOf(it).includes(c)).length;t.hidden=!n;if(n)any=true;t.setAttribute("aria-pressed",S[k])});
  $("#tools").hidden=!any;
- const cy=i<3?1:i<6?2:3;$("#edu").innerHTML=`<a href="${EDUSCOL[cy]}" target="_blank" rel="noopener">Textes et ressources du cycle ${cy} sur éduscol <span aria-hidden="true">↗</span></a>`;
+ const cy=i<3?1:i<6?2:3;$("#edu").innerHTML=`<button type="button" class="linkbtn" data-sources="${cy}">${ic("book-open")}Sources du cycle ${cy}</button>`;
  const pv=$("#prev"),nx=$("#next");
  pv.disabled=i===0;nx.disabled=i===LAST;
  pv.innerHTML=i?`<small>${ic("chevron-left")}${esc(LEVELS[i-1])}</small>${esc(n.L[i-1].t)}`:"";
@@ -996,7 +1064,9 @@ document.addEventListener("click",ev=>{
  if(ev.target.closest("#close")){const l=st.l;go({l:null,c:null,hl:""});const b=document.querySelector(`#map .lvl[data-col="${l}"]`);if(b)b.focus({preventScroll:true});return}
  if(ev.target.closest("#change")){document.body.classList.toggle("pick-open");apply();if(document.body.classList.contains("pick-open"))$("#q").focus();return}
  if(ev.target.closest("#home")){goHome();return}
- if(ev.target.closest("[data-help]")){openHelp();return}
+ if(ev.target.closest("[data-help]")){if($("#sources").open)$("#sources").close();openHelp();return}
+ const sb=ev.target.closest("[data-sources]");if(sb){if($("#help").open)$("#help").close();openSources(+sb.dataset.sources||0);return}
+ if(ev.target.closest("[data-closesources]")){$("#sources").close();return}
  if(ev.target.closest("[data-closehelp]")){$("#help").close();return}
  if(ev.target.closest("[data-tour]")){seenWelcome();if($("#help").open)$("#help").close();startTour();return}
  if(ev.target.closest("#nothanks")){seenWelcome();return}
@@ -1008,14 +1078,51 @@ document.addEventListener("focusin",ev=>{if(T.on)return;const nt=ev.target.close
 addEventListener("scroll",()=>{if(!T.on)hideTip()},true);
 document.addEventListener("keydown",ev=>{
  if(T.on){if(ev.key==="Escape"){endTour();ev.preventDefault()}else if(ev.key==="ArrowRight"&&!ev.target.matches("button")){stepTour(1)}else if(ev.key==="ArrowLeft"&&!ev.target.matches("button")){stepTour(-1)}return}
- if($("#help").open)return;
+ if($("#help").open||$("#sources").open)return;
  if(ev.key==="Escape"){if(tipFor){hideTip();return}if(st.l!=null&&st.full){$("#full").click();return}if(st.l!=null){$("#close").click();return}if(document.body.classList.contains("pick-open")&&st.n){document.body.classList.remove("pick-open");apply()}return}
  if(ev.target.matches("input"))return;
  if(st.l!=null&&ev.target.closest("#drawer")){if(ev.key==="ArrowLeft"&&st.l>0)go({l:st.l-1});if(ev.key==="ArrowRight"&&st.l<LAST)go({l:st.l+1})}
 });
 $("#q").addEventListener("input",e=>search(e.target.value));
-const src=document.querySelector(".src");if(src)src.addEventListener("toggle",()=>{if(src.open){src.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});src.querySelector("summary").focus({preventScroll:true})}});
-addEventListener("hashchange",()=>{const a=st.n;if(fromHash()){if(a!==st.n)renderNotion();apply()}});
+
+addEventListener("hashchange",()=>{if(location.hash==="#sources"){openSources(0);return}const a=st.n;if(fromHash()){if(a!==st.n)renderNotion();apply()}});
+
+/* ---------- fenêtre Sources ---------- */
+function renderSources(){
+ const S=SOURCES_DOCS,ext=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t} <span aria-hidden="true">↗</span></a>`;
+ const old=d=>`<span class="sold">antérieur aux programmes en vigueur</span>`;
+ $("#srcbody").innerHTML=`
+ <section class="hsec"><h3>Programmes en vigueur</h3>
+  <div class="sprog">${S.cycles.map(c=>`<article class="stile" id="src-c${c.c}" tabindex="-1">
+   <p class="scyc"><b>${c.nom}</b><span>${esc(c.niveaux)}</span></p>
+   <p class="stit">${esc(c.prog.titre)}</p>
+   <p class="sbo">${esc(c.prog.bo)}</p>
+   ${c.prog.ref?`<p class="sref">${esc(c.prog.ref)}</p>`:`<p class="sref">&nbsp;</p>`}
+   <p class="svig"><span>En vigueur</span>${esc(c.prog.vig)}</p>
+   <p class="slnk">${ext(c.url,"Textes et ressources sur éduscol")}</p>
+  </article>`).join("")}</div>
+ </section>
+ <section class="hsec"><h3>Livrets d’accompagnement</h3>
+  <div class="sliv">${S.cycles.map(c=>`<div class="scol" data-c="${c.c}"><p class="scyc"><b>${c.nom}</b></p><ul>${c.docs.map(d=>`<li><span>${esc(d.titre.replace("Livret d’accompagnement ",""))}</span><em>${esc(d.date.replace("Version d","").replace(/^e /,"").replace(/^’/,""))}</em></li>`).join("")}</ul></div>`).join("")}</div>
+ </section>
+ <section class="hsec"><h3>Autres documents</h3>
+  <table class="stab"><tbody>${S.autres.map(d=>`<tr><td>${esc(d.titre)}</td><td>${esc(d.date)}</td><td>${d.k[0]==="G"?old(d):""}</td></tr>`).join("")}</tbody></table>
+ </section>
+ <section class="hsec hlast"><h3>Comment les dates sont établies</h3>
+  <ul class="hnotes"><li><b>Programmes</b> : date de l’arrêté et du Bulletin officiel ; rentrées d’application d’après le calendrier de mise en œuvre.</li>
+  <li><b>Livrets et guides</b> : date de la version du fichier utilisé (le document lui-même n’est pas daté). Une nouvelle version publiée sur éduscol peut modifier un exemple.</li></ul>
+ </section>`;
+}
+function openSources(c){
+ hideTip();renderSources();const d=$("#sources");if(!d.open)d.showModal();
+ try{history.replaceState(null,"","#sources")}catch(e){}
+ const t=c?document.getElementById("src-c"+c):null;
+ document.querySelectorAll("#sources .on").forEach(e=>e.classList.remove("on"));
+ if(t){t.classList.add("on");document.querySelector(`#sources .scol[data-c="${c}"]`)?.classList.add("on");t.scrollIntoView({block:"nearest"});t.focus({preventScroll:true})}
+ else d.querySelector(".close").focus();
+}
+$("#sources").addEventListener("close",()=>{setHash()});
+$("#sources").addEventListener("click",e=>{if(e.target===$("#sources"))$("#sources").close()});
 
 /* ---------- aide, bandeau, visite guidée ---------- */
 const seen=k=>{try{return localStorage.getItem("cont-ps6-"+k)==="1"}catch(e){return true}};
@@ -1034,7 +1141,8 @@ const STEPS=[
  {sel:".sum[data-sum='4']",t:"En bref",x:"Survolez le titre d’une année pour lire sa synthèse. Sur tablette, un premier toucher l’affiche, un second ouvre le détail.",set:()=>{tourNotion(null,null);requestAnimationFrame(()=>{const e=document.querySelector(".sum[data-sum='4']");if(e)showTip(e)})},tip:true,right:true},
  {sel:".cell[data-row='6'][data-col='4']",t:"Une case = une entrée, une année",x:"Cliquer sur une case ouvre le détail de cette entrée pour cette année-là : ici « Rang et nombres ordinaux » en CE1. Cliquer sur le nom de l’année ouvre tout le contenu de l’année.",set:()=>{tourNotion(null,null)}},
  {sel:"#drawer",t:"Le détail, filtré",x:"Seuls les objectifs, exemples et points de vigilance de l’entrée choisie sont affichés ; « Tout voir pour l’année » retire le filtre. Les pastilles « Afficher » masquent ou montrent une rubrique : ici « Objectifs » est active, « Exemples » est barrée, donc masquée ; un clic la réaffiche.",set:()=>{tourNotion(4,6,{e:false})},side:true},
- {sel:"#full",t:"Projeter et partager",x:"Le bouton plein écran agrandit le détail pour une projection ; ← → changent d’année, Échap revient en arrière. L’adresse de la page garde ce que vous regardez : copiez-la pour partager. Le bouton « Aide », en haut à droite, rouvre l’aide à tout moment.",set:()=>{tourNotion(4,6,{e:false})}}
+ {sel:"#full",t:"Projeter et partager",x:"Le bouton plein écran agrandit le détail pour une projection ; ← → changent d’année, Échap revient en arrière. L’adresse de la page garde ce que vous regardez : copiez-la pour partager. Le bouton « Aide », en haut à droite, rouvre l’aide à tout moment.",set:()=>{tourNotion(4,6,{e:false})}},
+ {sel:"#bar [data-sources]",t:"Les sources et leurs dates",x:"Le bouton « Sources » présente les textes utilisés, cycle par cycle : programmes avec leur Bulletin officiel et leur rentrée d’application, livrets et guides avec la date de leur version. Dans le détail d’une année, le lien « Sources du cycle » y mène directement.",set:()=>{tourNotion(null,null)}}
 ];
 function tourHome(){if(st.n||st.l!=null){st.n=null;st.l=null;st.c=null;st.hl="";apply()}$("#q").value="";$("#results").innerHTML="";renderPicker(null);document.body.classList.remove("pick-open")}
 function tourNotion(l,c,show){st.full=false;st.show=Object.assign({o:true,a:true,m:true,e:true,v:true},show||{});if(st.n!=="entiers"){st.n="entiers";st.l=null;st.c=null;renderNotion()}st.l=l;st.c=c;st.hl="";document.body.classList.remove("pick-open");apply()}
@@ -1083,10 +1191,12 @@ $("#tskip").addEventListener("click",endTour);
 addEventListener("resize",()=>{if(T.on)placeStep()});
 addEventListener("scroll",()=>{if(T.on)placeStep()},true);
 $("#tpop").addEventListener("keydown",e=>{if(e.key!=="Tab")return;const f=[...$("#tpop").querySelectorAll("button:not(:disabled)")];const a=f.indexOf(document.activeElement);if(e.shiftKey&&a<=0){f[f.length-1].focus();e.preventDefault()}else if(!e.shiftKey&&a===f.length-1){f[0].focus();e.preventDefault()}});
+const H0=location.hash;
 renderPicker(null);
 const deep=fromHash();if(deep)renderNotion();
 apply();
-if(!seen("welcome")&&!deep)$("#welcome").hidden=false;
+if(H0==="#sources")openSources(0);
+else if(!seen("welcome")&&!deep)$("#welcome").hidden=false;
 }
 </script>
 </body>
