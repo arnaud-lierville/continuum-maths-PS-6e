@@ -8,7 +8,8 @@ const CYC=[["Cycle 1 · repères par âge",3],["Cycle 2",3],["Cycle 3",3]];
 const HINGE=[3,6];
 const STAT=["absente","préparée ou mobilisée","objectif d’apprentissage","acquis attendu ou automatisme"];
 const FIELDS=["o","a","m","e","v"];
-const DOMICON={nc:"calculator",rp:"puzzle",gm:"ruler",eg:"shapes",ma:"variable",pi:"code-xml"};
+const DOMICON={nc:"calculator",al:"variable",gm:"ruler",eg:"shapes",od:"chart-column",pb:"dices",pr:"percent",pi:"code-xml"};
+const domNote=d=>`Intitulé du programme du cycle 3.\nCycle 2 : ${d.eq.c2}.\nCycle 1 : ${d.eq.c1}.\nRapprochement entre cycles : lecture proposée.`;
 const EDUSCOL={1:"https://eduscol.education.gouv.fr/4674/acquerir-les-premiers-outils-mathematiques-cycle-1",2:"https://eduscol.education.gouv.fr/4746/ressources-d-accompagnement-du-programme-de-mathematiques-au-cycle-2",3:"https://eduscol.education.gouv.fr/5712/ressources-d-accompagnement-du-programme-de-mathematiques-au-cycle-3"};
 const SRCCYC={P1:1,L3:1,L4:1,L5:1,P2:2,LCP:2,LCE1:2,LCE2:2,P3:3,LCM1:3,LCM2:3,L6:3};
 const srcLink=(k,low)=>{const l0=SOURCES[k]||k,lab=esc(low?"le "+l0[0].toLowerCase()+l0.slice(1):l0),c=SRCCYC[k];return c?`<a href="${EDUSCOL[c]}" target="_blank" rel="noopener" title="Ouvrir la page éduscol du cycle ${c} (nouvel onglet)">${lab} <span aria-hidden="true">↗</span></a>`:lab};
@@ -32,7 +33,7 @@ const hl=(t,q)=>{t=String(t);if(!q)return esc(t);const nt=norm(t),nq=norm(q);let
 
 /* ---------- étape 1 : menu et recherche ---------- */
 function renderPicker(hits){
- $("#doms").innerHTML=DOMAINS.map(d=>`<div class="dom" style="--dc:${d.c}"><h3><span class="dic">${ic(DOMICON[d.id])}</span>${esc(d.nom)}</h3><div class="chips">${
+ $("#doms").innerHTML=DOMAINS.map(d=>`<div class="dom" style="--dc:${d.c}"><h3><span class="dic">${ic(DOMICON[d.id])}</span><span class="dq" tabindex="0" role="note" data-note="${esc(domNote(d))}">${esc(d.nom)}</span></h3><div class="chips">${
   NOTIONS.filter(n=>n.dom===d.id).map(n=>{const c=hits?(hits.has(n.id)?" hit":" dim"):"";return `<button class="chip${c}" type="button" data-n="${n.id}" aria-pressed="${n.id===st.n}">${esc(n.nom)}${hits&&hits.has(n.id)?`<small>${hits.get(n.id)}</small>`:""}</button>`}).join("")
  }${PLANNED.filter(p=>p[0]===d.id).map(p=>`<span class="chip soon${hits?" dim":""}" title="Notion à venir">${esc(p[1])}</span>`).join("")}</div></div>`).join("")+`<p class="domleg"><span class="chip">Notion disponible</span><span class="chip soon">Notion à venir</span></p>`;
 }
@@ -157,9 +158,10 @@ function renderDrawer(){
  if(c!=null&&fs[c].v[i]===0){
   const near=fs[c].v.map((v,k)=>[v,k]).filter(([v])=>v>0).map(([,k])=>LBIG[k]);
   body=`<p class="empty">Cette ${WORD} n’apparaît pas explicitement dans le programme de ${esc(LEVELS[i])}.${near.length?` Elle est présente en ${near.join(", ")}.`:""}</p>`+body;
- }else if(!body)body=`<p class="empty">Rien d’explicite dans les documents pour cette année${c!=null?" et cette "+WORD:""}.</p>`;
+ }else if(!body&&!(x.r&&x.r.length))body=`<p class="empty">Rien d’explicite dans les documents pour cette année${c!=null?" et cette "+WORD:""}.</p>`;
  if(c!=null&&hidden)body+=`<p class="more"><button type="button" id="unfilt2">${hidden} autre${hidden>1?"s":""} élément${hidden>1?"s":""} de l’année ne concerne${hidden>1?"nt":""} pas cette ${WORD} · tout voir</button></p>`;
  if(!seen("astuce"))body=`<p class="astuce"><span>Astuce : <kbd>←</kbd> <kbd>→</kbd> pour changer d’année, <kbd>Échap</kbd> pour fermer, bouton ${ic("maximize")} pour le plein écran.</span><button type="button" id="astok" aria-label="Masquer l’astuce">×</button></p>`+body;
+ if(x.r&&x.r.length)body=x.r.map(([nid,t])=>`<p class="renvoi"><span>Voir aussi</span>${ic("chevron-right")}<button type="button" class="linkbtn" data-goto="${nid}" data-l="${i}">${esc(t)}</button></p>`).join("")+body;
  $("#dbody").innerHTML=body;
  const has={o:x.o,a:x.a,m:x.m,e:x.e,v:(x.v||[]).concat(c==null?(x.p||[]).map(t=>[txt(t),[]]):[])};
  let any=false;
@@ -219,7 +221,7 @@ function copyText(){
  return t;
 }
 document.addEventListener("click",ev=>{
- const nt=ev.target.closest(".da,.lp");if(nt){ev.preventDefault();ev.stopPropagation();if(tipFor===nt)hideTip();else showNote(nt);return}
+ const nt=ev.target.closest(".da,.lp,.dq");if(nt){ev.preventDefault();ev.stopPropagation();if(tipFor===nt)hideTip();else showNote(nt);return}
  const s=ev.target.closest(".sum");
  if(s&&s._skip){s._skip=false;ev.preventDefault();return}
  const ch=ev.target.closest(".chip[data-n]");if(ch){go({n:ch.dataset.n,hl:""});return}
@@ -227,6 +229,7 @@ document.addEventListener("click",ev=>{
  const tg=ev.target.closest("#filt .tag");if(tg){go({c:+tg.dataset.c});return}
  const m=ev.target.closest("#map [data-l]");if(m){hideTip();go({l:+m.dataset.l,c:m.dataset.c!=null?+m.dataset.c:null,hl:""},true);return}
  if(ev.target.closest("#astok")){mark("astuce");const a=document.querySelector(".astuce");if(a)a.remove();return}
+ const gt=ev.target.closest("[data-goto]");if(gt){go({n:gt.dataset.goto,l:+gt.dataset.l,c:null,hl:""},true);return}
  if(ev.target.closest("#unfilt,#unfilt2")){go({c:null});return}
  const g=ev.target.closest(".tog");if(g){st.show[g.dataset.k]=!st.show[g.dataset.k];try{localStorage.setItem("cont-ps6-show",JSON.stringify(st.show))}catch(e){}renderDrawer();return}
  if(ev.target.closest("#prev")&&st.l>0){go({l:st.l-1});return}
@@ -244,8 +247,8 @@ document.addEventListener("click",ev=>{
  if(ev.target.closest("#copy")){const b=$("#copy");Promise.resolve().then(()=>navigator.clipboard.writeText(copyText())).then(()=>{b.textContent="Copié"},()=>{b.textContent="Copie refusée"}).finally(()=>setTimeout(()=>{b.textContent="Copier le continuum"},1800))}
 });
 document.addEventListener("pointerdown",ev=>{const s=ev.target.closest(".sum");if(s&&ev.pointerType==="touch"&&tipFor!==s){showTip(s);s._skip=true}});
-document.addEventListener("mouseover",ev=>{if(T.on)return;const nt=ev.target.closest(".da,.lp");if(nt){if(tipFor!==nt)showNote(nt);return}const s=ev.target.closest(".sum");if(s&&tipFor!==s)showTip(s);else if(!s&&tipFor)hideTip()});
-document.addEventListener("focusin",ev=>{if(T.on)return;const nt=ev.target.closest(".da,.lp");if(nt){showNote(nt);return}const s=ev.target.closest(".sum");if(s)showTip(s);else if(tipFor)hideTip()});
+document.addEventListener("mouseover",ev=>{if(T.on)return;const nt=ev.target.closest(".da,.lp,.dq");if(nt){if(tipFor!==nt)showNote(nt);return}const s=ev.target.closest(".sum");if(s&&tipFor!==s)showTip(s);else if(!s&&tipFor)hideTip()});
+document.addEventListener("focusin",ev=>{if(T.on)return;const nt=ev.target.closest(".da,.lp,.dq");if(nt){showNote(nt);return}const s=ev.target.closest(".sum");if(s)showTip(s);else if(tipFor)hideTip()});
 addEventListener("scroll",()=>{if(!T.on)hideTip()},true);
 document.addEventListener("keydown",ev=>{
  if(T.on){if(ev.key==="Escape"){endTour();ev.preventDefault()}else if(ev.key==="ArrowRight"&&!ev.target.matches("button")){stepTour(1)}else if(ev.key==="ArrowLeft"&&!ev.target.matches("button")){stepTour(-1)}return}
@@ -307,7 +310,7 @@ $("#help").addEventListener("click",e=>{if(e.target===$("#help"))$("#help").clos
 const T={on:false,i:0,snap:null};
 const STEPS=[
  {sel:"#q",t:"Chercher dans tous les programmes",x:"Tapez un mot, par exemple « dizaine » ou « bande numérique ». Les résultats s’affichent par notion et par année ; un clic ouvre directement le passage, surligné.",set:()=>{tourHome()}},
- {sel:"#doms",t:"Choisir une notion",x:"Les notions sont classées par domaine, chacun avec sa couleur. Celles en pointillés sont à venir.",set:()=>{tourHome()}},
+ {sel:"#doms",t:"Choisir une notion",x:"Les notions sont classées en huit domaines, ceux du programme du cycle 3, chacun avec sa couleur. Survolez un domaine pour voir ses équivalents aux cycles 1 et 2. Les notions en pointillés sont à venir.",set:()=>{tourHome()}},
  {sel:"#scroll",t:"Le tableau de la notion",x:"Une ligne par entrée, une colonne par année, de la PS à la 6e. Trait plein : objectif d’apprentissage. Pointillés : préparé ou mobilisé. Gros point : première année. Les traits verticaux marquent les charnières GS→CP et CE2→CM1.",set:()=>{tourNotion(null,null)}},
  {sel:".sum[data-sum='4']",t:"En bref",x:"Survolez le titre d’une année pour lire sa synthèse. Sur tablette, un premier toucher l’affiche, un second ouvre le détail.",set:()=>{tourNotion(null,null);requestAnimationFrame(()=>{const e=document.querySelector(".sum[data-sum='4']");if(e)showTip(e)})},tip:true,right:true},
  {sel:".cell[data-row='6'][data-col='4']",t:"Une case = une entrée, une année",x:"Cliquer sur une case ouvre le détail de cette entrée pour cette année-là : ici « Rang et nombres ordinaux » en CE1. Cliquer sur le nom de l’année ouvre tout le contenu de l’année.",set:()=>{tourNotion(null,null)}},

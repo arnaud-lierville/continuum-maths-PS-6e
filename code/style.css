@@ -164,7 +164,7 @@ body.touring .tip{z-index:72}
 body:has(.welcome:not([hidden])) footer{padding-bottom:110px}
 /* menu des notions : une ligne par domaine */
 .doms{display:block!important;border-top:1px solid var(--line)}
-.dom{display:grid;grid-template-columns:230px minmax(0,1fr);gap:8px 20px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.dom{display:grid;grid-template-columns:330px minmax(0,1fr);gap:8px 20px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
 .dom h3{margin:0;font-size:14px;color:var(--ink)}
 .dom .chips{gap:6px 8px}
 .dom .chip{min-height:34px;padding:5px 12px;white-space:nowrap}
@@ -255,3 +255,8 @@ body.d-open .bartools .lbl{position:absolute;width:1px;height:1px;overflow:hidde
 .scol.on,.stile.on{background:var(--panel)}
 .scol.on{background:none}
 @media(max-width:600px){.stit{min-height:0}}
+.dq{cursor:help;border-bottom:1px dotted transparent}.dq:hover,.dq:focus-visible{border-bottom-color:currentColor;outline:none}
+.tip span{white-space:pre-line}
+.renvoi{display:flex;align-items:center;gap:6px;margin:0 0 12px;padding:10px 12px;border:1px dashed var(--line);border-radius:10px;background:var(--bg);font-size:14px}
+.renvoi .ic{color:var(--c)}
+.renvoi>span{font-size:12px;color:var(--soft);white-space:nowrap}.renvoi .linkbtn{text-align:left;font-size:14px}

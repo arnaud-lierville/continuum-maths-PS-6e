@@ -302,7 +302,7 @@ body.touring .tip{z-index:72}
 body:has(.welcome:not([hidden])) footer{padding-bottom:110px}
 /* menu des notions : une ligne par domaine */
 .doms{display:block!important;border-top:1px solid var(--line)}
-.dom{display:grid;grid-template-columns:230px minmax(0,1fr);gap:8px 20px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.dom{display:grid;grid-template-columns:330px minmax(0,1fr);gap:8px 20px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
 .dom h3{margin:0;font-size:14px;color:var(--ink)}
 .dom .chips{gap:6px 8px}
 .dom .chip{min-height:34px;padding:5px 12px;white-space:nowrap}
@@ -393,6 +393,11 @@ body.d-open .bartools .lbl{position:absolute;width:1px;height:1px;overflow:hidde
 .scol.on,.stile.on{background:var(--panel)}
 .scol.on{background:none}
 @media(max-width:600px){.stit{min-height:0}}
+.dq{cursor:help;border-bottom:1px dotted transparent}.dq:hover,.dq:focus-visible{border-bottom-color:currentColor;outline:none}
+.tip span{white-space:pre-line}
+.renvoi{display:flex;align-items:center;gap:6px;margin:0 0 12px;padding:10px 12px;border:1px dashed var(--line);border-radius:10px;background:var(--bg);font-size:14px}
+.renvoi .ic{color:var(--c)}
+.renvoi>span{font-size:12px;color:var(--soft);white-space:nowrap}.renvoi .linkbtn{text-align:left;font-size:14px}
 
 </style>
 </head>
@@ -467,6 +472,7 @@ body.d-open .bartools .lbl{position:absolute;width:1px;height:1px;overflow:hidde
    <div><span class="hmk"><span class="lp">Lecture proposée</span></span><b>Rédaction du continuum</b><span>Fil de la notion, bascules, entrées et leur codage, titres et synthèses des années.</span></div>
   </div>
   <ul class="hnotes">
+   <li><b>Domaines</b> : intitulés du programme du cycle 3 ; leur rapprochement avec les cycles 1 et 2 (au survol d’un domaine) est une lecture proposée.</li>
    <li>Les exemples sont une <b>sélection</b> : les programmes en proposent davantage.</li>
    <li>Multiples et diviseurs (CM1, CM2) seront traités dans une notion à part.</li>
    <li>Références et dates des textes : <button type="button" class="linkbtn" data-sources>fenêtre Sources</button>, avec les liens vers éduscol (connexion nécessaire).</li>
@@ -476,6 +482,7 @@ body.d-open .bartools .lbl{position:absolute;width:1px;height:1px;overflow:hidde
   <dl class="hact2">
    <div><dt>Taper un mot dans la recherche</dt><dd>Résultats par notion et par année ; un clic ouvre le passage, surligné</dd></div>
    <div><dt>Choisir une notion dans le menu</dt><dd>Affiche son tableau ; les notions en pointillés sont à venir</dd></div>
+   <div><dt>Survoler un domaine dans le menu</dt><dd>Ses équivalents aux cycles 1 et 2</dd></div>
    <div><dt>Survoler un titre « En bref »</dt><dd>Synthèse de l’année (sur tablette : premier toucher)</dd></div>
    <div><dt>Cliquer sur une case</dt><dd>Détail de cette entrée pour cette année ; « Tout voir pour l’année » retire le filtre</dd></div>
    <div><dt>Cliquer sur une année ou une entrée</dt><dd>Détail complet de l’année, ou de l’entrée à partir de sa première année</dd></div>
@@ -514,16 +521,20 @@ const LEVELS=["Avant 4 ans (PS)","Dès 4 ans (MS)","Dès 5 ans (GS)","CP","CE1",
 const LBIG=["PS","MS","GS","CP","CE1","CE2","CM1","CM2","6e"];
 const LSMALL=["avant 4 ans","dès 4 ans","dès 5 ans","","","","","",""];
 const SOURCES={P1:"Programme du cycle 1",P2:"Programme du cycle 2",P3:"Programme du cycle 3",L3:"Livret d’accompagnement, avant 4 ans",L4:"Livret d’accompagnement, à partir de 4 ans",L5:"Livret d’accompagnement, à partir de 5 ans",LCP:"Livret d’accompagnement CP",LCE1:"Livret d’accompagnement CE1",LCE2:"Livret d’accompagnement CE2",LCM1:"Livret d’accompagnement CM1",LCM2:"Livret d’accompagnement CM2",L6:"Livret d’accompagnement 6e",GM:"Guide « La construction du nombre à l’école maternelle »",GCP:"Guide « Pour enseigner les nombres, le calcul et la résolution de problèmes au CP »"};
+/* Domaines : intitulés des rubriques du programme du cycle 3, qui énumère lui-même ces domaines
+   (« Organisation du programme »). eq = équivalents aux cycles 1 et 2 : rapprochement proposé (lecture proposée). */
 const DOMAINS=[
- {id:"nc",nom:"Nombres et calcul",c:"#d62839"},
- {id:"rp",nom:"Résolution de problèmes",c:"#b0306f"},
- {id:"gm",nom:"Grandeurs et mesures",c:"#d97300"},
- {id:"eg",nom:"Espace et géométrie",c:"#2e7d32"},
- {id:"ma",nom:"Motifs, algèbre et données",c:"#1f5fbf"},
- {id:"pi",nom:"Pensée informatique",c:"#0f8790"}
+ {id:"nc",nom:"Nombres, calcul et résolution de problèmes",c:"#d62839",eq:{c1:"Découvrir les nombres · Utiliser les nombres pour résoudre des problèmes",c2:"Nombres, calcul et résolution de problèmes"}},
+ {id:"al",nom:"Algèbre",c:"#1f5fbf",eq:{c1:"Se familiariser avec les motifs organisés",c2:"pas de rubrique propre ; les suites sont étudiées avec les nombres ordinaux"}},
+ {id:"gm",nom:"Grandeurs et mesures",c:"#d97300",eq:{c1:"Explorer des grandeurs : la longueur, la masse",c2:"Grandeurs et mesures"}},
+ {id:"eg",nom:"Espace et géométrie",c:"#2e7d32",eq:{c1:"Explorer les solides et les formes planes",c2:"Espace et géométrie"}},
+ {id:"od",nom:"Organisation et gestion de données",c:"#7a3fb0",eq:{c1:"pas de domaine",c2:"Organisation et gestion de données"}},
+ {id:"pb",nom:"Les probabilités",c:"#b0306f",eq:{c1:"pas de domaine",c2:"pas de domaine"}},
+ {id:"pr",nom:"La proportionnalité",c:"#8a6a00",eq:{c1:"pas de domaine",c2:"pas de rubrique propre ; problèmes multiplicatifs"}},
+ {id:"pi",nom:"Initiation à la pensée informatique",c:"#0f8790",eq:{c1:"pas de domaine",c2:"pas de rubrique propre ; codage de déplacements"}}
 ];
 /* Notions prévues, pas encore rédigées */
-const PLANNED=[["nc","Calcul mental et faits numériques"],["nc","Les quatre opérations"],["nc","Fractions"],["nc","Nombres décimaux"],["rp","Problèmes additifs, multiplicatifs, de partage"],["gm","Longueurs, masses, contenances"],["gm","Monnaie"],["gm","Temps et durées"],["eg","Solides et figures planes"],["eg","Repérage dans l’espace"],["ma","Motifs organisés et pensée algébrique"],["ma","Proportionnalité"],["ma","Données"],["pi","Programmation de déplacements"]];
+const PLANNED=[["nc","Les quatre opérations"],["nc","Fractions"],["nc","Nombres décimaux"],["nc","Résolution de problèmes"],["al","Motifs, suites et pensée algébrique"],["gm","Longueurs, masses, contenances"],["gm","Monnaie"],["gm","Temps et durées"],["gm","Aires et volumes"],["gm","Angles"],["eg","Solides et figures planes"],["eg","Repérage et déplacements dans l’espace"],["od","Données"],["pb","Probabilités"],["pr","Proportionnalité"],["pi","Programmation"]];
 const NOTIONS=[];
 
 /* Sources : références, dates et rentrées d'application (fenêtre « Sources »).
@@ -558,6 +569,174 @@ const SOURCES_DOCS={
   {k:"CAL",titre:"Calendrier de mise en œuvre des nouveaux programmes",date:"Document de juillet 2026",fichier:"calendriernouveauxprogrammes-129025.pdf",sha:"cdbefc6818f58933"}
  ]
 };
+
+/* Notion : Calcul mental et faits numériques */
+NOTIONS.push({id:"calcul",nom:"Calcul mental et faits numériques",dom:"nc",
+fil:"À l’école maternelle, les compositions et décompositions des nombres, les doubles et le surcomptage préparent le calcul. Du CP au CE2, le programme organise le calcul mental en trois volets — mémoriser des faits numériques, calculer en s’appuyant sur la numération, apprendre des procédures — avec des repères de fluence chiffrés. Au cours moyen, les mêmes volets s’étendent aux fractions usuelles et aux nombres décimaux ; en 6e, ils prennent la forme d’automatismes.",
+bascules:[[3,"Les résultats rencontrés en maternelle s’écrivent avec « + » et « = » ; la fluence est mesurée en temps limité"],[4,"Tables de multiplication tout au long de l’année ; premières multiplications par 10"],[6,"Le calcul mental s’étend aux fractions usuelles et aux nombres décimaux"],[8,"Plus de rubrique de calcul mental : des automatismes sur les écritures décimales et sur la multiplication ou la division par 10, 100, 1 000"]],
+f:[
+ ["Faits additifs : tables d’addition","111222221"],
+ ["Faits multiplicatifs : doubles, moitiés, tables de multiplication","001222221"],
+ ["Faits sur les fractions et les nombres décimaux","000000223"],
+ ["Numération : ajouter ou soustraire des unités, dizaines, centaines…","000221221"],
+ ["Numération : multiplier ou diviser par 10, 100, 1 000","000022223"],
+ ["Procédures additives et soustractives","001222221"],
+ ["Procédures multiplicatives","000022221"],
+ ["Fluence : restitution rapide","000222111"]],
+L:[
+{t:"Premières compositions",s:"Pas de rubrique de calcul à l’école maternelle : les compositions et décompositions de deux, trois, voire quatre préparent la mémorisation des premiers faits additifs.",
+r:[["entiers","Compositions et décompositions des petits nombres : notion « Nombres entiers et numération »"]]},
+{t:"Compositions jusqu’à six",s:"Les compositions et décompositions verbalisées des nombres jusqu’à six installent des résultats que le CP écrira sous forme d’égalités.",
+r:[["entiers","Compositions et décompositions jusqu’à six : notion « Nombres entiers et numération »"]]},
+{t:"Doubles et surcomptage",s:"Les doubles (« deux et deux font quatre », « deux fois deux font quatre »…) et le surcomptage à partir du plus grand des deux nombres sont les premières procédures de calcul.",
+r:[["entiers","Doubles, décompositions jusqu’à dix et surcomptage : notion « Nombres entiers et numération »"]]},
+{t:"Tables d’addition, doubles et dizaines",s:"Trois types d’apprentissages : mémoriser les tables d’addition, les doubles et les moitiés ; calculer avec les dizaines ; apprendre des procédures enseignées explicitement. Tous les calculs restent inférieurs ou égaux à cent.",
+o:[
+  ["Connaitre dans les deux sens les tables d’addition",[0]],
+  ["Connaitre les doubles et les moitiés de nombres usuels",[1]],
+  ["Ajouter ou soustraire 1 ou 2 à un nombre",[3]],
+  ["Ajouter ou soustraire 10 à un nombre",[3]],
+  ["Ajouter ou soustraire 20, 30, 40, 50, 60, 70, 80 ou 90 à un nombre",[3]],
+  ["Trouver le complément d’un nombre à la dizaine supérieure",[5]],
+  ["Ajouter un nombre inférieur à 9 à un nombre",[5]],
+  ["Ajouter 9 à un nombre",[5]],
+  ["Ajouter deux nombres inférieurs à 100",[5]],
+  ["Déterminer la moitié d’un nombre pair",[1,5]],
+  ["Soustraire un nombre inférieur à 10 à un nombre entier de dizaines",[5]]],
+m:[
+  ["Sur son ardoise, l’élève peut simplement écrire le résultat intermédiaire permettant d’alléger sa mémoire de travail",[5]],
+  ["Arbre à calcul pour décomposer les nombres en dizaines et unités",[5],"Relevé dans le livret d’accompagnement CP"]],
+e:[
+  ["P2","L’élève peut ainsi compléter des « égalités à trou » du type : 4 + … = 12 ; 5 + 3 = … ; 10 = 7 + …",[0]],
+  ["P2","À la fin du CP, l’élève peut compléter huit égalités de ce type en une minute",[0,1,7]],
+  ["P2","Pour les calculs effectués mentalement en s’appuyant sur la numération ou sur des procédures apprises, la fluence attendue en fin de CP est la restitution de neuf résultats en trois minutes",[7]],
+  ["P2","L’élève sait que, pour soustraire 2 à un nombre, il peut soustraire 1 et encore 1",[3]],
+  ["P2","« J’enlève une dizaine aux trois dizaines, cela fait deux dizaines. Donc 37 - 10 = 27. »",[3]],
+  ["P2","L’élève sait que, pour ajouter 9 à un nombre, il peut ajouter 10 puis soustraire 1",[5]],
+  ["P2","Pour calculer 47 + 8, aller d’abord à la dizaine supérieure (47 + 3 = 50), puis ajouter ce qui reste (50 + 5 = 55)",[5],"Exemple résumé"],
+  ["P2","Pour calculer la moitié de 46 : 46 = 40 + 6 ; la moitié de 40 est 20, la moitié de 6 est 3 ; 20 + 3 = 23",[1,5],"Exemple résumé"],
+  ["LCP","Séquence « ajouter deux nombres inférieurs à 100 » : additionner séparément dizaines et unités à l’aide de l’arbre à calcul, puis recomposer le total, jusqu’à l’automatisation sans support écrit",[5],"Séquence résumée"]],
+v:[
+  ["Certaines procédures de calcul mental peuvent nécessiter de garder des résultats intermédiaires en mémoire, ce qui peut être difficile pour certains élèves",[5]],
+  ["Les procédures indiquées dans le programme doivent faire l’objet de séquences d’enseignement explicite et donner lieu à une trace écrite",[5]],
+  ["Tous les travaux de calcul mental sont menés sur le champ numérique du CP (nombres jusqu’à 100), dans le sens où les nombres en jeu et les résultats cherchés sont tous inférieurs ou égaux à cent",[3,5]],
+  ["Les égalités à trou comportant un signe « - » demandent plus de temps : elles ne sont pas proposées dans un test de fluence de faits mémorisés, mais peuvent l’être dans un test de fluence de procédures",[0,7],"Résumé des exemples de réussite du programme du cycle 2"],
+  ["Il convient donc d’entrainer régulièrement les élèves à de tels tests afin d’en faire de véritables routines intégrées aux apprentissages, n’engendrant plus de stress et permettant de valoriser les progrès réalisés afin de renforcer la confiance en soi et la réussite de chacun",[7]],
+  ["Afin de privilégier le développement d’habiletés et de compétences solides en calcul, tant mental que posé, les élèves ne seront pas amenés à utiliser de calculatrice au cycle 2",[]]]},
+{t:"Tables de multiplication et centaines",s:"Les tables d’addition continuent d’être travaillées ; les tables de multiplication s’apprennent progressivement sur toute l’année. Le calcul s’appuie sur les dizaines et les centaines, et la distributivité apparaît pour les produits de 11 à 19 par un nombre inférieur à 10.",
+o:[
+  ["Connaitre dans les deux sens les tables d’addition",[0]],
+  ["Connaitre dans les deux sens les tables de multiplication",[1]],
+  ["Connaitre des faits multiplicatifs usuels",[1]],
+  ["Ajouter ou soustraire un nombre entier de dizaines à un nombre",[3]],
+  ["Ajouter ou soustraire un nombre entier de centaines à un nombre",[3]],
+  ["Multiplier par 10 un nombre inférieur à 100",[4]],
+  ["Ajouter 9, 19 ou 29 à un nombre",[5]],
+  ["Soustraire 9 à un nombre",[5]],
+  ["Soustraire un nombre inférieur à 9 à un nombre",[5]],
+  ["Déterminer la moitié d’un nombre pair",[1,5]],
+  ["Calculer le produit d’un nombre compris entre 11 et 19 par un nombre inférieur à 10 en décomposant le plus grand des deux facteurs en la somme de deux nombres (propriété de distributivité de la multiplication par rapport à l’addition)",[6]]],
+m:[
+  ["Un outil du type « glisse-nombres » peut être utilisé pour accompagner les premières multiplications par 10, en complément de la verbalisation de la procédure en termes d’unités de numération",[4]]],
+e:[
+  ["P2","L’élève sait compléter des « égalités à trou » du type : 4 + … = 12 ; 5 + 3 = … ; 10 = 7 + …",[0]],
+  ["P2","À la fin du CE1, l’élève sait compléter douze égalités de ce type en une minute",[0,7]],
+  ["P2","L’élève peut compléter des égalités à trou du type 4 × … = 12 ; 5 × 3 = …",[1],"Exemple abrégé"],
+  ["P2","À la fin du CE1, l’élève peut compléter huit égalités de ce type en une minute",[1,7]],
+  ["P2","L’élève connait les multiples de 25 suivants : 1 × 25 = 25, 2 × 25 = 50, 3 × 25 = 75 et 4 × 25 = 100",[1]],
+  ["P2","Pour les calculs effectués mentalement en s’appuyant sur la numération ou sur des procédures apprises, la fluence attendue en fin de CE1 est la restitution de douze résultats en trois minutes",[7]],
+  ["P2","L’élève s’appuie sur la numération pour effectuer rapidement et mentalement des calculs sans retenue comme les suivants : 234 + 60 ; 541 - 20 ; 354 + 500 ; 765 - 200",[3]],
+  ["P2","L’élève sait ajouter 9, 19 ou 29 à un nombre en ajoutant 10, 20 ou 30, puis en retranchant 1",[5]],
+  ["P2","L’élève sait que, pour soustraire 9 à un nombre, il peut lui retrancher 10 puis ajouter 1",[5]],
+  ["P2","L’élève sait verbaliser « 13 fois 7, c’est 10 fois 7 plus 3 fois 7. »",[6]],
+  ["LCE1","Séquence « ajouter 9, 19 ou 29 » : ajouter 20 puis retrancher 1, en vérifiant avec du matériel de manipulation",[5],"Séquence résumée"],
+  ["LCE1","Séquence « construire et mémoriser à long terme la table de 7 » : s’appuyer sur la commutativité et les tables connues, puis sur la distributivité, avec des rappels réguliers",[1,6],"Séquence résumée"]],
+v:[
+  ["L’apprentissage des tables de multiplication s’étale sur l’année scolaire tout entière, de manière progressive",[1]],
+  ["La mémorisation des résultats des tables étudiées en fin d’année pourra être encore imparfaite en fin de CE1 ; elle sera renforcée au CE2",[1]],
+  ["Les procédures de calcul mental enseignées au CP sont utilisées tout au long du CE1, afin de renforcer leur automatisation",[5]],
+  ["Tous les travaux de calcul mental sont menés sur le champ numérique du CE1, dans le sens où les nombres en jeu et les résultats cherchés sont tous inférieurs ou égaux à 1 000",[3,5]]]},
+{t:"Multiplier par 4, par 8, par 10 ou 100",s:"Les tables d’addition et de multiplication continuent d’être mémorisées avec une fluence renforcée. Les procédures multiplicatives se développent : multiplier par 4 ou par 8 par doublements successifs, par un nombre entier de dizaines, et distributivité jusqu’à 99.",
+o:[
+  ["Connaitre dans les deux sens les tables d’addition",[0]],
+  ["Connaitre dans les deux sens les tables de multiplication",[1]],
+  ["Connaitre des faits multiplicatifs usuels",[1]],
+  ["Multiplier un nombre entier par 10 ou 100",[4]],
+  ["Ajouter 8, 9, 18, 19, 28, 29, 38 ou 39 à un nombre",[5]],
+  ["Soustraire 9, 19, 29 ou 39 à un nombre",[5]],
+  ["Multiplier un nombre entier par 4 ou par 8",[6]],
+  ["Multiplier un nombre inférieur à 10 par un nombre entier de dizaines",[6]],
+  ["Calculer le produit d’un nombre compris entre 11 et 99 par un nombre inférieur à 10 en décomposant le plus grand des deux facteurs en la somme de deux nombres (propriété de distributivité de la multiplication par rapport à l’addition)",[6]]],
+m:[
+  ["Un outil du type « glisse-nombres » peut être utilisé pour accompagner les premières multiplications par 10, en complément de la verbalisation de la procédure en termes d’unités de numération",[4]]],
+e:[
+  ["P2","L’élève sait compléter des « égalités à trou » du type : 4 + … = 12 ; 5 + 3 = … ; 10 = 7 + …",[0]],
+  ["P2","À la fin du CE2, l’élève peut compléter quinze égalités de ce type en une minute",[0,7]],
+  ["P2","L’élève sait compléter des « égalités à trou » du type : 7 × … = 42 ; 9 × 6 = … ; 70 = 7 × …",[1]],
+  ["P2","À la fin du CE2, l’élève peut compléter douze égalités de ce type en une minute",[1,7]],
+  ["P2","L’élève connait les décompositions multiplicatives de 60 : 1 × 60, 2 × 30, 3 × 20, 4 × 15, 5 × 12 et 6 × 10",[1]],
+  ["P2","Pour les calculs effectués mentalement en s’appuyant sur la numération ou sur des procédures apprises, la fluence attendue en fin de CE2 est la restitution de quinze résultats en trois minutes",[7]],
+  ["P2","L’élève sait, par exemple, que pour ajouter 38 à un nombre, il peut lui ajouter 40 puis retrancher 2",[5]],
+  ["P2","L’élève sait que multiplier par 4 revient à multiplier par 2 et encore par 2",[6]],
+  ["P2","L’élève sait verbaliser « 23 fois 7, c’est 20 fois 7 plus 3 fois 7. »",[6]],
+  ["LCE2","Séquence « multiplier un nombre par 4 » : utiliser le double du double, s’entraîner par des exercices courts, puis repérer les cas où la procédure n’est pas utile (dizaines entières, petits nombres)",[6],"Séquence résumée"]],
+v:[
+  ["Les procédures de calcul mental enseignées au CP et au CE1 sont utilisées tout au long du CE2, afin de renforcer leur automatisation",[5,6]],
+  ["Tous les travaux de calcul mental sont menés sur le champ numérique du CE2 uniquement, dans le sens où les nombres en jeu et les résultats cherchés sont inférieurs ou égaux à 10 000",[3,5,6]]]},
+{t:"Vers les fractions et les décimaux",s:"Les trois volets du calcul mental se poursuivent et s’étendent : faits numériques sur les fractions usuelles, calculs sur les nombres décimaux sans retenue, multiplication par 5 et distributivité dans des cas simples.",
+o:[
+  ["Connaître des faits numériques usuels relatifs aux nombres entiers",[0,1]],
+  ["Connaître quelques relations entre des fractions usuelles",[2]],
+  ["Connaître l’écriture décimale de fractions usuelles",[2]],
+  ["Ajouter ou soustraire un nombre entier inférieur à 10, d’unités, de dizaines, de centaines, de dixièmes ou de centièmes à un nombre décimal, lorsqu’il n’y a pas de retenue",[3]],
+  ["Multiplier un nombre entier par 10, 100 ou 1 000",[4]],
+  ["Multiplier un nombre décimal par 10",[4]],
+  ["Diviser un nombre décimal par 10",[4]],
+  ["Ajouter ou soustraire 8, 9, 18, 19, 28, 29, 38 ou 39, à un nombre",[5]],
+  ["Multiplier un nombre entier inférieur à 10 par un nombre entier de dizaines ou de centaines",[6]],
+  ["Multiplier un nombre entier par 4 ou par 8",[6]],
+  ["Multiplier un nombre entier par 5",[6]],
+  ["Utiliser la distributivité de la multiplication par rapport à l’addition dans des cas simples",[6]]],
+e:[
+  ["LCM1","Séquence « multiplier un nombre entier par 5 » : enseigner la procédure, l’automatiser, puis repérer les cas où elle n’est pas efficiente",[6],"Séquence résumée"]],
+v:[
+  ["Au cours moyen, la mémorisation des résultats des tables d’addition et de multiplication se poursuit avec une fluence qui se renforce tout au long de l’année scolaire",[0,1,7]],
+  ["Les procédures doivent être explicitées et donner lieu à une trace écrite",[5,6]],
+  ["L’entraînement à une restitution rapide des résultats dans un climat serein et motivant aide les élèves à renforcer la mémorisation et l’automatisation des procédures",[7]],
+  ["Certaines procédures de calcul mental peuvent nécessiter de garder des résultats intermédiaires en mémoire, ce qui peut être difficile pour certains élèves",[5,6]]]},
+{t:"Décimaux : ajouter, doubler, multiplier par 5 ou 50",s:"Les faits numériques s’enrichissent (moitiés des nombres impairs jusqu’à 15) ; les calculs sur les décimaux s’étendent aux retenues et à la multiplication ou division par 10, 100, 1 000 ; les procédures portent sur les doubles, moitiés et multiplications de nombres décimaux.",
+o:[
+  ["Connaître des faits numériques usuels avec des entiers",[0,1]],
+  ["Connaître la moitié des nombres impairs jusqu’à 15",[1]],
+  ["Connaître quelques relations entre des fractions usuelles",[2]],
+  ["Connaître l’écriture décimale de fractions usuelles",[2]],
+  ["Ajouter ou soustraire un nombre entier à un nombre décimal lorsqu’il n’y a pas de retenue",[3]],
+  ["Ajouter un nombre entier à un nombre décimal lorsqu’il y a une retenue",[3]],
+  ["Multiplier un nombre décimal par 10, 100 ou 1 000",[4]],
+  ["Diviser un nombre décimal par 10, 100 ou 1 000",[4]],
+  ["Ajouter deux nombres décimaux inférieurs à 10, s’écrivant avec au plus un chiffre après la virgule",[5]],
+  ["Ajouter ou soustraire 8, 9, 18, 19, 28, 29, …, 98 ou 99 à un nombre",[5]],
+  ["Multiplier un nombre entier, inférieur à 10, de dizaines, de centaines ou de milliers par un nombre entier, inférieur à 10, de dizaines, de centaines ou de milliers",[6]],
+  ["Utiliser la distributivité de la multiplication par rapport à l’addition dans des cas simples",[6]],
+  ["Calculer le double d’un nombre décimal dans des cas simples",[6]],
+  ["Calculer la moitié d’un nombre décimal dans des cas simples",[6]],
+  ["Diviser un nombre entier par 4 ou par 8",[6]],
+  ["Multiplier un nombre décimal par 5",[6]],
+  ["Multiplier un nombre décimal par 50",[6]]],
+v:[
+  ["Les procédures de calcul mental enseignées au cycle 2 et au CM1 sont utilisées tout au long de l’année, afin de renforcer leur automatisation",[5,6]],
+  ["Il est par ailleurs préférable que cet entraînement soit détaché de toute pression évaluative",[7]]]},
+{t:"Des automatismes sur les écritures décimales",s:"Le programme de 6e n’a plus de rubrique « calcul mental » : les faits et procédures deviennent des automatismes, notamment les équivalences entre fractions décimales et écritures décimales, et la multiplication ou la division par 10, 100, 1 000.",
+a:[
+  ["L’élève restitue de manière automatique les équivalences d’écriture suivantes : 1/10 = 0,1 ; 1/100 = 0,01 ; 1/1 000 = 0,001",[2],"Fractions écrites en ligne"],
+  ["L’élève passe de manière automatique d’une écriture sous forme de fraction décimale ou de somme de fractions décimales à une écriture décimale, et inversement",[2]],
+  ["L’élève applique de manière automatique la procédure de multiplication d’un nombre décimal par 1, par 10, par 100 ou par 1 000, en lien avec la numération",[4]],
+  ["Il applique de manière automatique la procédure de division d’un nombre décimal par 1, par 10, par 100 ou par 1 000",[4]]],
+m:[
+  ["Outil du type « glisse-nombres », en complément de la verbalisation en unités de numération, jusqu’à l’automatisation",[4],"Relevé dans le programme du cycle 3"]],
+v:[
+  ["Par le biais d’activités rituelles de calcul et la verbalisation de procédures, l’élève mémorise des connaissances et des procédures en vue de leur automatisation",[7]]]}
+]});
 
 /* Notion : Nombres entiers et numération */
 NOTIONS.push(
@@ -823,7 +1002,7 @@ p:[
   ["Découverte de la numération sexagésimale paléo-babylonienne, qui repose sur les mêmes principes que le système utilisé pour exprimer des durées en heures, minutes et secondes", [], "Résumé du programme du cycle 3"]]}
 ]});
 
-const ICONS={"book-open": "<path d=\"M12 5v16\" /> <path d=\"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z\" />", "calculator": "<rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\" /> <line x1=\"8\" x2=\"16\" y1=\"6\" y2=\"6\" /> <line x1=\"16\" x2=\"16\" y1=\"14\" y2=\"18\" /> <path d=\"M16 10h.01\" /> <path d=\"M12 10h.01\" /> <path d=\"M8 10h.01\" /> <path d=\"M12 14h.01\" /> <path d=\"M8 14h.01\" /> <path d=\"M12 18h.01\" /> <path d=\"M8 18h.01\" />", "puzzle": "<path d=\"M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z\" />", "ruler": "<path d=\"M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z\" /> <path d=\"m14.5 12.5 2-2\" /> <path d=\"m11.5 9.5 2-2\" /> <path d=\"m8.5 6.5 2-2\" /> <path d=\"m17.5 15.5 2-2\" />", "shapes": "<path d=\"M8.3 10a.7.7 0 0 1-.626-1.079L11.4 3a.7.7 0 0 1 1.198-.043L16.3 8.9a.7.7 0 0 1-.572 1.1Z\" /> <rect x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"1\" /> <circle cx=\"17.5\" cy=\"17.5\" r=\"3.5\" />", "variable": "<path d=\"M8 21s-4-3-4-9 4-9 4-9\" /> <path d=\"M16 3s4 3 4 9-4 9-4 9\" /> <line x1=\"15\" x2=\"9\" y1=\"9\" y2=\"15\" /> <line x1=\"9\" x2=\"15\" y1=\"9\" y2=\"15\" />", "code-xml": "<path d=\"m18 16 4-4-4-4\" /> <path d=\"m6 8-4 4 4 4\" /> <path d=\"m14.5 4-5 16\" />", "chevron-left": "<path d=\"m15 18-6-6 6-6\" />", "chevron-right": "<path d=\"m9 18 6-6-6-6\" />", "chevron-down": "<path d=\"m6 9 6 6 6-6\" />", "route": "<path d=\"M9 5h8.5a1 1 0 0 1 0 7h-11a1 1 0 0 0 0 7H15\" /> <circle cx=\"18\" cy=\"19\" r=\"3\" /> <circle cx=\"6\" cy=\"5\" r=\"3\" />", "circle-help": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5\" /> <path d=\"M12 17h.01\" />", "house": "<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\" /> <path d=\"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\" />", "search": "<path d=\"m21 21-4.34-4.34\" /> <circle cx=\"11\" cy=\"11\" r=\"8\" />", "maximize": "<path d=\"M8 3H5a2 2 0 0 0-2 2v3\" /> <path d=\"M21 8V5a2 2 0 0 0-2-2h-3\" /> <path d=\"M3 16v3a2 2 0 0 0 2 2h3\" /> <path d=\"M16 21h3a2 2 0 0 0 2-2v-3\" />", "minimize": "<path d=\"M8 3v3a2 2 0 0 1-2 2H3\" /> <path d=\"M21 8h-3a2 2 0 0 1-2-2V3\" /> <path d=\"M3 16h3a2 2 0 0 1 2 2v3\" /> <path d=\"M16 21v-3a2 2 0 0 1 2-2h3\" />", "x": "<path d=\"M18 6 6 18\" /> <path d=\"m6 6 12 12\" />"};
+const ICONS={"percent": "<line x1=\"19\" x2=\"5\" y1=\"5\" y2=\"19\" /> <circle cx=\"6.5\" cy=\"6.5\" r=\"2.5\" /> <circle cx=\"17.5\" cy=\"17.5\" r=\"2.5\" />", "dices": "<rect width=\"12\" height=\"12\" x=\"2\" y=\"10\" rx=\"2\" ry=\"2\" /> <path d=\"m17.92 14 3.5-3.5a2.24 2.24 0 0 0 0-3l-5-4.92a2.24 2.24 0 0 0-3 0L10 6\" /> <path d=\"M6 18h.01\" /> <path d=\"M10 14h.01\" /> <path d=\"M15 6h.01\" /> <path d=\"M18 9h.01\" />", "chart-column": "<path d=\"M3 3v16a2 2 0 0 0 2 2h16\" /> <path d=\"M18 17V9\" /> <path d=\"M13 17V5\" /> <path d=\"M8 17v-3\" />", "book-open": "<path d=\"M12 5v16\" /> <path d=\"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z\" />", "calculator": "<rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\" /> <line x1=\"8\" x2=\"16\" y1=\"6\" y2=\"6\" /> <line x1=\"16\" x2=\"16\" y1=\"14\" y2=\"18\" /> <path d=\"M16 10h.01\" /> <path d=\"M12 10h.01\" /> <path d=\"M8 10h.01\" /> <path d=\"M12 14h.01\" /> <path d=\"M8 14h.01\" /> <path d=\"M12 18h.01\" /> <path d=\"M8 18h.01\" />", "puzzle": "<path d=\"M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z\" />", "ruler": "<path d=\"M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z\" /> <path d=\"m14.5 12.5 2-2\" /> <path d=\"m11.5 9.5 2-2\" /> <path d=\"m8.5 6.5 2-2\" /> <path d=\"m17.5 15.5 2-2\" />", "shapes": "<path d=\"M8.3 10a.7.7 0 0 1-.626-1.079L11.4 3a.7.7 0 0 1 1.198-.043L16.3 8.9a.7.7 0 0 1-.572 1.1Z\" /> <rect x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"1\" /> <circle cx=\"17.5\" cy=\"17.5\" r=\"3.5\" />", "variable": "<path d=\"M8 21s-4-3-4-9 4-9 4-9\" /> <path d=\"M16 3s4 3 4 9-4 9-4 9\" /> <line x1=\"15\" x2=\"9\" y1=\"9\" y2=\"15\" /> <line x1=\"9\" x2=\"15\" y1=\"9\" y2=\"15\" />", "code-xml": "<path d=\"m18 16 4-4-4-4\" /> <path d=\"m6 8-4 4 4 4\" /> <path d=\"m14.5 4-5 16\" />", "chevron-left": "<path d=\"m15 18-6-6 6-6\" />", "chevron-right": "<path d=\"m9 18 6-6-6-6\" />", "chevron-down": "<path d=\"m6 9 6 6 6-6\" />", "route": "<path d=\"M9 5h8.5a1 1 0 0 1 0 7h-11a1 1 0 0 0 0 7H15\" /> <circle cx=\"18\" cy=\"19\" r=\"3\" /> <circle cx=\"6\" cy=\"5\" r=\"3\" />", "circle-help": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5\" /> <path d=\"M12 17h.01\" />", "house": "<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\" /> <path d=\"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\" />", "search": "<path d=\"m21 21-4.34-4.34\" /> <circle cx=\"11\" cy=\"11\" r=\"8\" />", "maximize": "<path d=\"M8 3H5a2 2 0 0 0-2 2v3\" /> <path d=\"M21 8V5a2 2 0 0 0-2-2h-3\" /> <path d=\"M3 16v3a2 2 0 0 0 2 2h3\" /> <path d=\"M16 21h3a2 2 0 0 0 2-2v-3\" />", "minimize": "<path d=\"M8 3v3a2 2 0 0 1-2 2H3\" /> <path d=\"M21 8h-3a2 2 0 0 1-2-2V3\" /> <path d=\"M3 16h3a2 2 0 0 1 2 2v3\" /> <path d=\"M16 21v-3a2 2 0 0 1 2-2h3\" />", "x": "<path d=\"M18 6 6 18\" /> <path d=\"m6 6 12 12\" />"};
 const ic=(n,c)=>`<svg class="ic${c?" "+c:""}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]}</svg>`;
 /* Icônes : Lucide (lucide.dev), licence ISC */
 
@@ -837,7 +1016,8 @@ const CYC=[["Cycle 1 · repères par âge",3],["Cycle 2",3],["Cycle 3",3]];
 const HINGE=[3,6];
 const STAT=["absente","préparée ou mobilisée","objectif d’apprentissage","acquis attendu ou automatisme"];
 const FIELDS=["o","a","m","e","v"];
-const DOMICON={nc:"calculator",rp:"puzzle",gm:"ruler",eg:"shapes",ma:"variable",pi:"code-xml"};
+const DOMICON={nc:"calculator",al:"variable",gm:"ruler",eg:"shapes",od:"chart-column",pb:"dices",pr:"percent",pi:"code-xml"};
+const domNote=d=>`Intitulé du programme du cycle 3.\nCycle 2 : ${d.eq.c2}.\nCycle 1 : ${d.eq.c1}.\nRapprochement entre cycles : lecture proposée.`;
 const EDUSCOL={1:"https://eduscol.education.gouv.fr/4674/acquerir-les-premiers-outils-mathematiques-cycle-1",2:"https://eduscol.education.gouv.fr/4746/ressources-d-accompagnement-du-programme-de-mathematiques-au-cycle-2",3:"https://eduscol.education.gouv.fr/5712/ressources-d-accompagnement-du-programme-de-mathematiques-au-cycle-3"};
 const SRCCYC={P1:1,L3:1,L4:1,L5:1,P2:2,LCP:2,LCE1:2,LCE2:2,P3:3,LCM1:3,LCM2:3,L6:3};
 const srcLink=(k,low)=>{const l0=SOURCES[k]||k,lab=esc(low?"le "+l0[0].toLowerCase()+l0.slice(1):l0),c=SRCCYC[k];return c?`<a href="${EDUSCOL[c]}" target="_blank" rel="noopener" title="Ouvrir la page éduscol du cycle ${c} (nouvel onglet)">${lab} <span aria-hidden="true">↗</span></a>`:lab};
@@ -861,7 +1041,7 @@ const hl=(t,q)=>{t=String(t);if(!q)return esc(t);const nt=norm(t),nq=norm(q);let
 
 /* ---------- étape 1 : menu et recherche ---------- */
 function renderPicker(hits){
- $("#doms").innerHTML=DOMAINS.map(d=>`<div class="dom" style="--dc:${d.c}"><h3><span class="dic">${ic(DOMICON[d.id])}</span>${esc(d.nom)}</h3><div class="chips">${
+ $("#doms").innerHTML=DOMAINS.map(d=>`<div class="dom" style="--dc:${d.c}"><h3><span class="dic">${ic(DOMICON[d.id])}</span><span class="dq" tabindex="0" role="note" data-note="${esc(domNote(d))}">${esc(d.nom)}</span></h3><div class="chips">${
   NOTIONS.filter(n=>n.dom===d.id).map(n=>{const c=hits?(hits.has(n.id)?" hit":" dim"):"";return `<button class="chip${c}" type="button" data-n="${n.id}" aria-pressed="${n.id===st.n}">${esc(n.nom)}${hits&&hits.has(n.id)?`<small>${hits.get(n.id)}</small>`:""}</button>`}).join("")
  }${PLANNED.filter(p=>p[0]===d.id).map(p=>`<span class="chip soon${hits?" dim":""}" title="Notion à venir">${esc(p[1])}</span>`).join("")}</div></div>`).join("")+`<p class="domleg"><span class="chip">Notion disponible</span><span class="chip soon">Notion à venir</span></p>`;
 }
@@ -986,9 +1166,10 @@ function renderDrawer(){
  if(c!=null&&fs[c].v[i]===0){
   const near=fs[c].v.map((v,k)=>[v,k]).filter(([v])=>v>0).map(([,k])=>LBIG[k]);
   body=`<p class="empty">Cette ${WORD} n’apparaît pas explicitement dans le programme de ${esc(LEVELS[i])}.${near.length?` Elle est présente en ${near.join(", ")}.`:""}</p>`+body;
- }else if(!body)body=`<p class="empty">Rien d’explicite dans les documents pour cette année${c!=null?" et cette "+WORD:""}.</p>`;
+ }else if(!body&&!(x.r&&x.r.length))body=`<p class="empty">Rien d’explicite dans les documents pour cette année${c!=null?" et cette "+WORD:""}.</p>`;
  if(c!=null&&hidden)body+=`<p class="more"><button type="button" id="unfilt2">${hidden} autre${hidden>1?"s":""} élément${hidden>1?"s":""} de l’année ne concerne${hidden>1?"nt":""} pas cette ${WORD} · tout voir</button></p>`;
  if(!seen("astuce"))body=`<p class="astuce"><span>Astuce : <kbd>←</kbd> <kbd>→</kbd> pour changer d’année, <kbd>Échap</kbd> pour fermer, bouton ${ic("maximize")} pour le plein écran.</span><button type="button" id="astok" aria-label="Masquer l’astuce">×</button></p>`+body;
+ if(x.r&&x.r.length)body=x.r.map(([nid,t])=>`<p class="renvoi"><span>Voir aussi</span>${ic("chevron-right")}<button type="button" class="linkbtn" data-goto="${nid}" data-l="${i}">${esc(t)}</button></p>`).join("")+body;
  $("#dbody").innerHTML=body;
  const has={o:x.o,a:x.a,m:x.m,e:x.e,v:(x.v||[]).concat(c==null?(x.p||[]).map(t=>[txt(t),[]]):[])};
  let any=false;
@@ -1048,7 +1229,7 @@ function copyText(){
  return t;
 }
 document.addEventListener("click",ev=>{
- const nt=ev.target.closest(".da,.lp");if(nt){ev.preventDefault();ev.stopPropagation();if(tipFor===nt)hideTip();else showNote(nt);return}
+ const nt=ev.target.closest(".da,.lp,.dq");if(nt){ev.preventDefault();ev.stopPropagation();if(tipFor===nt)hideTip();else showNote(nt);return}
  const s=ev.target.closest(".sum");
  if(s&&s._skip){s._skip=false;ev.preventDefault();return}
  const ch=ev.target.closest(".chip[data-n]");if(ch){go({n:ch.dataset.n,hl:""});return}
@@ -1056,6 +1237,7 @@ document.addEventListener("click",ev=>{
  const tg=ev.target.closest("#filt .tag");if(tg){go({c:+tg.dataset.c});return}
  const m=ev.target.closest("#map [data-l]");if(m){hideTip();go({l:+m.dataset.l,c:m.dataset.c!=null?+m.dataset.c:null,hl:""},true);return}
  if(ev.target.closest("#astok")){mark("astuce");const a=document.querySelector(".astuce");if(a)a.remove();return}
+ const gt=ev.target.closest("[data-goto]");if(gt){go({n:gt.dataset.goto,l:+gt.dataset.l,c:null,hl:""},true);return}
  if(ev.target.closest("#unfilt,#unfilt2")){go({c:null});return}
  const g=ev.target.closest(".tog");if(g){st.show[g.dataset.k]=!st.show[g.dataset.k];try{localStorage.setItem("cont-ps6-show",JSON.stringify(st.show))}catch(e){}renderDrawer();return}
  if(ev.target.closest("#prev")&&st.l>0){go({l:st.l-1});return}
@@ -1073,8 +1255,8 @@ document.addEventListener("click",ev=>{
  if(ev.target.closest("#copy")){const b=$("#copy");Promise.resolve().then(()=>navigator.clipboard.writeText(copyText())).then(()=>{b.textContent="Copié"},()=>{b.textContent="Copie refusée"}).finally(()=>setTimeout(()=>{b.textContent="Copier le continuum"},1800))}
 });
 document.addEventListener("pointerdown",ev=>{const s=ev.target.closest(".sum");if(s&&ev.pointerType==="touch"&&tipFor!==s){showTip(s);s._skip=true}});
-document.addEventListener("mouseover",ev=>{if(T.on)return;const nt=ev.target.closest(".da,.lp");if(nt){if(tipFor!==nt)showNote(nt);return}const s=ev.target.closest(".sum");if(s&&tipFor!==s)showTip(s);else if(!s&&tipFor)hideTip()});
-document.addEventListener("focusin",ev=>{if(T.on)return;const nt=ev.target.closest(".da,.lp");if(nt){showNote(nt);return}const s=ev.target.closest(".sum");if(s)showTip(s);else if(tipFor)hideTip()});
+document.addEventListener("mouseover",ev=>{if(T.on)return;const nt=ev.target.closest(".da,.lp,.dq");if(nt){if(tipFor!==nt)showNote(nt);return}const s=ev.target.closest(".sum");if(s&&tipFor!==s)showTip(s);else if(!s&&tipFor)hideTip()});
+document.addEventListener("focusin",ev=>{if(T.on)return;const nt=ev.target.closest(".da,.lp,.dq");if(nt){showNote(nt);return}const s=ev.target.closest(".sum");if(s)showTip(s);else if(tipFor)hideTip()});
 addEventListener("scroll",()=>{if(!T.on)hideTip()},true);
 document.addEventListener("keydown",ev=>{
  if(T.on){if(ev.key==="Escape"){endTour();ev.preventDefault()}else if(ev.key==="ArrowRight"&&!ev.target.matches("button")){stepTour(1)}else if(ev.key==="ArrowLeft"&&!ev.target.matches("button")){stepTour(-1)}return}
@@ -1136,7 +1318,7 @@ $("#help").addEventListener("click",e=>{if(e.target===$("#help"))$("#help").clos
 const T={on:false,i:0,snap:null};
 const STEPS=[
  {sel:"#q",t:"Chercher dans tous les programmes",x:"Tapez un mot, par exemple « dizaine » ou « bande numérique ». Les résultats s’affichent par notion et par année ; un clic ouvre directement le passage, surligné.",set:()=>{tourHome()}},
- {sel:"#doms",t:"Choisir une notion",x:"Les notions sont classées par domaine, chacun avec sa couleur. Celles en pointillés sont à venir.",set:()=>{tourHome()}},
+ {sel:"#doms",t:"Choisir une notion",x:"Les notions sont classées en huit domaines, ceux du programme du cycle 3, chacun avec sa couleur. Survolez un domaine pour voir ses équivalents aux cycles 1 et 2. Les notions en pointillés sont à venir.",set:()=>{tourHome()}},
  {sel:"#scroll",t:"Le tableau de la notion",x:"Une ligne par entrée, une colonne par année, de la PS à la 6e. Trait plein : objectif d’apprentissage. Pointillés : préparé ou mobilisé. Gros point : première année. Les traits verticaux marquent les charnières GS→CP et CE2→CM1.",set:()=>{tourNotion(null,null)}},
  {sel:".sum[data-sum='4']",t:"En bref",x:"Survolez le titre d’une année pour lire sa synthèse. Sur tablette, un premier toucher l’affiche, un second ouvre le détail.",set:()=>{tourNotion(null,null);requestAnimationFrame(()=>{const e=document.querySelector(".sum[data-sum='4']");if(e)showTip(e)})},tip:true,right:true},
  {sel:".cell[data-row='6'][data-col='4']",t:"Une case = une entrée, une année",x:"Cliquer sur une case ouvre le détail de cette entrée pour cette année-là : ici « Rang et nombres ordinaux » en CE1. Cliquer sur le nom de l’année ouvre tout le contenu de l’année.",set:()=>{tourNotion(null,null)}},

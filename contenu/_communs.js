@@ -8,16 +8,20 @@ const LEVELS=["Avant 4 ans (PS)","Dès 4 ans (MS)","Dès 5 ans (GS)","CP","CE1",
 const LBIG=["PS","MS","GS","CP","CE1","CE2","CM1","CM2","6e"];
 const LSMALL=["avant 4 ans","dès 4 ans","dès 5 ans","","","","","",""];
 const SOURCES={P1:"Programme du cycle 1",P2:"Programme du cycle 2",P3:"Programme du cycle 3",L3:"Livret d’accompagnement, avant 4 ans",L4:"Livret d’accompagnement, à partir de 4 ans",L5:"Livret d’accompagnement, à partir de 5 ans",LCP:"Livret d’accompagnement CP",LCE1:"Livret d’accompagnement CE1",LCE2:"Livret d’accompagnement CE2",LCM1:"Livret d’accompagnement CM1",LCM2:"Livret d’accompagnement CM2",L6:"Livret d’accompagnement 6e",GM:"Guide « La construction du nombre à l’école maternelle »",GCP:"Guide « Pour enseigner les nombres, le calcul et la résolution de problèmes au CP »"};
+/* Domaines : intitulés des rubriques du programme du cycle 3, qui énumère lui-même ces domaines
+   (« Organisation du programme »). eq = équivalents aux cycles 1 et 2 : rapprochement proposé (lecture proposée). */
 const DOMAINS=[
- {id:"nc",nom:"Nombres et calcul",c:"#d62839"},
- {id:"rp",nom:"Résolution de problèmes",c:"#b0306f"},
- {id:"gm",nom:"Grandeurs et mesures",c:"#d97300"},
- {id:"eg",nom:"Espace et géométrie",c:"#2e7d32"},
- {id:"ma",nom:"Motifs, algèbre et données",c:"#1f5fbf"},
- {id:"pi",nom:"Pensée informatique",c:"#0f8790"}
+ {id:"nc",nom:"Nombres, calcul et résolution de problèmes",c:"#d62839",eq:{c1:"Découvrir les nombres · Utiliser les nombres pour résoudre des problèmes",c2:"Nombres, calcul et résolution de problèmes"}},
+ {id:"al",nom:"Algèbre",c:"#1f5fbf",eq:{c1:"Se familiariser avec les motifs organisés",c2:"pas de rubrique propre ; les suites sont étudiées avec les nombres ordinaux"}},
+ {id:"gm",nom:"Grandeurs et mesures",c:"#d97300",eq:{c1:"Explorer des grandeurs : la longueur, la masse",c2:"Grandeurs et mesures"}},
+ {id:"eg",nom:"Espace et géométrie",c:"#2e7d32",eq:{c1:"Explorer les solides et les formes planes",c2:"Espace et géométrie"}},
+ {id:"od",nom:"Organisation et gestion de données",c:"#7a3fb0",eq:{c1:"pas de domaine",c2:"Organisation et gestion de données"}},
+ {id:"pb",nom:"Les probabilités",c:"#b0306f",eq:{c1:"pas de domaine",c2:"pas de domaine"}},
+ {id:"pr",nom:"La proportionnalité",c:"#8a6a00",eq:{c1:"pas de domaine",c2:"pas de rubrique propre ; problèmes multiplicatifs"}},
+ {id:"pi",nom:"Initiation à la pensée informatique",c:"#0f8790",eq:{c1:"pas de domaine",c2:"pas de rubrique propre ; codage de déplacements"}}
 ];
 /* Notions prévues, pas encore rédigées */
-const PLANNED=[["nc","Calcul mental et faits numériques"],["nc","Les quatre opérations"],["nc","Fractions"],["nc","Nombres décimaux"],["rp","Problèmes additifs, multiplicatifs, de partage"],["gm","Longueurs, masses, contenances"],["gm","Monnaie"],["gm","Temps et durées"],["eg","Solides et figures planes"],["eg","Repérage dans l’espace"],["ma","Motifs organisés et pensée algébrique"],["ma","Proportionnalité"],["ma","Données"],["pi","Programmation de déplacements"]];
+const PLANNED=[["nc","Les quatre opérations"],["nc","Fractions"],["nc","Nombres décimaux"],["nc","Résolution de problèmes"],["al","Motifs, suites et pensée algébrique"],["gm","Longueurs, masses, contenances"],["gm","Monnaie"],["gm","Temps et durées"],["gm","Aires et volumes"],["gm","Angles"],["eg","Solides et figures planes"],["eg","Repérage et déplacements dans l’espace"],["od","Données"],["pb","Probabilités"],["pr","Proportionnalité"],["pi","Programmation"]];
 const NOTIONS=[];
 
 /* Sources : références, dates et rentrées d'application (fenêtre « Sources »).
