@@ -1,0 +1,329 @@
+{
+const WORD="entrée";
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const SLUG=["ps","ms","gs","cp","ce1","ce2","cm1","cm2","6e"];
+const LAST=LEVELS.length-1;
+const CYC=[["Cycle 1 · repères par âge",3],["Cycle 2",3],["Cycle 3",3]];
+const HINGE=[3,6];
+const STAT=["absente","préparée ou mobilisée","objectif d’apprentissage","acquis attendu ou automatisme"];
+const FIELDS=["o","a","m","e","v"];
+const DOMICON={nc:"calculator",rp:"puzzle",gm:"ruler",eg:"shapes",ma:"variable",pi:"code-xml"};
+const EDUSCOL={1:"https://eduscol.education.gouv.fr/4674/acquerir-les-premiers-outils-mathematiques-cycle-1",2:"https://eduscol.education.gouv.fr/4746/ressources-d-accompagnement-du-programme-de-mathematiques-au-cycle-2",3:"https://eduscol.education.gouv.fr/5712/ressources-d-accompagnement-du-programme-de-mathematiques-au-cycle-3"};
+const SRCCYC={P1:1,L3:1,L4:1,L5:1,P2:2,LCP:2,LCE1:2,LCE2:2,P3:3,LCM1:3,LCM2:3,L6:3};
+const srcLink=(k,low)=>{const l0=SOURCES[k]||k,lab=esc(low?"le "+l0[0].toLowerCase()+l0.slice(1):l0),c=SRCCYC[k];return c?`<a href="${EDUSCOL[c]}" target="_blank" rel="noopener" title="Ouvrir la page éduscol du cycle ${c} (nouvel onglet)">${lab} <span aria-hidden="true">↗</span></a>`:lab};
+const parts=it=>!Array.isArray(it)?{t:it,g:[],n:null}:Array.isArray(it[1])?{t:it[0],g:it[1],n:it[2]||null}:{s:it[0],t:it[1],g:it[2]||[],n:it[3]||null};
+const txt=it=>parts(it).t;
+const tagsOf=it=>parts(it).g;
+const LPNOTE="Rédigé pour ce continuum à partir des textes officiels : ce n’est pas une citation.";
+const lp=(note)=>`<span class="lp" tabindex="0" role="note" data-note="${esc(note||LPNOTE)}">Lecture proposée</span>`;
+const da=(note,label)=>`<span class="da" tabindex="0" role="note" data-note="${esc(note)}">${label||"d’après"}</span>`;
+const eNote=p=>{const [a,...b]=p.n.split(" ; ");return a+" d’après "+srcName(p.s)+(b.length?" ; "+b.join(" ; ")+".":" : ce n’est pas une citation exacte.")};
+const srcName=k=>{const l=SOURCES[k]||k;return "le "+l[0].toLowerCase()+l.slice(1)};
+const norm=s=>String(s).normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+const domOf=id=>DOMAINS.find(d=>d.id===id);
+const cycOf=i=>i<3?"Cycle 1":i<6?"Cycle 2":"Cycle 3";
+const st={n:null,l:null,c:null,hl:"",full:false,show:{o:true,a:true,m:true,e:true,v:true}};
+try{const s=JSON.parse(localStorage.getItem("cont-ps6-show")||"null");if(s)Object.assign(st.show,s);st.full=localStorage.getItem("cont-ps6-full")==="1"}catch(e){}
+const notion=()=>NOTIONS.find(x=>x.id===st.n);
+const codes=n=>n.f.map(([nm,c])=>({nm,v:[...c].map(Number)}));
+const introAt=v=>v.findIndex(x=>x>=2);
+const hl=(t,q)=>{t=String(t);if(!q)return esc(t);const nt=norm(t),nq=norm(q);let out="",k=0,j;while((j=nt.indexOf(nq,k))>=0){out+=esc(t.slice(k,j))+"<mark>"+esc(t.slice(j,j+nq.length))+"</mark>";k=j+nq.length}return out+esc(t.slice(k))};
+
+/* ---------- étape 1 : menu et recherche ---------- */
+function renderPicker(hits){
+ $("#doms").innerHTML=DOMAINS.map(d=>`<div class="dom" style="--dc:${d.c}"><h3><span class="dic">${ic(DOMICON[d.id])}</span>${esc(d.nom)}</h3><div class="chips">${
+  NOTIONS.filter(n=>n.dom===d.id).map(n=>{const c=hits?(hits.has(n.id)?" hit":" dim"):"";return `<button class="chip${c}" type="button" data-n="${n.id}" aria-pressed="${n.id===st.n}">${esc(n.nom)}${hits&&hits.has(n.id)?`<small>${hits.get(n.id)}</small>`:""}</button>`}).join("")
+ }${PLANNED.filter(p=>p[0]===d.id).map(p=>`<span class="chip soon${hits?" dim":""}" title="Notion à venir">${esc(p[1])}</span>`).join("")}</div></div>`).join("")+`<p class="domleg"><span class="chip">Notion disponible</span><span class="chip soon">Notion à venir</span></p>`;
+}
+function search(q){
+ const r=$("#results");q=q.trim();
+ if(norm(q).length<3){r.innerHTML="";renderPicker(null);return}
+ const nq=norm(q),groups=[],count=new Map();
+ NOTIONS.forEach(n=>{
+  const g={n,top:[],lv:[]};
+  if(norm(n.nom).includes(nq)||norm(n.fil).includes(nq))g.top.push({k:"notion",t:norm(n.nom).includes(nq)?n.nom:n.fil});
+  n.f.forEach(([nm],ci)=>{if(norm(nm).includes(nq))g.top.push({k:WORD,t:nm,c:ci})});
+  n.L.forEach((x,i)=>{
+   const items=[["synthèse",x.t+" — "+x.s]];
+   FIELDS.forEach(k=>(x[k]||[]).forEach(it=>items.push([{o:"objectif",a:"à mémoriser",m:"matériel",e:"exemple",v:"vigilance"}[k],txt(it)])));
+   (x.p||[]).forEach(t=>items.push(["culture",txt(t)]));
+   const h=items.filter(([,t])=>norm(t).includes(nq));
+   if(h.length)g.lv.push({i,h});
+  });
+  const tot=g.top.length+g.lv.reduce((s,x)=>s+x.h.length,0);
+  if(tot){groups.push(g);count.set(n.id,tot)}
+ });
+ renderPicker(count);
+ if(!groups.length){r.innerHTML=`<div class="res"><p>Aucune occurrence de « ${esc(q)} ».</p></div>`;return}
+ r.innerHTML=`<div class="res">${groups.map(g=>`<section><h4>${esc(g.n.nom)}</h4>${
+  g.top.map(h=>`<button type="button" data-n="${g.n.id}"${h.c!=null?` data-c="${h.c}"`:""}><b>${h.k==="notion"?"Notion":"Entrée"}</b> ${hl(h.t,q)}</button>`).join("")
+ }${g.lv.map(({i,h})=>`<div class="rl"><span class="rlv">${esc(LBIG[i])}</span><div>${h.slice(0,6).map(([k,t])=>`<button type="button" data-n="${g.n.id}" data-l="${i}"><b>${k}</b> ${hl(t,q)}</button>`).join("")}${h.length>6?`<button type="button" data-n="${g.n.id}" data-l="${i}" class="more">… et ${h.length-6} autres en ${esc(LBIG[i])}</button>`:""}</div></div>`).join("")}</section>`).join("")}</div>`;
+}
+
+/* ---------- étape 2 : le tableau ---------- */
+function renderNotion(){
+ const n=notion(),d=domOf(n.dom);
+ document.documentElement.style.setProperty("--c",`light-dark(${d.c},color-mix(in srgb,${d.c} 70%,#fff))`);
+ $("#crumbbar").innerHTML=`<span class="dic">${ic(DOMICON[n.dom])}</span><span>${esc(d.nom)}</span>${ic("chevron-right","sep")}<b>${esc(n.nom)}</b>`;
+ $(".nname i").innerHTML=ic(DOMICON[n.dom]);
+ $("#nname").textContent=n.nom;
+ $("#fil").innerHTML=esc(n.fil)+" "+lp("Le fil de la notion est rédigé pour ce continuum : ce n’est pas une citation.");
+ $("#bas").innerHTML=n.bascules.map(([l,t])=>`<li><b title="${esc(LEVELS[l])}">${LBIG[l]}</b><span>${esc(t)}</span></li>`).join("");
+ const fs=codes(n);
+ let h=`<div class="corner"></div>`+CYC.map(([c,k])=>`<div class="cyc" style="grid-column:span ${k}">${c}</div>`).join("");
+ h+=`<div class="corner ehead" style="border-bottom:2px solid var(--line)"><span>Entrées</span>${lp("Le découpage en entrées et le codage des voies (0 à 3) sont une lecture proposée des programmes.")}</div>`+LBIG.map((L,i)=>`<button class="lvl${HINGE.includes(i)?" hinge":""}" type="button" data-l="${i}" data-col="${i}" aria-label="Tout lire : ${esc(LEVELS[i])}">${L}${LSMALL[i]?`<small>${LSMALL[i]}</small>`:""}</button>`).join("");
+ fs.forEach((f,ci)=>{
+  const ia=introAt(f.v);
+  h+=`<button class="flab" type="button" data-row="${ci}" data-c="${ci}" data-l="${ia<0?0:ia}" title="Lire cette ${WORD} à partir de sa première année">${esc(f.nm)}</button>`;
+  f.v.forEach((v,i)=>{
+   const p=f.v[i-1]||0,q=f.v[i+1]||0;
+   let c="cell s"+v;
+   if(v&&!p)c+=" st";
+   if(v&&!q)c+=" en";
+   if(i===ia)c+=" intro";
+   if(HINGE.includes(i))c+=" hinge";
+   const lab=`${f.nm}, ${LEVELS[i]} : ${STAT[v]}${i===ia?" (première année)":""}`;
+   h+=`<button class="${c}" type="button" data-l="${i}" data-c="${ci}" data-col="${i}" data-row="${ci}" title="${esc(lab)}" aria-label="${esc(lab)}">${v?'<i class="dot"></i>':""}</button>`;
+  });
+ });
+ h+=`<div class="sumlab">En bref ${lp("Les titres et synthèses « En bref » sont rédigés pour ce continuum.")}</div>`+n.L.map((x,i)=>`<button class="sum${HINGE.includes(i)?" hinge":""}" type="button" data-l="${i}" data-col="${i}" data-sum="${i}"><b>${esc(x.t)}</b></button>`).join("");
+ $("#map").innerHTML=h;
+}
+function markMap(){
+ document.querySelectorAll("#map [data-col]").forEach(e=>e.classList.toggle("on",st.l!=null&&+e.dataset.col===st.l));
+ document.querySelectorAll("#map [data-row]").forEach(e=>e.classList.toggle("row",st.l!=null&&st.c!=null&&+e.dataset.row===st.c));
+ document.querySelectorAll("#map .cell").forEach(e=>e.classList.toggle("cur",st.l!=null&&st.c!=null&&+e.dataset.row===st.c&&+e.dataset.col===st.l));
+}
+/* infobulle « En bref » */
+const tip=$("#tip");let tipFor=null;
+function showTip(el){
+ const n=notion(),i=+el.dataset.sum,x=n.L[i];
+ tip.innerHTML=`<b>${esc(LEVELS[i])} · ${esc(x.t)}</b><span>${esc(x.s)}</span><small>${x.o.length} objectif${x.o.length>1?"s":""} · ${(x.e||[]).length} exemple${(x.e||[]).length>1?"s":""} · ${(x.m||[]).length} matériel</small>`;
+ tip.classList.add("show");tipFor=el;
+ const r=el.getBoundingClientRect(),w=Math.min(340,innerWidth-24);
+ tip.style.width=w+"px";
+ let left=Math.min(Math.max(12,r.left+r.width/2-w/2),innerWidth-w-12);
+ tip.style.left=left+"px";
+ const th=tip.offsetHeight;
+ tip.style.top=(r.top-th-10>8?r.top-th-10:r.bottom+10)+"px";
+}
+function showNote(el){
+ tip.innerHTML=`<span>${esc(el.dataset.note)}</span>`;tip.classList.add("show");tipFor=el;
+ const r=el.getBoundingClientRect(),w=Math.min(300,innerWidth-24);tip.style.width=w+"px";
+ tip.style.left=Math.min(Math.max(12,r.left+r.width/2-w/2),innerWidth-w-12)+"px";
+ const th=tip.offsetHeight;tip.style.top=(r.top-th-8>8?r.top-th-8:r.bottom+8)+"px";
+}
+function hideTip(){tip.classList.remove("show");tipFor=null}
+
+/* ---------- étape 3 : le panneau de détail ---------- */
+function box(title,arr,fmt,cls,c){
+ const all=arr||[],shown=c==null?all:all.filter(it=>tagsOf(it).includes(c));
+ return {n:all.length-shown.length,html:shown.length?`<div class="box ${cls||""}"><h3>${title}<small>${shown.length}</small></h3><ul>${shown.map(fmt).join("")}</ul></div>`:""};
+}
+function renderDrawer(){
+ const n=notion(),i=st.l,x=n.L[i],fs=codes(n),c=st.c,q=st.hl;
+ $("#crumb").textContent=`${n.nom} · ${cycOf(i)}`;
+ $("#dtitle").textContent=`${LEVELS[i]} · ${x.t}`;
+ $("#dsyn").innerHTML=esc(x.s)+" "+lp("Le titre et la synthèse de l’année sont rédigés pour ce continuum à partir des textes officiels : ce ne sont pas des citations.");
+ let fh="";
+ if(c!=null){
+  const f=fs[c],v=f.v[i],ia=introAt(f.v);
+  fh=`<div class="filt"><div><span>${WORD[0].toUpperCase()+WORD.slice(1)}</span><b>${esc(f.nm)}</b><em>${STAT[v]}${i===ia?", première année":v===2&&ia<i?", approfondie":""}</em></div><button type="button" id="unfilt">Tout voir pour l’année</button></div>`;
+ }else{
+  const nw=fs.map((f,k)=>[f,k]).filter(([f])=>introAt(f.v)===i);
+  const tw=fs.map((f,k)=>[f,k]).filter(([f])=>f.v[i]===2&&introAt(f.v)!==i);
+  const au=fs.map((f,k)=>[f,k]).filter(([f])=>f.v[i]===3&&(f.v[i-1]||0)!==3);
+  const T=(arr,cls)=>arr.map(([f,k])=>`<button type="button" class="tag${cls}" data-c="${k}">${esc(f.nm)}</button>`).join("");
+  if(nw.length)fh+=`<em>Nouveau :</em>${T(nw," n")}`;
+  if(tw.length)fh+=`<em>Approfondi :</em>${T(tw,"")}`;
+  if(au.length)fh+=`<em>${i<3?"Attendu en fin de maternelle :":"Devient automatisme :"}</em>${T(au,"")}`;
+  fh=fh?`<div class="tags">${fh}</div><p class="tagh">Cliquez sur une ${WORD} pour ne lire que ce qui la concerne.</p>`:"";
+ }
+ $("#filt").innerHTML=fh;
+ const S=st.show,L=it=>{const p=parts(it);return `<li>${hl(p.t,q)}${p.n?" "+da(/guillemets/.test(p.n)?p.n.replace(" ; ",", texte reformulé ; ")+".":p.n+" : texte abrégé ou reformulé, ce n’est pas une citation exacte."):""}</li>`};
+ const P=(k,p)=>p?Object.assign(p,{k}):null;
+ const blks=[
+  S.o&&P("L",box("Objectifs d’apprentissage",x.o,it=>L(it),"",c)),
+  S.v&&P("L",box("Points de vigilance",x.v,it=>L(it),"",c)),
+  S.v&&c==null&&x.p&&P("L",box("Mises en perspective historiques et culturelles",x.p,it=>L(it),"",null)),
+  S.a&&P("R",box(i<3?"À mémoriser (comptine, compositions)":i<6?"Faits et procédures à mémoriser":"Automatismes",x.a,it=>L(it),"",c)),
+  S.m&&P("R",box("Matériel et représentations",x.m,it=>L(it),"mat",c)),
+  S.e&&P("R",box(i<6?"Exemples de réussite et situations":"Exemples de mise en œuvre",x.e,it=>{const p=parts(it);return `<li>${hl(p.t,q)}<small>${p.n?da(eNote(p),"D’après")+" ":""}${srcLink(p.s,!!p.n)}</small></li>`},"ex",c))
+ ].filter(Boolean);
+ const colL=blks.filter(p=>p.k==="L").map(p=>p.html).join(""),colR=blks.filter(p=>p.k==="R").map(p=>p.html).join("");
+ let body=colL||colR?`<div class="dcols${colL&&colR?"":" one"}">${colL?`<div class="dcol">${colL}</div>`:""}${colR?`<div class="dcol">${colR}</div>`:""}</div>`:"";
+ const hidden=blks.reduce((s,p)=>s+p.n,0);
+ if(c!=null&&fs[c].v[i]===0){
+  const near=fs[c].v.map((v,k)=>[v,k]).filter(([v])=>v>0).map(([,k])=>LBIG[k]);
+  body=`<p class="empty">Cette ${WORD} n’apparaît pas explicitement dans le programme de ${esc(LEVELS[i])}.${near.length?` Elle est présente en ${near.join(", ")}.`:""}</p>`+body;
+ }else if(!body)body=`<p class="empty">Rien d’explicite dans les documents pour cette année${c!=null?" et cette "+WORD:""}.</p>`;
+ if(c!=null&&hidden)body+=`<p class="more"><button type="button" id="unfilt2">${hidden} autre${hidden>1?"s":""} élément${hidden>1?"s":""} de l’année ne concerne${hidden>1?"nt":""} pas cette ${WORD} · tout voir</button></p>`;
+ if(!seen("astuce"))body=`<p class="astuce"><span>Astuce : <kbd>←</kbd> <kbd>→</kbd> pour changer d’année, <kbd>Échap</kbd> pour fermer, bouton ${ic("maximize")} pour le plein écran.</span><button type="button" id="astok" aria-label="Masquer l’astuce">×</button></p>`+body;
+ $("#dbody").innerHTML=body;
+ const has={o:x.o,a:x.a,m:x.m,e:x.e,v:(x.v||[]).concat(c==null?(x.p||[]).map(t=>[txt(t),[]]):[])};
+ let any=false;
+ document.querySelectorAll(".tog").forEach(t=>{const k=t.dataset.k,arr=has[k]||[],n=c==null?arr.length:arr.filter(it=>tagsOf(it).includes(c)).length;t.hidden=!n;if(n)any=true;t.setAttribute("aria-pressed",S[k])});
+ $("#tools").hidden=!any;
+ const cy=i<3?1:i<6?2:3;$("#edu").innerHTML=`<a href="${EDUSCOL[cy]}" target="_blank" rel="noopener">Textes et ressources du cycle ${cy} sur éduscol <span aria-hidden="true">↗</span></a>`;
+ const pv=$("#prev"),nx=$("#next");
+ pv.disabled=i===0;nx.disabled=i===LAST;
+ pv.innerHTML=i?`<small>${ic("chevron-left")}${esc(LEVELS[i-1])}</small>${esc(n.L[i-1].t)}`:"";
+ nx.innerHTML=i<LAST?`<small>${esc(LEVELS[i+1])}${ic("chevron-right")}</small>${esc(n.L[i+1].t)}`:"";
+}
+function scrollToCol(){
+ const sc=$("#scroll"),cell=document.querySelector(`#map .lvl[data-col="${st.l}"]`);if(!cell)return;
+ const lab=document.querySelector("#map .flab"),lw=lab?lab.offsetWidth:0;
+ const x=cell.offsetLeft-lw-(sc.clientWidth-lw-cell.offsetWidth)/2;
+ sc.scrollTo({left:Math.max(0,x),behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+}
+
+/* ---------- état et navigation ---------- */
+function apply(focusDrawer){
+ const b=document.body,has=!!st.n,open=has&&st.l!=null;
+ b.classList.toggle("s1",!has);b.classList.toggle("s2",has);
+ b.classList.toggle("d-open",open);
+ b.classList.toggle("d-full",open&&st.full);
+ const fb=$("#full");fb.setAttribute("aria-pressed",String(st.full));fb.setAttribute("aria-label",st.full?"Quitter le plein écran":"Afficher le détail en plein écran");fb.title=st.full?"Quitter le plein écran":"Plein écran";
+ $("#drawer").setAttribute("aria-hidden",String(!open));
+ $("#drawer").inert=!open;
+ if(!has){b.classList.remove("pick-open")}
+ $("#change").setAttribute("aria-expanded",String(b.classList.contains("pick-open")));
+ if(has)markMap();
+ if(open){renderDrawer();const dr=$("#drawer");dr.scrollTop=0;const mk=st.hl&&dr.querySelector("#dbody mark");if(mk)requestAnimationFrame(()=>mk.scrollIntoView({block:"center"}));requestAnimationFrame(scrollToCol);if(focusDrawer)$("#dtitle").focus({preventScroll:true})}
+ setHash();
+}
+function go(o,focus){
+ if("n" in o&&o.n!==st.n){st.n=o.n;st.l=null;st.c=null;if(st.n)renderNotion()}
+ if("l" in o)st.l=o.l;
+ if("c" in o)st.c=o.c;
+ if("hl" in o)st.hl=o.hl;
+ if(o.n)document.body.classList.remove("pick-open");
+ renderPicker(null);if($("#q").value.trim().length>=3)search($("#q").value);
+ apply(focus);
+}
+function setHash(){
+ let h=st.n?`#${st.n}${st.l!=null?"-"+SLUG[st.l]+(st.c!=null?"-c"+st.c:""):""}`:"";
+ if(location.hash!==h)try{history.replaceState(null,"",h||location.pathname+location.search)}catch(e){}
+}
+function fromHash(){
+ const m=(location.hash||"").slice(1).match(/^([a-z]+)(?:-(ps|ms|gs|cp|ce1|ce2|cm1|cm2|6e)(?:-c(\d+))?)?$/);
+ if(m&&NOTIONS.some(n=>n.id===m[1])){st.n=m[1];st.l=m[2]?SLUG.indexOf(m[2]):null;st.c=m[3]!=null&&m[2]?+m[3]:null;return true}
+ return false;
+}
+function copyText(){
+ const n=notion(),fs=n.f.map(f=>f[0]);
+ let t=`${n.nom}\n\n${n.fil}\n`;
+ n.L.forEach((x,i)=>{t+=`\n${LEVELS[i]} · ${x.t}\n${x.s}\n`;
+  [["o","Objectifs"],["a","À mémoriser"],["m","Matériel"]].forEach(([k,lab])=>{if(x[k]&&x[k].length)t+=lab+" :\n"+x[k].map(it=>"- "+txt(it)+(parts(it).n?" [d’après]":"")).join("\n")+"\n"})});
+ return t;
+}
+document.addEventListener("click",ev=>{
+ const nt=ev.target.closest(".da,.lp");if(nt){ev.preventDefault();ev.stopPropagation();if(tipFor===nt)hideTip();else showNote(nt);return}
+ const s=ev.target.closest(".sum");
+ if(s&&s._skip){s._skip=false;ev.preventDefault();return}
+ const ch=ev.target.closest(".chip[data-n]");if(ch){go({n:ch.dataset.n,hl:""});return}
+ const r=ev.target.closest(".res button");if(r){const q=$("#q").value.trim();go({n:r.dataset.n,l:r.dataset.l!=null?+r.dataset.l:null,c:r.dataset.c!=null?+r.dataset.c:null,hl:r.dataset.l!=null?q:""},true);return}
+ const tg=ev.target.closest("#filt .tag");if(tg){go({c:+tg.dataset.c});return}
+ const m=ev.target.closest("#map [data-l]");if(m){hideTip();go({l:+m.dataset.l,c:m.dataset.c!=null?+m.dataset.c:null,hl:""},true);return}
+ if(ev.target.closest("#astok")){mark("astuce");const a=document.querySelector(".astuce");if(a)a.remove();return}
+ if(ev.target.closest("#unfilt,#unfilt2")){go({c:null});return}
+ const g=ev.target.closest(".tog");if(g){st.show[g.dataset.k]=!st.show[g.dataset.k];try{localStorage.setItem("cont-ps6-show",JSON.stringify(st.show))}catch(e){}renderDrawer();return}
+ if(ev.target.closest("#prev")&&st.l>0){go({l:st.l-1});return}
+ if(ev.target.closest("#next")&&st.l<LAST){go({l:st.l+1});return}
+ if(ev.target.closest("#full")){st.full=!st.full;try{localStorage.setItem("cont-ps6-full",st.full?"1":"0")}catch(e){}apply();$("#full").focus();return}
+ if(ev.target.closest("#close")){const l=st.l;go({l:null,c:null,hl:""});const b=document.querySelector(`#map .lvl[data-col="${l}"]`);if(b)b.focus({preventScroll:true});return}
+ if(ev.target.closest("#change")){document.body.classList.toggle("pick-open");apply();if(document.body.classList.contains("pick-open"))$("#q").focus();return}
+ if(ev.target.closest("#home")){goHome();return}
+ if(ev.target.closest("[data-help]")){openHelp();return}
+ if(ev.target.closest("[data-closehelp]")){$("#help").close();return}
+ if(ev.target.closest("[data-tour]")){seenWelcome();if($("#help").open)$("#help").close();startTour();return}
+ if(ev.target.closest("#nothanks")){seenWelcome();return}
+ if(ev.target.closest("#copy")){const b=$("#copy");Promise.resolve().then(()=>navigator.clipboard.writeText(copyText())).then(()=>{b.textContent="Copié"},()=>{b.textContent="Copie refusée"}).finally(()=>setTimeout(()=>{b.textContent="Copier le continuum"},1800))}
+});
+document.addEventListener("pointerdown",ev=>{const s=ev.target.closest(".sum");if(s&&ev.pointerType==="touch"&&tipFor!==s){showTip(s);s._skip=true}});
+document.addEventListener("mouseover",ev=>{if(T.on)return;const nt=ev.target.closest(".da,.lp");if(nt){if(tipFor!==nt)showNote(nt);return}const s=ev.target.closest(".sum");if(s&&tipFor!==s)showTip(s);else if(!s&&tipFor)hideTip()});
+document.addEventListener("focusin",ev=>{if(T.on)return;const nt=ev.target.closest(".da,.lp");if(nt){showNote(nt);return}const s=ev.target.closest(".sum");if(s)showTip(s);else if(tipFor)hideTip()});
+addEventListener("scroll",()=>{if(!T.on)hideTip()},true);
+document.addEventListener("keydown",ev=>{
+ if(T.on){if(ev.key==="Escape"){endTour();ev.preventDefault()}else if(ev.key==="ArrowRight"&&!ev.target.matches("button")){stepTour(1)}else if(ev.key==="ArrowLeft"&&!ev.target.matches("button")){stepTour(-1)}return}
+ if($("#help").open)return;
+ if(ev.key==="Escape"){if(tipFor){hideTip();return}if(st.l!=null&&st.full){$("#full").click();return}if(st.l!=null){$("#close").click();return}if(document.body.classList.contains("pick-open")&&st.n){document.body.classList.remove("pick-open");apply()}return}
+ if(ev.target.matches("input"))return;
+ if(st.l!=null&&ev.target.closest("#drawer")){if(ev.key==="ArrowLeft"&&st.l>0)go({l:st.l-1});if(ev.key==="ArrowRight"&&st.l<LAST)go({l:st.l+1})}
+});
+$("#q").addEventListener("input",e=>search(e.target.value));
+const src=document.querySelector(".src");if(src)src.addEventListener("toggle",()=>{if(src.open){src.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});src.querySelector("summary").focus({preventScroll:true})}});
+addEventListener("hashchange",()=>{const a=st.n;if(fromHash()){if(a!==st.n)renderNotion();apply()}});
+
+/* ---------- aide, bandeau, visite guidée ---------- */
+const seen=k=>{try{return localStorage.getItem("cont-ps6-"+k)==="1"}catch(e){return true}};
+const mark=k=>{try{localStorage.setItem("cont-ps6-"+k,"1")}catch(e){}};
+function seenWelcome(){mark("welcome");$("#welcome").hidden=true}
+function goHome(){$("#q").value="";$("#results").innerHTML="";st.n=null;st.l=null;st.c=null;st.hl="";renderPicker(null);apply();window.scrollTo(0,0)}
+let helpFrom=null;
+function openHelp(){helpFrom=document.activeElement;hideTip();$("#help").showModal();$("#help .hhead .close").focus()}
+$("#help").addEventListener("close",()=>{if(helpFrom&&helpFrom.focus)helpFrom.focus({preventScroll:true})});
+$("#help").addEventListener("click",e=>{if(e.target===$("#help"))$("#help").close()});
+const T={on:false,i:0,snap:null};
+const STEPS=[
+ {sel:"#q",t:"Chercher dans tous les programmes",x:"Tapez un mot, par exemple « dizaine » ou « bande numérique ». Les résultats s’affichent par notion et par année ; un clic ouvre directement le passage, surligné.",set:()=>{tourHome()}},
+ {sel:"#doms",t:"Choisir une notion",x:"Les notions sont classées par domaine, chacun avec sa couleur. Celles en pointillés sont à venir.",set:()=>{tourHome()}},
+ {sel:"#scroll",t:"Le tableau de la notion",x:"Une ligne par entrée, une colonne par année, de la PS à la 6e. Trait plein : objectif d’apprentissage. Pointillés : préparé ou mobilisé. Gros point : première année. Les traits verticaux marquent les charnières GS→CP et CE2→CM1.",set:()=>{tourNotion(null,null)}},
+ {sel:".sum[data-sum='4']",t:"En bref",x:"Survolez le titre d’une année pour lire sa synthèse. Sur tablette, un premier toucher l’affiche, un second ouvre le détail.",set:()=>{tourNotion(null,null);requestAnimationFrame(()=>{const e=document.querySelector(".sum[data-sum='4']");if(e)showTip(e)})},tip:true,right:true},
+ {sel:".cell[data-row='6'][data-col='4']",t:"Une case = une entrée, une année",x:"Cliquer sur une case ouvre le détail de cette entrée pour cette année-là : ici « Rang et nombres ordinaux » en CE1. Cliquer sur le nom de l’année ouvre tout le contenu de l’année.",set:()=>{tourNotion(null,null)}},
+ {sel:"#drawer",t:"Le détail, filtré",x:"Seuls les objectifs, exemples et points de vigilance de l’entrée choisie sont affichés ; « Tout voir pour l’année » retire le filtre. Les pastilles « Afficher » masquent ou montrent une rubrique : ici « Objectifs » est active, « Exemples » est barrée, donc masquée ; un clic la réaffiche.",set:()=>{tourNotion(4,6,{e:false})},side:true},
+ {sel:"#full",t:"Projeter et partager",x:"Le bouton plein écran agrandit le détail pour une projection ; ← → changent d’année, Échap revient en arrière. L’adresse de la page garde ce que vous regardez : copiez-la pour partager. Le bouton « Aide », en haut à droite, rouvre l’aide à tout moment.",set:()=>{tourNotion(4,6,{e:false})}}
+];
+function tourHome(){if(st.n||st.l!=null){st.n=null;st.l=null;st.c=null;st.hl="";apply()}$("#q").value="";$("#results").innerHTML="";renderPicker(null);document.body.classList.remove("pick-open")}
+function tourNotion(l,c,show){st.full=false;st.show=Object.assign({o:true,a:true,m:true,e:true,v:true},show||{});if(st.n!=="entiers"){st.n="entiers";st.l=null;st.c=null;renderNotion()}st.l=l;st.c=c;st.hl="";document.body.classList.remove("pick-open");apply()}
+function startTour(){
+ hideTip();
+ T.snap={show:Object.assign({},st.show),n:st.n,l:st.l,c:st.c,hl:st.hl,full:st.full,pick:document.body.classList.contains("pick-open"),q:$("#q").value,y:scrollY,focus:document.activeElement};
+ T.on=true;T.i=0;$("#tour").hidden=false;document.body.classList.add("touring");showStep();
+}
+function endTour(){
+ T.on=false;$("#tour").hidden=true;document.body.classList.remove("touring");hideTip();mark("welcome");
+ const s=T.snap;st.full=s.full;st.show=s.show;
+ if(s.n){if(st.n!==s.n){st.n=s.n;renderNotion()}st.l=s.l;st.c=s.c;st.hl=s.hl;apply()}else{st.n=null;st.l=null;st.c=null;st.hl="";apply()}
+ document.body.classList.toggle("pick-open",s.pick);apply();
+ $("#q").value=s.q;search(s.q);
+ window.scrollTo(0,s.y);if(s.focus&&s.focus.focus)s.focus.focus({preventScroll:true});
+}
+function stepTour(d){const j=T.i+d;if(j<0)return;if(j>=STEPS.length){endTour();return}T.i=j;showStep()}
+function showStep(){
+ const S=STEPS[T.i];if(!S.tip)hideTip();S.set();
+ $("#tstep").textContent=`Étape ${T.i+1} sur ${STEPS.length}`;
+ $("#ttitle").textContent=S.t;$("#ttext").textContent=S.x;
+ $("#tprev").disabled=T.i===0;$("#tnext").textContent=T.i===STEPS.length-1?"Terminer":"Suivant";
+ const el=document.querySelector(S.sel);
+ if(el&&!S.side&&el.closest("#drawer")==null)el.scrollIntoView({block:"center",behavior:"auto"});
+ setTimeout(()=>{placeStep();$("#tnext").focus({preventScroll:true});if(S.tip){const e=document.querySelector(S.sel);if(e)showTip(e)}},S.side?260:60);
+}
+function placeStep(){
+ if(!T.on)return;
+ const S=STEPS[T.i],el=document.querySelector(S.sel),h=$("#thole"),p=$("#tpop");
+ if(!el){h.style.cssText="display:none";p.style.cssText="left:50%;top:50%;transform:translate(-50%,-50%)";return}
+ const r=el.getBoundingClientRect(),pad=6,vw=innerWidth,vh=innerHeight;
+ const x=Math.max(4,r.left-pad),y=Math.max(4,r.top-pad),w=Math.min(vw-8,r.right+pad)-x,hh=Math.min(vh-8,r.bottom+pad)-y;
+ h.style.cssText=`display:block;left:${x}px;top:${y}px;width:${w}px;height:${hh}px`;
+ const pw=Math.min(380,vw-24);p.style.width=pw+"px";p.style.transform="none";
+ const ph=p.offsetHeight;let left,top;
+ if(S.right){const tr=tip.classList.contains("show")?tip.getBoundingClientRect():null;const rx=Math.max(x+w,tr?tr.right:0)+16;if(rx+pw<vw-12){p.style.left=rx+"px";p.style.top=Math.min(Math.max(12,(tr?tr.top:y)),vh-ph-12)+"px";return}const lx=Math.min(x,tr?tr.left:x)-pw-16;if(lx>12){p.style.left=lx+"px";p.style.top=Math.min(Math.max(12,(tr?tr.top:y)),vh-ph-12)+"px";return}}
+ if(S.side&&x-pw-16>12){left=x-pw-16;top=Math.min(Math.max(12,vh/2-ph/2),vh-ph-12)}
+ else if(y+hh+12+ph<vh-8){top=y+hh+12;left=Math.min(Math.max(12,x+w/2-pw/2),vw-pw-12)}
+ else if(y-12-ph>8){top=y-12-ph;left=Math.min(Math.max(12,x+w/2-pw/2),vw-pw-12)}
+ else{top=vh-ph-12;left=Math.min(Math.max(12,x+w/2-pw/2),vw-pw-12)}
+ p.style.left=left+"px";p.style.top=top+"px";
+}
+$("#tnext").addEventListener("click",()=>stepTour(1));
+$("#tprev").addEventListener("click",()=>stepTour(-1));
+$("#tskip").addEventListener("click",endTour);
+addEventListener("resize",()=>{if(T.on)placeStep()});
+addEventListener("scroll",()=>{if(T.on)placeStep()},true);
+$("#tpop").addEventListener("keydown",e=>{if(e.key!=="Tab")return;const f=[...$("#tpop").querySelectorAll("button:not(:disabled)")];const a=f.indexOf(document.activeElement);if(e.shiftKey&&a<=0){f[f.length-1].focus();e.preventDefault()}else if(!e.shiftKey&&a===f.length-1){f[0].focus();e.preventDefault()}});
+renderPicker(null);
+const deep=fromHash();if(deep)renderNotion();
+apply();
+if(!seen("welcome")&&!deep)$("#welcome").hidden=false;
+}

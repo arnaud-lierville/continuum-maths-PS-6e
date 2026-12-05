@@ -1,0 +1,6 @@
+#!/bin/sh
+# Avant chaque commit : reconstruit la page et vérifie la fidélité aux sources.
+# Contourner exceptionnellement : git commit --no-verify
+python3 outils/build.py || exit 1
+python3 outils/verifier.py --rapport || { echo "Commit refusé : corrigez les écarts ci-dessus."; exit 1; }
+git add docs/index.html contenu/audits

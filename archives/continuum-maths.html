@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Continuum maths CM1–2de</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  travail : outil de référence pour professeurs et formateurs, dense et ordonné
+   IDEA   un plan de ligne de transport : chaque notion est une ligne, chaque année une station
+   PICTURE le plan des facettes de la notion sur 7 stations (CM1→2de), voies pleines, pointillées ou doubles
+   COLOUR fond blanc, encre presque noire, une couleur de ligne par domaine (rouge, bleu, violet, orange, pétrole)
+   TYPE   Lexend 700 pour les titres, Lexend 400 pour le texte
+   LAYOUT titre et sélecteur en haut, plan pleine largeur, puis la station choisie en deux colonnes ; sur téléphone le plan défile latéralement */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121418);--ink:light-dark(#15171c,#eceef2);--soft:light-dark(#5b6170,#a6adbb);--line:light-dark(#e3e5ea,#2a2e36);--panel:light-dark(#f5f6f8,#1a1d23);--c:#d62839}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-inline:max(4vw,16px)}
+.wrap{max-width:1320px;margin-inline:auto}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(28px,4vw,44px);font-weight:700}
+h2{font-size:clamp(24px,3vw,34px);font-weight:700}
+h3{font-size:17px;font-weight:600;margin:0 0 8px}
+p{margin:0}
+button{font:inherit;color:inherit}
+.top{padding-bottom:12px}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,360px);gap:16px 40px;align-items:end}
+.lede{color:var(--soft);margin-top:8px;max-width:62ch}
+.search label{display:block;font-size:14px;color:var(--soft);margin-bottom:4px}
+.search input{width:100%;font:inherit;font-size:16px;padding:10px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px}
+.search input:focus{outline:3px solid color-mix(in srgb,var(--c) 45%,transparent);border-color:var(--c)}
+#results{grid-column:1/-1}
+#results:empty{display:none}
+.res{border:1px solid var(--line);border-radius:12px;padding:12px 14px;max-height:340px;overflow:auto;background:var(--panel)}
+.res p{font-size:14px;color:var(--soft);margin-bottom:6px}
+.res button{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:8px 2px;cursor:pointer;font-size:14px}
+.res button:hover{background:color-mix(in srgb,var(--ink) 5%,transparent)}
+.res b{font-weight:600}
+mark{background:color-mix(in srgb,#ffd84d 70%,transparent);color:inherit;border-radius:3px;padding:0 2px}
+.picker{padding-top:8px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.doms{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px 24px}
+.dom h3{font-size:13px;font-weight:600;color:var(--soft);margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.dom h3 i{width:22px;height:6px;border-radius:3px;background:var(--dc)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 12px;min-height:38px;font-size:14px;cursor:pointer;text-align:left}
+.chip:hover{border-color:var(--dc)}
+.chip[aria-pressed=true]{background:var(--dc);border-color:var(--dc);color:#fff;font-weight:500}
+.chip:focus-visible,.lvl:focus-visible,.cell:focus-visible,.sum:focus-visible,.nav button:focus-visible,.tog:focus-visible,.copy:focus-visible{outline:3px solid color-mix(in srgb,var(--c) 55%,transparent);outline-offset:2px}
+.nhead{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px 40px;align-items:start;margin-bottom:22px}
+.nname{display:flex;align-items:center;gap:12px}
+.nname i{flex:none;width:44px;height:12px;border-radius:6px;background:var(--c)}
+.fil{margin-top:12px;max-width:72ch}
+.bas{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.bas li{display:grid;grid-template-columns:54px minmax(0,1fr);gap:10px;align-items:baseline;font-size:15px}
+.bas b{display:inline-block;text-align:center;font-weight:600;font-size:13px;border:2px solid var(--c);color:var(--c);border-radius:999px;padding:1px 0}
+.bash{font-size:14px;color:var(--soft);margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.copy{border:1.5px solid var(--line);background:var(--bg);border-radius:8px;padding:6px 10px;font-size:13px;cursor:pointer;min-height:36px}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.map{display:grid;grid-template-columns:200px repeat(7,minmax(122px,1fr));min-width:1050px;position:relative}
+.cyc{font-size:13px;font-weight:600;text-align:center;padding:6px 4px;border-radius:8px 8px 0 0;background:color-mix(in srgb,var(--ink) 5%,transparent);margin-inline:2px;color:var(--soft)}
+.corner{position:sticky;left:0;background:var(--bg);z-index:2}
+.lvl{border:0;background:none;cursor:pointer;padding:10px 4px 8px;font-weight:700;font-size:20px;letter-spacing:-.01em;border-bottom:2px solid var(--line);min-height:44px}
+.lvl:hover{color:var(--c)}
+.flab{position:sticky;left:0;z-index:2;background:var(--bg);font-size:14px;line-height:1.25;padding:6px 12px 6px 0;display:flex;align-items:center;min-height:40px;border-bottom:1px solid var(--line)}
+.cell{position:relative;border:0;background:none;padding:0;min-height:40px;cursor:pointer;border-bottom:1px solid var(--line)}
+.cell::before{content:"";position:absolute;left:0;right:0;top:50%}
+.s1::before{border-top:3px dashed var(--c);transform:translateY(-50%)}
+.s2::before{height:8px;background:var(--c);transform:translateY(-50%)}
+.s3::before{height:12px;transform:translateY(-50%);background:linear-gradient(var(--c) 0 4px,var(--bg) 4px 8px,var(--c) 8px)}
+.st::before{left:50%}
+.en::before{right:50%}
+.dot{position:absolute;left:50%;top:50%;width:14px;height:14px;transform:translate(-50%,-50%);border-radius:50%;background:var(--bg);border:3px solid var(--c);z-index:1}
+.s1 .dot{width:10px;height:10px;border-width:2px}
+.intro .dot{width:22px;height:22px;border-width:4px;box-shadow:0 0 0 3px var(--bg)}
+.intro .dot::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--c)}
+.on{background:color-mix(in srgb,var(--c) 10%,transparent)}
+.lvl.on{color:var(--c);border-bottom-color:var(--c)}
+.sumlab{position:sticky;left:0;z-index:2;background:var(--bg);font-size:14px;font-weight:600;padding:14px 12px 0 0}
+.sum{border:0;background:none;text-align:left;cursor:pointer;padding:12px 8px 14px;display:flex;flex-direction:column;gap:6px;border-radius:0 0 10px 10px}
+.sum b{font-size:15px;font-weight:600;line-height:1.2;color:var(--c)}
+.sum span{font-size:13px;line-height:1.45}
+.sum small{font-size:13px;color:var(--soft);margin-top:auto}
+.sum:hover b{text-decoration:underline}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;color:var(--soft);margin-top:14px}
+.legend span{display:flex;align-items:center;gap:8px}
+.lg{position:relative;width:40px;height:18px;display:inline-block}
+.lg::before{content:"";position:absolute;left:0;right:0;top:50%}
+.lg.intro .dot{width:18px;height:18px}
+.hint{font-size:13px;color:var(--soft);margin-top:6px}
+.detail{background:var(--panel);border-top:1px solid var(--line)}
+.dhead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 32px;align-items:end}
+.crumb{font-size:14px;color:var(--soft);margin-bottom:6px}
+.syn{margin-top:10px;max-width:80ch;font-size:17px}
+.nav{display:flex;gap:8px;flex-wrap:wrap}
+.nav button{border:1.5px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 14px;min-height:44px;cursor:pointer;font-weight:500}
+.nav button:disabled{opacity:.4;cursor:default}
+.tags{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:18px;align-items:center;font-size:14px}
+.tags em{font-style:normal;color:var(--soft)}
+.tag{border-radius:999px;padding:3px 10px;font-size:13px;border:1.5px solid var(--c)}
+.tag.n{background:var(--c);color:#fff}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:22px 0 14px;font-size:14px;color:var(--soft)}
+.tog{border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 12px;min-height:38px;cursor:pointer;font-size:14px}
+.tog[aria-pressed=true]{border-color:var(--ink);font-weight:500}
+.tog[aria-pressed=false]{color:var(--soft);text-decoration:line-through}
+.dgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px}
+.box{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.box+.box{margin-top:14px}
+.box h3{display:flex;justify-content:space-between;gap:8px}
+.box h3 small{font-weight:400;color:var(--soft);font-size:13px}
+.box ul{margin:0;padding-left:20px}
+.box li{margin:4px 0;font-size:15px}
+.box li small{display:block;color:var(--soft);font-size:13px}
+.box.ex li::marker{color:var(--c)}
+.empty{color:var(--soft);font-size:14px}
+.ctx{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.ctx button{text-align:left;border:1px dashed color-mix(in srgb,var(--c) 60%,var(--line));background:none;border-radius:12px;padding:12px 14px;cursor:pointer}
+.ctx button b{display:block;font-weight:600;font-size:15px;margin-bottom:2px}
+.ctx button span{font-size:14px;color:var(--soft)}
+.ctx button:disabled{visibility:hidden}
+footer{font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
+footer ul{margin:6px 0 0;padding-left:18px}
+footer p+p{margin-top:8px}
+@media(max-width:860px){.top .wrap,.nhead,.dhead{grid-template-columns:minmax(0,1fr)}.dgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.ctx{grid-template-columns:1fr}.map{grid-template-columns:132px repeat(7,minmax(112px,1fr));min-width:920px}.flab{font-size:13px}}
+@media(prefers-reduced-motion:no-preference){.cell::before,.dot{transition:transform .25s}.on .dot{transform:translate(-50%,-50%) scale(1.12)}}
+@media print{.picker,.search,.tools,.nav,.copy,.ctx{display:none}.scroll{overflow:visible}.map{min-width:0}.detail{background:none}}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+ <div>
+  <h1>Continuum des apprentissages en mathématiques, du CM1 à la seconde</h1>
+  <p class="lede">Choisissez une notion pour suivre son fil année après année. Cliquez sur une année, une voie ou un résumé pour lire les objectifs, automatismes et exemples des programmes en vigueur.</p>
+ </div>
+ <div class="search"><label for="q">Chercher un mot dans tous les programmes</label><input id="q" type="search" placeholder="médiane, ratio, quotient…" autocomplete="off"></div>
+ <div id="results" aria-live="polite"></div>
+</div></header>
+<nav class="band picker" aria-label="Notions"><div class="wrap doms" id="doms"></div></nav>
+<main>
+<section class="band" id="notion"><div class="wrap">
+ <div class="nhead">
+  <div><div class="nname"><i></i><h2 id="nname"></h2></div><p class="fil" id="fil"></p></div>
+  <div><div class="bash"><span>Les bascules de la notion</span><button class="copy" id="copy" type="button">Copier le continuum</button></div><ul class="bas" id="bas"></ul></div>
+ </div>
+ <div class="scroll" tabindex="0" aria-label="Plan de la notion, défilable"><div class="map" id="map"></div></div>
+ <div class="legend">
+  <span><i class="lg s1"></i>préparé ou mobilisé</span>
+  <span><i class="lg s2"></i>objectif d’apprentissage</span>
+  <span><i class="lg s3"></i>automatisme attendu</span>
+  <span><i class="lg intro s2"><i class="dot"></i></i>première année où la facette est enseignée</span>
+ </div>
+ <p class="hint">Chaque ligne est une facette de la notion. Une voie qui s’interrompt signale que la facette n’apparaît pas explicitement dans le programme de l’année.</p>
+</div></section>
+<section class="band detail" id="detail"><div class="wrap">
+ <div class="dhead">
+  <div><p class="crumb" id="crumb"></p><h2 id="dtitle"></h2><p class="syn" id="dsyn"></p></div>
+  <div class="nav"><button id="prev" type="button"></button><button id="next" type="button"></button></div>
+ </div>
+ <div class="tags" id="tags"></div>
+ <div class="tools" id="tools">Afficher :
+  <button class="tog" type="button" data-k="o" aria-pressed="true">Objectifs</button>
+  <button class="tog" type="button" data-k="a" aria-pressed="true">Automatismes</button>
+  <button class="tog" type="button" data-k="e" aria-pressed="true">Exemples</button>
+  <button class="tog" type="button" data-k="v" aria-pressed="true">Vigilance et culture</button>
+ </div>
+ <div class="dgrid"><div id="colA"></div><div id="colB"></div></div>
+ <div class="ctx"><button id="cprev" type="button"></button><button id="cnext" type="button"></button></div>
+</div></section>
+</main>
+<footer class="band"><div class="wrap">
+ <p>Sources : programme de mathématiques du cycle 3 (BO du 17 avril 2025), programme du cycle 4, programme de seconde générale et technologique, exemples pour la mise en œuvre du cycle 4 (2026), livrets d’accompagnement CM2 et 6e (2026). Les objectifs et automatismes sont repris des programmes, parfois abrégés ; les synthèses et les codages des facettes sont une lecture proposée.</p>
+ <p>Les « exemples de réussite » publiés séparément sur éduscol pour le CM1, le CM2 et la 6e ne sont pas encore intégrés : pour ces niveaux, les exemples viennent des programmes et des livrets d’accompagnement.</p>
+</div></footer>
+<script>
+/* Données du continuum — rédigées à partir des programmes en vigueur
+   (cycle 3 BO 17/04/2025, cycle 4, seconde GT), des exemples pour la mise en œuvre du cycle 4
+   et des livrets d'accompagnement CM2 et 6e (2026).
+   Codes de facettes : un chiffre par niveau CM1,CM2,6e,5e,4e,3e,2de
+   0 = absent · 1 = préparé ou mobilisé · 2 = objectif d'apprentissage · 3 = automatisme attendu */
+const LEVELS=["CM1","CM2","6e","5e","4e","3e","2de"];
+const SOURCES={P:"Programme",EMO:"Exemples pour la mise en œuvre, cycle 4",LCM2:"Livret d’accompagnement CM2",L6:"Livret d’accompagnement 6e"};
+const DOMAINS=[
+ {id:"nc",nom:"Nombres et calcul",c:"#d62839"},
+ {id:"af",nom:"Algèbre, proportionnalité, fonctions",c:"#1f5fbf"},
+ {id:"dp",nom:"Données et probabilités",c:"#7a3fb0"},
+ {id:"gg",nom:"Géométrie et grandeurs",c:"#d97300"},
+ {id:"pi",nom:"Pensée informatique",c:"#0f8790"}
+];
+const NOTIONS=[
+/* ---------------- FRACTIONS ---------------- */
+{id:"fractions",nom:"Fractions et nombres rationnels",dom:"nc",
+fil:"La fraction change de statut d’année en année : partie d’un tout et mesure (déjà au cycle 2), nombre placé sur une demi-droite graduée et opérateur au cours moyen, quotient en 6e, nombre rationnel relatif au cycle 4, élément de ℚ en 2de. Les techniques opératoires suivent ce mouvement : addition et soustraction dès le cours moyen, multiplication et division au cycle 4.",
+bascules:[[0,"Fractions supérieures à 1 ; la fraction devient un nombre sur la demi-droite graduée"],[2,"Nouveau sens : la fraction a/b est le quotient de a par b"],[4,"Nombre rationnel, produit, inverse, division de fractions"],[6,"Ensemble ℚ, existence de nombres irrationnels"]],
+f:[["Partie d’un tout","2231110"],["Mesure, repérage sur une droite graduée","2223111"],["Opérateur (fraction d’une quantité)","2223213"],["Sens quotient","0023311"],["Égalités et comparaison","2222313"],["Addition et soustraction","2222333"],["Multiplication, division, inverse","0220233"],["Écritures décimales et pourcentages","3323113"],["Simplification, forme irréductible","0011222"],["Nombres rationnels, ensembles de nombres","0020212"]],
+L:[
+{t:"Fractions supérieures à 1",s:"Fractions de dénominateur ≤ 20 (100 pour les fractions décimales), utilisées comme partie d’un tout, mesure et repère sur une demi-droite graduée. Les fractions unitaires deviennent opérateurs : un tiers de 12 billes.",
+o:["Savoir interpréter, représenter, écrire et lire des fractions","Savoir écrire une fraction supérieure à 1 comme la somme d’un entier et d’une fraction inférieure à 1","Savoir écrire la somme d’un entier et d’une fraction inférieure à 1 comme une unique fraction","Savoir encadrer une fraction par deux nombres entiers consécutifs","Savoir placer une fraction ou la somme d’un nombre entier et d’une fraction inférieure à un sur une demi-droite graduée","Savoir repérer un point d’une demi-droite graduée par une fraction ou par la somme d’un nombre entier et d’une fraction","Comparer des fractions","Additionner et soustraire des fractions","Déterminer une fraction d’une quantité ou d’une grandeur"],
+a:["Connaître quelques relations entre des fractions usuelles (calcul mental)","Connaître l’écriture décimale de fractions usuelles (calcul mental)"],
+e:[["P","Calculer un tiers de 12 billes ou un quart de 100 mètres"]],
+v:["Les élèves travaillent avec des fractions dès la période 1 et tout au long de l’année","Dénominateurs inférieurs ou égaux à 20, sauf fractions décimales (100)"]},
+{t:"Fractions opérateurs non unitaires",s:"Dénominateurs jusqu’à 60 (100 ou 1 000 pour les fractions décimales). La fraction opère sur des quantités (deux tiers de 12 €) ; produit d’un entier et d’une fraction. Multiples et diviseurs sont renforcés pour comparer et additionner.",
+o:["Interpréter, représenter, écrire et lire des fractions","Écrire une fraction supérieure à 1 comme la somme d’un entier et d’une fraction inférieure à 1","Écrire la somme d’un entier et d’une fraction inférieure à 1 comme une unique fraction","Encadrer une fraction entre deux nombres entiers consécutifs","Placer une fraction ou la somme d’un nombre entier et d’une fraction inférieure à un sur une demi-droite graduée","Comparer des fractions","Additionner et soustraire des fractions","Calculer le produit d’un entier et d’une fraction","Déterminer une fraction d’une quantité ou d’une grandeur"],
+a:["Connaître quelques relations entre des fractions usuelles","Connaître l’écriture décimale de fractions usuelles","Connaître la moitié des nombres impairs jusqu’à 15"],
+e:[["LCM2","Arthur utilise 3/4 de baguette puis une demi-baguette : on renomme un demi en deux quarts, puis 3 quarts + 2 quarts = 5 quarts"],["LCM2","Verbaliser « on n’ajoute pas des pommes et des voitures » pour justifier la mise au même dénominateur"],["LCM2","Tests de fluence : 6 à 8 calculs du type 1/4 + 3/8 en 8 minutes"],["LCM2","Périmètre d’un triangle de côtés 1 + 2/8, 3 + 1/4 et 2 + 1/8"]],
+v:["Au CM2, dénominateurs dont l’un est multiple de l’autre","Erreur à anticiper : additionner numérateurs et dénominateurs (3/4 + 1/2 ≠ 4/6)","La simplification n’est pas attendue"]},
+{t:"La fraction devient quotient",s:"La fraction acquiert le sens de quotient : 3/4 est aussi le quart de 3. Elle opère sur un nombre entier, s’exprime en pourcentage, se compare et s’additionne ; égalités à trous multiplicatives préparant a × x = b.",
+o:["Relier une fraction au résultat exact de la division de son numérateur par son dénominateur","Comprendre et connaître la définition du quotient d’un entier a par un entier b non nul","Compléter des égalités à trous multiplicatives","Placer une fraction sur une demi-droite graduée dans des cas simples","Graduer un segment de longueur donnée","Savoir que la fraction a/b peut représenter un nombre entier, un nombre décimal non entier ou un nombre non décimal","Utiliser une multiplication pour appliquer une fraction à un nombre entier","Établir des égalités de fractions","Comparer et encadrer des fractions","Ordonner une liste de nombres écrits sous forme de fractions ou de nombres mixtes","Additionner et soustraire des fractions","Multiplier une fraction par un nombre entier","Résoudre des problèmes mettant en jeu des fractions","Inventer des problèmes mettant en jeu des fractions","Comprendre le sens d’un pourcentage","Calculer une proportion et l’exprimer sous forme de pourcentage dans des cas simples","Appliquer un pourcentage à une grandeur ou à un nombre"],
+a:["Reconnaître une fraction sur des représentations variées","Connaître des relations entre 1/4, 1/2, 3/4 et 1 (1/2 + 1/4 = … ; 1 – 1/4 = …)","1/4 = 0,25 ; 1/2 = 0,5 ; 3/4 = 0,75 ; 3/2 = 1,5 ; 4/2 = 2 ; 5/2 = 2,5","Calculer 2/3 de 12 œufs, 3/4 de 10 m"],
+e:[["P","Partager une bande de 3 cm en 4, 5 ou 7 parts égales à l’aide d’un guide-âne pour illustrer 3/4, 3/5, 3/7"],["P","7 × 1/4 et 1/4 × 7 : aire d’un rectangle de côtés 7 et 1/4, puis le quart de 7"]],
+v:["Le sens quotient prépare l’équation a × x = b et la pensée algébrique","Diviseurs, multiples et tables sont réactivés pour simplifier, additionner, soustraire"],
+p:["Contextes historiques (impôt, héritage, cadastre) ; « nombre rompu »"]},
+{t:"Dénominateurs quelconques",s:"Comparaison, addition et soustraction de fractions de dénominateurs quelconques, en résolution de problèmes. Le nombre quotient vit à travers les multiplications à trou ; un même nombre s’écrit sous de multiples formes.",
+o:["Comparer des fractions","Additionner et soustraire des fractions de dénominateurs quelconques","Résoudre des problèmes avec des additions et soustractions de fractions"],
+a:["Entretenir l’écriture décimale des fractions simples (1/2 ; 1/4 ; 3/4 ; 3/2 ; 5/2 ; 1/10…)","Compléter 3 × … = 7 puis 3 × 7/3 = …","Lire l’abscisse d’un point sur une droite graduée en tiers, quarts, moitiés, dixièmes","Reconnaître des fractions égales : 2/3 = …/15","Comparer deux fractions : 2/7 et 5/7 ; 3/4 et 7/18","Écrire 17/5 = 3 + 2/5","Additionner et soustraire des fractions simples : 3/5 + 4/5 ; 1 – 2/3 ; 2/5 + 1/4","Prendre une fraction simple d’un nombre : le 1/3 de 18","Prendre 1 %, 10 % ou 50 % d’un nombre","Écrire 1,2 = 12/10 = 6/5 = 1 + 1/5 = 120 %"],
+e:[["EMO","Calculer 3/8 + 7/6 ou 5/12 – 2/9 en écrivant les multiples de chaque dénominateur"],["EMO","Sarah lit 1/6 de son livre le matin, 5/8 le soir, il reste 15 pages : modèle en barre"],["EMO","Comparer par la méthode la plus adaptée : fractions égales, comparaison à 1, à 0,5"]],
+v:["Prolonger les schémas en barre du cycle 3"]},
+{t:"Le nombre rationnel",s:"Définition du nombre rationnel comme quotient de deux entiers relatifs. Simplification, produit, fraction d’une fraction, inverse et division : les quatre opérations sont désormais disponibles.",
+o:["Simplifier une fraction","Définir la notion de nombre rationnel : le quotient de deux nombres entiers relatifs","Exprimer l’opposé d’un nombre rationnel","Calculer le produit de nombres rationnels","Calculer et représenter la fraction d’une fraction, d’un nombre, d’une quantité","Définir l’inverse d’un nombre et connaître sa notation","Déterminer l’inverse d’une fraction","Diviser des fractions","Calculer la valeur d’expressions comportant plusieurs opérations avec des fractions","Résoudre des problèmes mobilisant les opérations sur les fractions"],
+a:["Addition et soustraction de fractions de dénominateurs quelconques mais simples","Comparaison de fractions","Savoir que 3/7 est le nombre qui multiplié par 7 donne 3","Savoir que prendre la fraction d’un nombre revient à multiplier la fraction par ce nombre"],
+e:[["EMO","Établir 2/3 × 5/7 = 10/21 sur un exemple générique en multipliant membre à membre 3 × 2/3 = 2 et 7 × 5/7 = 5"],["EMO","Représenter 4/5 de 2/3 dans un carré unité et constater qu’on obtient 8/15"],["EMO","Diviser par une fraction revient à multiplier par son inverse"],["EMO","Léa mange 3/8 de la tablette, son frère la moitié du reste : qui a mangé le plus ?"]]},
+{t:"Forme irréductible",s:"Les quatre opérations sur les fractions deviennent des automatismes. Fractions irréductibles par simplifications successives, en lien avec la décomposition en facteurs premiers.",
+o:["Mettre une fraction sous forme irréductible","Rendre irréductible une fraction","Résoudre des problèmes faisant appel à des fractions"],
+a:["Additionner, soustraire, multiplier et diviser des fractions","Simplifier 15/35 ou 63/14 (même table de multiplication)","Trouver un dénominateur commun à deux fractions"],
+e:[["EMO","Le marchand de muguet vend les 3/4 de ses bouquets le matin, les 2/5 du reste l’après-midi ; il en reste 12"]],
+p:["Notation des ensembles ℕ, ℤ, 𝔻, ℚ"]},
+{t:"ℚ et les irrationnels",s:"Ensemble ℚ et existence de nombres irrationnels. Calculs sur des écritures fractionnaires numériques et littérales, équations quotients ; les fractions sont présentées sous forme irréductible.",
+o:["Ensemble ℚ des nombres rationnels ; nombres irrationnels (√2, π)","Présenter les fractions sous forme irréductible","Effectuer des calculs numériques ou littéraux mettant en jeu des écritures fractionnaires","Exemples simples de calcul sur des expressions fractionnaires","Équation A(x)/B(x) = k en lien avec l’ensemble de définition"],
+a:["Effectuer des opérations et des comparaisons entre des fractions simples","Passer d’une écriture d’un nombre à une autre (décimale, fractionnaire, pourcentage)","Calcul littéral : x/a = (1/a)x ; (a/b)/(c/d) = (a/b) × (d/c) = ad/bc","Calculer, appliquer, exprimer une proportion sous différentes formes"],
+e:[["P","Démonstration : le nombre rationnel 1/3 n’est pas décimal"],["P","Approfondissement : périodicité du développement décimal de nombres rationnels"]]}
+]},
+/* ---------------- DÉCIMAUX ---------------- */
+{id:"decimaux",nom:"Nombres décimaux et nombres réels",dom:"nc",
+fil:"Les décimaux sont introduits au CM1 comme fractions décimales, l’écriture à virgule n’étant qu’un codage de leur décomposition. Le champ s’étend aux millièmes au CM2, la multiplication de deux décimaux arrive en 6e, la division par un décimal en 5e, la notation scientifique en 3e, et l’ensemble des réels en 2de.",
+bascules:[[0,"Fraction décimale puis écriture à virgule, jusqu’aux centièmes"],[2,"Produit de deux décimaux : dépasser l’addition itérée"],[3,"Diviser par un décimal ; décimaux relatifs"],[6,"Droite numérique, 𝔻 ⊂ ℚ ⊂ ℝ, encadrements à 10⁻ⁿ près"]],
+f:[["Fractions décimales et écriture à virgule","2233111"],["Repérage sur une droite graduée","2223333"],["Comparer, encadrer, arrondir","2222111"],["× et ÷ par 10, 100, 1 000","3333311"],["Addition et soustraction","2223111"],["Multiplication","2223111"],["Division","0222111"],["Ordres de grandeur, contrôle","2222223"],["Notation scientifique, ensembles 𝔻 et ℝ","0000022"]],
+L:[
+{t:"Fractions décimales puis virgule",s:"Les décimaux sont réintroduits sous forme de fractions décimales ; l’écriture 35,78 code 35 + 7/10 + 8/100. Champ limité aux centièmes ; partie entière, arrondi à l’entier.",
+o:["Interpréter, représenter, écrire et lire des fractions décimales","Connaître et utiliser les relations entre unités simples, dixièmes et centièmes","Placer une fraction décimale sur une demi-droite graduée","Comparer, encadrer, intercaler des fractions décimales","Passer d’une écriture sous forme de fraction décimale à une écriture à virgule et réciproquement","Placer un nombre décimal en écriture à virgule sur une demi-droite graduée","Savoir donner la partie entière et l’arrondi à l’entier d’un nombre décimal","Comparer, encadrer, intercaler, ordonner des nombres décimaux","Poser en colonnes et effectuer des additions et des soustractions de nombres décimaux","Poser et effectuer des multiplications d’un nombre décimal par un nombre entier inférieur à 10","Estimer le résultat d’une opération"],
+a:["Ajouter ou soustraire des dixièmes ou des centièmes à un nombre décimal sans retenue","Multiplier un nombre décimal par 10","Diviser un nombre décimal par 10"],
+e:[["P","Décimaux rencontrés dès la période 1 avec la monnaie ; étude générale dès la période 2"]],
+v:["Au plus deux chiffres après la virgule","Les conversions s’appuient sur les relations entre unités, sans tableau"]},
+{t:"Jusqu’aux millièmes",s:"L’étude s’étend aux millièmes. Multiplier et diviser par 10, 100, 1 000 ; divisions décimales par un diviseur à un chiffre ; multiplication d’un décimal par un entier.",
+o:["Connaître et utiliser les relations entre unités simples, dixièmes, centièmes et millièmes","Passer d’une fraction décimale à une écriture à virgule et réciproquement","Placer un nombre décimal sur une demi-droite graduée","Savoir donner la partie entière et l’arrondi à l’entier","Comparer, encadrer, intercaler, ordonner des nombres décimaux","Poser et effectuer la multiplication d’un nombre décimal par un nombre entier","Poser et effectuer des divisions décimales avec un dividende entier ou décimal et un diviseur à un chiffre"],
+a:["Multiplier un nombre décimal par 10, 100 ou 1 000","Diviser un nombre décimal par 10, 100 ou 1 000","Ajouter deux décimaux inférieurs à 10 avec au plus un chiffre après la virgule","Calculer le double ou la moitié d’un nombre décimal dans des cas simples","Multiplier un nombre décimal par 5, par 50"],
+e:[],v:["Pas de calculatrice personnelle au cours moyen"]},
+{t:"Produit de deux décimaux",s:"Consolidation des écritures, ajout du pourcentage. Nouveau sens de la multiplication avec le produit de deux décimaux (aire d’un rectangle, conversions), positionnement de la virgule et contrôle par ordre de grandeur.",
+o:["Connaître les liens entre unité, dizaine, centaine, millier, dixième, centième, millième","Reconnaître un nombre décimal","Associer écriture à virgule, fraction, nombre mixte, pourcentage","Donner la valeur arrondie à l’unité, au dixième ou au centième","Déterminer ou connaître la valeur arrondie de certains nombres non décimaux","Encadrer, intercaler un nombre décimal","Multiplier par 0,1 ; 0,01 ; 0,001 et connaître le lien avec la division par 10, 100, 1 000","Comprendre le sens de la multiplication de deux nombres décimaux","Calculer le produit de deux nombres décimaux","Contrôler les résultats à l’aide d’ordres de grandeur","Diviser un nombre décimal par un nombre entier non nul inférieur à 10","Effectuer la division euclidienne d’un nombre entier par un nombre entier inférieur à 100"],
+a:["Relations 1 = 10/10 = 100/100 ; 1/10 = 10/100 ; 1 = 10 × 1/10…","1/10 = 0,1 ; 1/100 = 0,01 ; 1/1 000 = 0,001","Passer d’une fraction décimale à une écriture décimale : 4 107/1 000 = 4 + 1/10 + 7/1 000 = 4,107","Multiplier et diviser un décimal par 1, 10, 100, 1 000"],
+e:[["P","Utiliser un « glisse-nombres » jusqu’à l’automatisation de la multiplication par 10, 100, 1 000"]],
+v:["La multiplication de deux décimaux requiert de dépasser la conception de l’addition itérée","Calculatrice possible pour des nombres dépassant le cadre du calcul posé"],
+p:["Écriture des décimaux de Simon Stevin ; numération babylonienne"]},
+{t:"Diviser par un décimal",s:"Division par un nombre décimal ramenée à un diviseur entier. Les décimaux deviennent relatifs et se placent sur une droite graduée complète.",
+o:["Diviser par un nombre décimal","Enchaîner des opérations","Lire l’abscisse d’un point et placer un point d’abscisse donnée sur une droite graduée","Comparer et ranger des nombres décimaux relatifs"],
+a:["Savoir calculer 0,6 × 7 ; 40 × 0,03","Multiplier et diviser par 10, 100, 1 000","Additionner et soustraire des décimaux : 2,7 + 1,4 ; 3,4 – 0,8","Placer sur une demi-droite graduée un point d’abscisse décimale"],
+e:[["EMO","1,5 ÷ 0,3 = 15/3 = 5"]]},
+{t:"Puissances de dix",s:"Les décimaux sont entretenus en automatismes et prolongés par les puissances de 10 d’exposant positif.",
+o:["Définir les puissances d’exposant positif d’un nombre","Résoudre des problèmes faisant intervenir des puissances"],
+a:["Multiplier et diviser par 10, 100, 1 000 ; savoir compléter 1 200 = 1,2 × …","10² = 100 ; 10³ = 1 000","Placer un nombre relatif sur une droite graduée"],e:[]},
+{t:"Notation scientifique",s:"Notation scientifique pour obtenir des ordres de grandeur et comparer, en lien avec la physique-chimie et la technologie.",
+o:["Déterminer la notation scientifique d’un nombre","Résoudre des problèmes notamment en utilisant la notation scientifique"],
+a:["Repérer un nombre relatif sur une droite graduée"],
+e:[["EMO","Masse d’un électron 0,0091094 × 10⁻²⁸ kg, d’un proton 1 672,6 × 10⁻³⁰ kg : laquelle est la plus lourde ?"],["EMO","Temps mis par la lumière (3 × 10⁸ m/s) pour parcourir 150 millions de km"]]},
+{t:"La droite numérique",s:"Ensemble ℝ, droite numérique, intervalles. Ensemble 𝔻, encadrement décimal d’un réel à 10⁻ⁿ près ; calculatrices et logiciels font des calculs approchés ; chiffres significatifs.",
+o:["Lire l’abscisse d’un nombre réel sur une droite graduée et placer un réel d’abscisse donnée","Représenter un intervalle de la droite numérique","Donner un encadrement, d’amplitude donnée, d’un nombre réel par des décimaux","Arrondir en donnant le nombre de chiffres significatifs adapté à la situation"],
+a:["Passer d’une écriture d’un nombre à une autre","Estimer un ordre de grandeur","S’assurer de la vraisemblance, de la cohérence d’un résultat","Effectuer des conversions d’unités"],
+e:[["P","Démonstration : 1/3 n’est pas décimal"],["P","Algorithme : encadrement de √2 par balayage d’amplitude 10⁻ⁿ"]],
+v:["Distinguer « nombres réels » et « nombres de la calculatrice »"]}
+]},
+/* ---------------- MULTIPLES / DIVISEURS ---------------- */
+{id:"arithmetique",nom:"Multiples, diviseurs, arithmétique",dom:"nc",
+fil:"Les multiples sont réactivés au CM1 avec les critères de divisibilité par 2, 5 et 10 ; au CM2, la recherche de diviseurs et de multiples communs prépare le calcul fractionnaire. Les critères par 3 et 9 et la division euclidienne s’installent en 5e, la décomposition en facteurs premiers en 3e, la définition formelle a = kb et les premières démonstrations en 2de.",
+bascules:[[1,"Diviseurs communs, multiples communs"],[3,"Critères par 3 et 9, vocabulaire « est divisible par »"],[5,"Décomposition en produit de facteurs premiers"],[6,"Définition a = kb et démonstrations sur la parité"]],
+f:[["Multiples et critères par 2, 5, 10","2213333"],["Diviseurs","1222111"],["Multiples et diviseurs communs","0210022"],["Division euclidienne","2223111"],["Critères par 3 et 9","0002033"],["Décomposition, nombres premiers","0001032"],["Pair, impair, preuves","0002222"]],
+L:[
+{t:"Multiples de 2, 5 et 10",s:"La notion de multiple vue au cycle 2 est réactivée. Seuls les critères de divisibilité par 2, 5 et 10 sont au programme ; ailleurs, on s’appuie sur les tables ou sur la division.",
+o:["Savoir reconnaître les multiples de 2, de 5 et de 10 à partir de leur écriture chiffrée","Savoir déterminer si un nombre entier donné est un multiple d’un nombre entier inférieur ou égal à 10","Savoir déterminer si un nombre entier inférieur ou égal à 10 est un diviseur d’un nombre entier donné","Poser et effectuer des divisions euclidiennes avec un diviseur à un chiffre"],a:["Connaître les tables de multiplication avec une fluence qui se renforce"],e:[]},
+{t:"Diviseurs et multiples communs",s:"Les notions de diviseur et de multiple sont renforcées en vue des fractions : diviseurs d’un nombre ≤ 100, tous les diviseurs d’un nombre ≤ 30, diviseurs et multiples communs.",
+o:["Déterminer si un nombre entier ≤ 10 est un diviseur d’un nombre donné ou si un nombre est multiple d’un entier ≤ 10","Déterminer des diviseurs d’un nombre entier inférieur ou égal à 100","Déterminer tous les diviseurs d’un nombre entier inférieur ou égal à 30","Déterminer les diviseurs communs à deux nombres entiers inférieurs ou égaux à 30","Déterminer des multiples communs à deux nombres entiers inférieurs à 15"],a:["Diviser un nombre entier par 4 ou par 8"],e:[],v:["Utilisés pour comparer, additionner et soustraire des fractions"]},
+{t:"Réactiver pour les fractions",s:"Diviseurs, multiples et tables sont réactivés en vue du calcul sur les fractions (simplification, addition, soustraction) ; division euclidienne par un entier inférieur à 100.",
+o:["Effectuer la division euclidienne d’un nombre entier par un nombre entier inférieur à 100","Résoudre des problèmes mettant en jeu des divisions euclidiennes"],a:["Notions de diviseur et de multiple réactivées pour simplifier, additionner, soustraire des fractions"],e:[],
+p:["Numération sexagésimale babylonienne comme contexte de division euclidienne"]},
+{t:"Critères par 3 et 9",s:"Le vocabulaire « multiple de », « divisible par », « diviseur de » est utilisé et reformulé. Critères par 3 et par 9 ; algorithmes de recherche de diviseurs.",
+o:["Utiliser les notions de multiples et diviseurs","Connaître les critères de divisibilité par 3 et par 9","Mobiliser un algorithme dans le cadre du calcul numérique"],
+a:["Mobiliser les critères de divisibilité par 2, 5 et 10","Déterminer le quotient et le reste : 17 = 3 × 5 + 2","Utiliser les tables pour factoriser : 21 = 3 × 7"],
+e:[["EMO","Passer de « 27 est un multiple de 9 » à « 27 est divisible par 9 » et « 9 est un diviseur de 27 »"],["EMO","Trouver les diviseurs d’un nombre, compter ses diviseurs avec Scratch ou un tableur"],["EMO","La somme de deux nombres pairs est paire : preuve par le calcul littéral"]],
+p:["Nombres premiers, infinité, crible d’Ératosthène"]},
+{t:"Nombres pairs et impairs",s:"Pas de chapitre spécifique : tout nombre pair s’écrit 2n, tout nombre impair 2n + 1, et le calcul littéral sert à démontrer des propriétés.",
+o:["Produire des formules : nombres pairs et impairs","Utiliser le calcul algébrique pour produire des démonstrations"],a:[],
+e:[["EMO","La somme de trois entiers consécutifs est un multiple de 3"]]},
+{t:"Décomposer en facteurs premiers",s:"Factoriser un entier en produit de facteurs premiers, simplifier des fractions, trouver un dénominateur commun, appliquer les critères par 2, 3, 5 et 9.",
+o:["Mettre une fraction sous forme irréductible"],
+a:["Factoriser un nombre entier positif : 60 = 2² × 3 × 5","Simplifier une fraction dont numérateur et dénominateur sont dans une même table","Trouver un dénominateur commun à deux fractions","Appliquer les critères de divisibilité par 2, 3, 5, 9","Donner l’expression générique d’un nombre pair, d’un nombre impair"],e:[]},
+{t:"Arithmétique formalisée",s:"Notations ℕ et ℤ. Définition : a est multiple de b s’il existe un entier k tel que a = kb. Modélisation de problèmes et premières démonstrations exemplaires.",
+o:["Notations ℕ et ℤ","Définition des notions de multiple, de diviseur, de nombre pair, de nombre impair","Modéliser et résoudre des problèmes mobilisant multiple, diviseur, pair, impair","Présenter les fractions sous forme irréductible"],a:[],
+e:[["P","Démonstration : la somme de deux multiples de a est multiple de a"],["P","Démonstration : le carré d’un nombre impair est impair"],["P","Algorithme : déterminer si a est multiple de b ; le plus grand multiple de a inférieur ou égal à b"]]}
+]},
+/* ---------------- RELATIFS ---------------- */
+{id:"relatifs",nom:"Nombres relatifs et ensembles de nombres",dom:"nc",
+fil:"Absents du cycle 3, où l’on travaille sur la demi-droite graduée, les nombres relatifs naissent en 5e pour rendre toutes les soustractions possibles. L’addition et la soustraction précèdent la multiplication et la division (4e). La valeur absolue, introduite sans exercice en 5e, devient une distance en 2de.",
+bascules:[[3,"Introduction : opposé, addition, soustraction, droite graduée complète"],[4,"Produit et quotient de relatifs, règle des signes"],[6,"Valeur absolue comme distance, intervalles de ℝ"]],
+f:[["Demi-droite puis droite graduée","2222333"],["Opposé, valeur absolue","0002312"],["Comparer, ranger","0002111"],["Addition, soustraction","0002331"],["Multiplication, division","0000231"],["Ensembles de nombres","0000012"]],
+L:[
+{t:"Demi-droite graduée",s:"Pas de nombres négatifs : les entiers, fractions et décimaux se placent sur une demi-droite graduée.",o:["Savoir placer des nombres et repérer des points sur une demi-droite graduée"],a:[],e:[]},
+{t:"Demi-droite graduée",s:"Repérage sur une demi-droite graduée par des entiers, des fractions et des décimaux.",o:["Placer des nombres et repérer des points sur une demi-droite graduée"],a:[],e:[]},
+{t:"Demi-droite graduée",s:"Placer un point d’abscisse décimale et repérer un nombre décimal sur une demi-droite graduée.",o:["Placer sur une demi-droite graduée un point dont l’abscisse est un nombre décimal","Repérer un nombre décimal sur une demi-droite graduée"],a:[],e:[]},
+{t:"Naissance des relatifs",s:"Les relatifs rendent toutes les soustractions possibles. Opposé (a + b = 0), valeur absolue (introduite, sans exercice), addition puis soustraction comme ajout de l’opposé.",
+o:["Définir les nombres relatifs","Définir l’opposé et la valeur absolue d’un nombre","Définir la notion de nombre positif, strictement positif, négatif, strictement négatif","Utiliser les relatifs pour représenter des grandeurs (température, altitude…)","Lire l’abscisse d’un nombre relatif sur une droite graduée et placer un nombre relatif","Comparer et ranger des nombres décimaux relatifs","Additionner deux ou plusieurs nombres décimaux relatifs","Soustraire deux nombres décimaux relatifs","Connaître et justifier les situations où les parenthèses sont indispensables","Résoudre des problèmes mobilisant addition et soustraction de relatifs"],
+a:["Additionner, soustraire, multiplier des nombres décimaux à une ou deux décimales","Pour compléter 2 + … = 7, on calcule 7 – 2"],
+e:[["EMO","(–6) + (–9) + 6 + 9 = 0 donc (–6) + (–9) = –(6 + 9)"],["EMO","3,1 – (–2) = 3,1 + 2 : soustraire un relatif revient à additionner son opposé"],["EMO","Distinguer les trois sens du signe – : nombre négatif, soustraction, opposé"]],
+v:["–a n’est pas toujours un nombre négatif","La notation de la valeur absolue n’est pas exigible"],p:["Brahmagupta (vers 600)"]},
+{t:"Produit et quotient",s:"Produit de deux relatifs construit par étapes (addition itérée, puis distributivité pour deux facteurs négatifs), règle des signes, quotient, enchaînements d’opérations.",
+o:["Multiplier deux nombres relatifs : d’abord un seul facteur négatif, puis deux grâce à la distributivité","Diviser deux nombres relatifs","Calculer un enchaînement d’opérations avec des relatifs","Utiliser le vocabulaire somme, quotient… dans un programme de calcul"],
+a:["Manipulation de sommes et différences de relatifs","Opposé d’un nombre, somme des opposés","Compléter 5 × … = 3","Placer et repérer un nombre relatif sur une droite graduée"],
+e:[["EMO","(–7) × (–4) + (–7) × 4 = (–7) × 0 = 0, donc (–7) × (–4) = 28"],["EMO","Confronter rapidement à –3 × 4 + 5 et (7 – 9) × (–2) pour dissocier les règles"]]},
+{t:"Ensembles de nombres",s:"Les relatifs sont entretenus en automatismes (droite graduée, repère). Notation des ensembles ℕ, ℤ, 𝔻, ℚ en prolongement culturel.",
+o:["Résoudre des problèmes faisant appel à des fractions"],a:["Placer et repérer un nombre relatif sur une droite graduée","Prendre l’opposé d’une expression : –(5 – 4x) = –5 + 4x"],e:[],p:["Notation des ensembles ℕ, ℤ, 𝔻, ℚ"]},
+{t:"Distance et intervalles",s:"Ensemble ℝ, intervalles, valeur absolue |a| comme distance de a à 0 et distance entre deux réels ; inéquation |x – a| ≤ r.",
+o:["Ensemble ℝ, droite numérique","Intervalles de ℝ, notations [a, +∞[, [a, b]…","Notation |a| ; distance entre deux réels","Inéquation |x – a| ⩽ r et intervalle [a – r, a + r]","Ensembles 𝔻, ℚ ; nombres irrationnels"],
+a:["Sur une droite graduée, repérer ou placer un point d’abscisse relative","Comparer deux nombres par le signe de leur différence"],e:[],v:["Toute autre utilisation de la valeur absolue est hors programme"]}
+]},
+/* ---------------- PUISSANCES ---------------- */
+{id:"puissances",nom:"Puissances et racines carrées",dom:"nc",
+fil:"Les carrés et cubes apparaissent en 5e comme raccourci d’écriture pour les aires et volumes. Les puissances d’exposant positif et la racine carrée arrivent en 4e, les exposants négatifs et la notation scientifique en 3e, les règles générales sur les puissances relatives et les racines en 2de.",
+bascules:[[3,"Notation a² et a³ pour les aires et volumes"],[4,"Puissances d’exposant positif, racine carrée"],[5,"Exposants négatifs, notation scientifique, x² = a"],[6,"Règles sur les puissances entières relatives, √(a²) = |a|"]],
+f:[["Carrés et cubes","0012333"],["Puissances d’exposant positif","0000233"],["Exposants négatifs, notation scientifique","0000023"],["Racine carrée","0000222"],["Équation x² = a","0000023"]],
+L:[
+{t:"—",s:"Pas de notion de puissance. Tables de multiplication et produits en préparation.",o:[],a:["Mémorisation des tables de multiplication"],e:[]},
+{t:"—",s:"Pas de notion de puissance. Unités d’aire cm², dm², m² sans notation de puissance travaillée.",o:["Connaître et utiliser les unités centimètre carré, décimètre carré et mètre carré"],a:[],e:[]},
+{t:"Unités d’aire et de volume",s:"Les unités cm², m², cm³ préparent la notation : 1 m² = 1 m × 1 m = 10 dm × 10 dm.",o:["Connaître l’unité centimètre cube"],a:["1 m² = 1 m × 1 m = 10 dm × 10 dm = 100 dm²"],e:[]},
+{t:"Carré et cube",s:"La notion de puissance est découverte comme raccourci d’écriture pour l’aire du carré, du disque et le volume du cube. Carrés des entiers de 0 à 12, cube de 10.",
+o:["Découvrir la notion de puissance d’un nombre et sa notation dans le cas du carré et du cube","Connaître les carrés des entiers de 0 à 12","Connaître le cube de 10","Savoir écrire un nombre sous la forme d’une puissance 2 ou 3","Calculer la valeur numérique d’expressions contenant des puissances simples","Calculer la valeur d’une expression littérale contenant une puissance simple"],
+a:["Entretenir les tables de multiplication","Connaître les unités d’aires et de volume"],
+e:[["EMO","64 = 8² = 4³"],["EMO","Distinguer 3 × 5² – 7 et (3 × 5)² – 7"]]},
+{t:"Puissances et racine carrée",s:"Puissances d’exposant positif (a⁰ = 1), produits de puissances. La racine carrée est introduite par la longueur du côté d’un carré d’aire donnée ; encadrement par deux entiers.",
+o:["Définir les puissances d’exposant positif d’un nombre a","Multiplier des puissances d’un même nombre","Multiplier des puissances d’un même exposant de deux nombres","Résoudre des problèmes faisant intervenir des puissances","Comprendre et connaître la définition de la racine carrée d’un nombre positif","Encadrer la racine carrée d’un entier par deux nombres entiers consécutifs"],
+a:["Connaître et reconnaître les carrés parfaits des entiers de 0 à 12","2² = 4 ; 2³ = 8 ; 3³ = 27 ; 10² = 100 ; 10³ = 1 000"],
+e:[["EMO","L’aire d’un carré est 81 cm², quelle est la longueur de son côté ? « Je cherche le nombre positif qui multiplié par lui-même donne 81 »"],["EMO","Un carré d’aire 20 cm² a un côté compris entre 4 cm et 5 cm"]],
+p:["√2 n’est pas décimal (raisonnement par l’absurde sur le chiffre des unités)"]},
+{t:"Exposants négatifs",s:"Exposants entiers négatifs par divisions successives, produits et quotients de puissances, notation scientifique. Résolution analytique et graphique de x² = a.",
+o:["Définir les puissances d’exposant négatif d’un nombre","Multiplier et diviser des puissances","Déterminer la notation scientifique d’un nombre","Résoudre des problèmes en utilisant la notation scientifique","Résoudre analytiquement et graphiquement des équations x² = a","Résoudre des problèmes utilisant la racine carrée"],
+a:["3 × 3 × 3 × 3 = 3⁴","Multiplication de puissances d’exposant positif","Donner les carrés des entiers de 0 à 12"],
+e:[["EMO","x² = a : deux solutions si a > 0, une si a = 0, aucune si a < 0"]],p:["L’échiquier de Sissa ; papyrus Rhind ; algorithmes d’extraction de racines"]},
+{t:"Règles de calcul",s:"Règles de calcul sur les puissances entières relatives et les racines carrées, relation √(a²) = |a|.",
+o:["Règles de calcul sur les puissances entières relatives, sur les racines carrées","Relation √(a²) = |a|","Effectuer des calculs mettant en jeu des puissances et des racines carrées"],
+a:["Effectuer des opérations sur les puissances","Résoudre une équation du type x² = a"],
+e:[["P","Démonstration : √(ab) = √a √b pour a et b positifs"],["P","Algorithme : première puissance d’un nombre supérieure à une valeur donnée"]]}
+]},
+/* ---------------- ALGÈBRE ---------------- */
+{id:"algebre",nom:"Pensée algébrique et calcul littéral",dom:"af",
+fil:"Au cycle 3, la pensée algébrique consiste à raisonner sur des nombres inconnus représentés par des symboles, des mots, des schémas en barre ou des balances ; le signe « = » relie deux expressions égales. La lettre est introduite de façon formelle au cycle 4 : formules et substitution en 5e, équations du premier degré en 4e, double distributivité, identités remarquables et équations produit nul en 3e, inéquations et intervalles en 2de.",
+bascules:[[0,"Le signe « = » relie deux expressions ; égalités à trous"],[2,"Formules de périmètre et d’aire : première sensibilisation au calcul littéral"],[3,"La lettre devient variable puis inconnue ; ax = c, x + b = c"],[5,"Double distributivité, identités remarquables, équation produit nul"]],
+f:[["Égalités à trous, sens du signe =","2223311"],["Modèles pré-algébriques (barres, balances)","2222111"],["Suites et motifs évolutifs","2223001"],["Programmes de calcul","2212211"],["Lettre : formules, substitution","1122333"],["Développer, factoriser","1112223"],["Équations","1112223"],["Inéquations","0000022"],["Démontrer par le calcul littéral","0002222"]],
+L:[
+{t:"Raisonner sur l’inconnu",s:"Initiation à la pensée algébrique : nombres inconnus désignés par des symboles ou des lettres, égalités à trous (178 – … = 6 × 8), programmes de calcul, suites de nombres et de motifs.",
+o:["Trouver le nombre manquant dans une égalité à trous","Déterminer la valeur d’un nombre inconnu en utilisant un symbole ou une lettre pour le représenter","Résoudre des problèmes algébriques","Exécuter un programme de calcul","Identifier et formuler une règle de calcul pour poursuivre une suite de nombres","Identifier des régularités et poursuivre une suite de motifs évolutive"],
+a:["Utiliser la distributivité de la multiplication par rapport à l’addition dans des cas simples (calcul mental)"],
+e:[["P","Tee-shirts à 12 € et livraison 5 € : le prix s’écrit (N × 12) + 5"],["P","2 paires de ciseaux et 3 stylos coûtent 20 € : traduction par des symboles"],["P","Suite « 80 ; 85 ; 83 ; 88 ; 86 ; 91… »"]],
+v:["Le symbole a deux statuts : inconnue à trouver, ou générique"]},
+{t:"Produire des programmes",s:"Mêmes axes qu’au CM1, complexifiés : produire un programme de calcul (jusqu’à trois instructions), trouver le nombre d’éléments à une étape donnée d’une suite de motifs.",
+o:["Trouver le nombre manquant dans une égalité à trous","Résoudre des problèmes algébriques","Exécuter ou produire un programme de calcul","Identifier et formuler une règle de calcul pour poursuivre une suite de nombres","Identifier des régularités et poursuivre une suite de motifs évolutive","Trouver le nombre d’éléments pour une étape donnée dans une suite de motifs évolutive"],
+a:["Utiliser la distributivité dans des cas simples"],
+e:[["P","« Choisir un nombre ; ajouter 2 ; multiplier par 4 ; retirer 3 » codé dans Scratch ou un tableur"],["P","Suite « 7 ; 15 ; 31 ; 63 ; 127 »"]]},
+{t:"Modèles pré-algébriques",s:"Raisonner sur les relations entre quantités : schémas en barre, motifs évolutifs. Les formules de périmètre et d’aire offrent une première substitution d’une valeur à une lettre ; les égalités à trous préfigurent a × x = b.",
+o:["Utiliser des modèles pré-algébriques pour résoudre des problèmes algébriques","Identifier la structure d’un motif évolutif en repérant une régularité","Compléter des égalités à trous multiplicatives"],
+a:[],e:[["P","Substituer une valeur numérique à une lettre pour calculer un périmètre ou une aire"]],
+v:["Les lettres ne seront introduites formellement qu’au cycle 4 ; le passage à l’abstraction n’est pas un objectif prioritaire en 6e"]},
+{t:"La lettre, variable puis inconnue",s:"Produire des formules, substituer, tester une égalité, reconnaître somme ou produit, distributivité simple, réduire ax + b, premières démonstrations, équations ax = c et x + b = c par opérations inverses.",
+o:["Produire des formules (double, triple, carré, successeur, aire…)","Calculer la valeur d’une expression littérale par substitution","Tester si une égalité entre expressions algébriques est vraie ou fausse","Déterminer si une expression littérale est une somme ou un produit","Exploiter k(a + b) = ka + kb pour factoriser ou développer","Réduire une expression de la forme ax + b","Démontrer une propriété générale par le calcul littéral","Utiliser un contre-exemple pour démontrer qu’une assertion est fausse","Formuler des conjectures avec un algorithme ou un tableur","Donner à la lettre le statut d’inconnue","Résoudre des équations ax = c ou x + b = c par des méthodes arithmétiques","Connaître et utiliser les priorités opératoires","Connaître et utiliser la distributivité simple sur des exemples numériques"],
+a:["Identifier des régularités et poursuivre une suite de motifs","Trouver le nombre d’éléments pour une étape donnée","Nombre quotient"],
+e:[["EMO","2 × n s’écrit 2n ; a × b s’écrit ab"],["EMO","27 × 99 ; 1,5 × 0,7 + 1,5 × 0,3 par distributivité"],["EMO","La somme de deux pairs est paire (preuve) ; la somme de deux carrés n’est pas toujours un carré (contre-exemple)"],["EMO","x/3 = 1 donc x = 3, en verbalisant et en vérifiant la solution"]],
+v:["Passage progressif à la lettre, par la verbalisation"],p:["Al-Khwarizmi : « al-jabr » et la « chose » cherchée"]},
+{t:"Équations du premier degré",s:"Distributivité simple dans les deux sens, réduction, rôle du facteur –1 ; démonstrations algébriques ; équations ax + b = c puis mise en équation avec ax + b = cx + d.",
+o:["Produire des formules et tester leur vraisemblance","Connaître et utiliser la distributivité simple pour développer et factoriser","Utiliser le calcul algébrique pour produire des démonstrations","Résoudre une équation du premier degré du type ax + b = c","Mettre en équation un problème et le résoudre avec ax + b = cx + d","Formuler des conjectures pour résoudre une équation de manière exacte ou approchée"],
+a:["Résoudre ax = c et x + b = c","Écrire 3 × x sous la forme 3x","1 × x = x ; x + x = 2x ; x × x = x² ; 3x + 2x = 5x ; 3x × 2x = 6x²","Donner le double, la moitié, le successeur, le carré d’un nombre","Tester si un nombre vérifie une égalité"],
+e:[["EMO","Nombre pair 2n, impair 2n + 1"],["EMO","–(4x – 2) = –4x + 2 ; x² – x = x(x – 1)"],["EMO","Maison d’allumettes, carré bordé : produire et contrôler une formule"]]},
+{t:"Identités remarquables",s:"Double distributivité, identités remarquables, équation produit nul, inéquation ax ⩾ b résolue par le calcul ou graphiquement, raisonnement par analyse-synthèse.",
+o:["Simplifier des expressions produits ou des rapports comportant des facteurs communs","Utiliser la double distributivité pour développer et factoriser","Résoudre analytiquement et graphiquement une inéquation ax ⩾ b","Résoudre une équation produit nul","Manipuler les trois identités remarquables pour développer et factoriser","Pratiquer un raisonnement par analyse-synthèse"],
+a:["Résoudre ax = c, x + b = c, ax + b = c","Simplifier des expressions littérales","Donner la nature d’une expression : 3x + 2 est une somme, 5(x + 4) est un produit","Développer et factoriser une expression simple","–(5 – 4x) = –5 + 4x"],
+e:[["EMO","Simplifier πR²/(2πR)"],["EMO","Factoriser a² – b² pour se ramener à un produit nul"]],
+v:["La notation des intervalles peut être introduite mais n’est pas un enjeu"],p:["Identité de Sophie Germain"]},
+{t:"Inégalités et formes adaptées",s:"Le calcul littéral est un outil de modélisation : choisir la forme adaptée, isoler une variable dans une formule, inégalités, inéquations du premier degré, équations produit et quotient, signe d’expressions.",
+o:["Exemples simples de calcul sur des expressions fractionnaires","Somme d’inégalités ; produit d’une inégalité par un réel positif, négatif","Comparaison par différence ou par quotient","Ensemble des solutions de ax + b = 0 et de ax + b > 0","Équation produit nul ; étude du signe de A(x)B(x) et A(x)/B(x)","Exprimer une variable en fonction des autres (U = RI, d = vt, V = πr²h)","Choisir la forme la plus adaptée d’une expression","Modéliser un problème par une inéquation"],
+a:["–(a + b) = –a – b ; –(a – b) = b – a","Identités (a + b)², (a – b)², (a + b)(a – b)","Résoudre x² = a, ax + b = cx + d, a/x = b, une inéquation du premier degré","Isoler une variable dans une égalité","Effectuer une application numérique d’une formule"],
+e:[["P","Approfondissement : développer (a + b + c)², (a + b)³"]]}
+]},
+/* ---------------- PROPORTIONNALITÉ ---------------- */
+{id:"proportionnalite",nom:"Proportionnalité et pourcentages",dom:"af",
+fil:"Au cours moyen, la proportionnalité se raisonne en langage naturel, uniquement entre grandeurs, sans tableau ni coefficient. La 6e formalise la définition et ajoute le retour à l’unité et les représentations. Le coefficient apparaît en 5e, la quatrième proportionnelle et les ratios en 4e, la fonction linéaire en 3e, les évolutions successives en 2de.",
+bascules:[[0,"Linéarité multiplicative, raisonnement en langage naturel, sans tableau"],[2,"Définition formalisée, retour à l’unité, tableau autorisé"],[3,"Coefficient de proportionnalité, graphique, pourcentages"],[4,"Grandeurs quotients, ratios, quatrième proportionnelle"]],
+f:[["Identifier une situation","2223311"],["Linéarité multiplicative","2223311"],["Linéarité additive","0223311"],["Retour à l’unité","1123311"],["Coefficient, grandeur quotient","0012221"],["Tableau, représentations","0022111"],["Graphique, fonction linéaire","0002123"],["Pourcentages","0022233"],["Ratios, partage, échelles","0021231"],["Évolutions, coefficient multiplicateur","0000222"]],
+L:[
+{t:"Raisonner par linéarité",s:"La proportionnalité entre deux grandeurs est introduite explicitement dans des problèmes. Les élèves raisonnent par linéarité pour la multiplication, à l’oral comme à l’écrit, sans tableau.",
+o:["Identifier une situation de proportionnalité","Savoir résoudre un problème de proportionnalité"],a:[],
+e:[["P","4 pains aux raisins coûtent 7 €. Quel est le prix de 12 pains ? Inutile de chercher le prix unitaire"],["P","« Si j’achète 3 fois plus de pains aux raisins, alors je vais payer 3 fois plus »"]],
+v:["Pas de tableau de proportionnalité au cours moyen","Problèmes toujours posés dans le cadre des grandeurs"]},
+{t:"Plusieurs étapes, linéarité additive",s:"Problèmes à plusieurs étapes, linéarité multiplicative et additive combinées. Ni coefficient de proportionnalité ni produit en croix.",
+o:["Identifier une situation de proportionnalité","Savoir résoudre un problème de proportionnalité"],a:[],
+e:[["LCM2","6 cubes identiques pèsent 16 kg, combien pèsent 15 cubes ? On passe par 3 cubes"],["LCM2","4 écharpes coûtent 52 €, 9 écharpes 117 € : 13 écharpes coûtent 52 € + 117 € (schéma en barres)"],["LCM2","10 pots de riz au lait pour 22 €, combien pour 15 pots ? Deux combinaisons de procédures"],["LCM2","Piège : un orchestre de 40 musiciens met-il deux fois plus de temps ?"]],
+v:["Ni coefficient de proportionnalité ni produit en croix","Le retour à l’unité n’est enseigné qu’en 6e, mais il est validé s’il est utilisé","S’assurer que les faits numériques sollicités sont installés"]},
+{t:"Définir la proportionnalité",s:"La définition est formalisée et reliée aux expressions « prix au kilo » qui anticipent les grandeurs quotients. Procédures adaptées (linéarité, retour à l’unité), représentations (tableau, flèches, parenthèses), initiation aux échelles.",
+o:["Connaître la définition de la proportionnalité entre deux grandeurs et la relier à la vie courante","Identifier si une situation relève du « modèle » de la proportionnalité","Résoudre un problème en choisissant une procédure adaptée : linéarité, retour à l’unité","Représenter une situation de proportionnalité par un tableau ou des notations symboliques","S’initier à la résolution de problèmes d’échelles","Appliquer un pourcentage à une grandeur ou à un nombre"],
+a:["Repérer des relations multiplicatives simples (double, quadruple, moitié, tiers, quart)","Associer « 4 fois plus grand, 5 fois moins » à une multiplication ou une division"],
+e:[["L6","Une photocopieuse imprime 90 pages en 2 min ; en 3 min ? Exemple résolu de Julie : 45 pages par minute"],["L6","Un robinet perd 15 L en 4 h ; en 7 h ? Le retour à l’unité devient nécessaire"],["L6","Une locomotive de 12 m et 4 wagons font 52 m ; avec 8 wagons ? Situation non proportionnelle"],["L6","Définition : deux grandeurs sont proportionnelles si, en multipliant les mesures de l’une par un même nombre non nul, on obtient celles de l’autre"]],
+v:["Toujours dans le cadre des grandeurs","Le produit en croix n’est pas enseigné","Noms des grandeurs et unités figurent dans le tableau"]},
+{t:"Coefficient et graphique",s:"Le coefficient de proportionnalité apparaît avec ses unités (prix unitaire, vitesse, échelle). Proportions et pourcentages ; représentation par un tableau ou un graphique ; une droite passant par l’origine caractérise la proportionnalité.",
+o:["Utiliser, calculer, appliquer des proportions, des pourcentages","Identifier des situations de proportionnalité dans des contextes concrets","Utiliser un coefficient de proportionnalité (prix unitaire, vitesse moyenne, échelle)","Représenter une situation de proportionnalité par un tableau ou un graphique","Reconnaître une situation de proportionnalité à partir d’un tableau ou d’un graphique","Reconnaître graphiquement qu’un nuage de points est associé ou non à la proportionnalité"],
+a:["Reconnaître si une situation relève de la proportionnalité","Recette pour 4 personnes adaptée à 2, 8 ou 6 personnes","Prix de 3 kg ou de 4,3 kg de tomates","Pourcentage de voix de chaque candidat à l’élection des délégués"],
+e:[["EMO","Dans un groupe de 40 personnes, 18 n’ont pas de smartphone : pourcentage de ceux qui en ont"],["EMO","Calcul d’intérêts simples, de TVA"],["EMO","Le coefficient met en jeu des grandeurs : conserver les unités dans les calculs"]],
+v:["Pas de tableaux de nombres décontextualisés en 5e"]},
+{t:"Ratios et grandeurs quotients",s:"Grandeurs quotients (€/L, km/h), rapports et ratios, égalités de rapports, quatrième proportionnelle (produit en croix non systématique), coefficient multiplicateur, partage proportionnel.",
+o:["Utiliser des grandeurs quotients, avec ou sans unités","Comparer deux nombres ou deux grandeurs à l’aide de leur rapport ou ratio","Exprimer la proportionnalité de deux suites par des égalités de rapports ou un ratio","Déterminer une quatrième proportionnelle","Calculer avec des pourcentages","Rendre compte d’une évolution en pourcentage par un coefficient multiplicateur","Résoudre des problèmes de partage proportionnel"],
+a:["Déterminer a % de c quand a vaut 100, 50, 25, 10, 1","20 % de 120 = … ; 30 = …/100 × 1 000"],
+e:[["EMO","a, b, c proportionnels à 2, 3, 7 : a/2 = b/3 = c/7, ratio 2 : 3 : 7"],["EMO","Augmenter de 15 % revient à multiplier par 1,15"],["EMO","Partager 48 macarons dans le ratio 5 : 11 avec un diagramme en barres"],["EMO","40 % des 15 filles et 20 % des 15 garçons jouent d’un instrument : pourcentage de la classe"]],
+v:["Le produit en croix ne doit pas être systématique"]},
+{t:"Fonction linéaire",s:"Augmentations et diminutions par coefficient multiplicateur (1 ± t/100). Lien entre proportionnalité, théorème de Thalès et fonctions linéaires.",
+o:["Traduire une augmentation ou une diminution en pourcentages","Relier la représentation graphique d’une situation de proportionnalité au théorème de Thalès","Connaître et utiliser les fonctions linéaires"],
+a:["Partager une somme ou une masse selon un ratio","Partager une somme entre deux personnes de 20 et 30 ans proportionnellement à leur âge","Calculer le pourcentage d’une quantité","Distance réelle à partir d’une carte à l’échelle","Appliquer une augmentation ou une diminution en pourcentage"],
+e:[["EMO","Un mobile à 5 m/s : d(x) = 5x"],["EMO","Avec Thalès, l’alignement des points avec l’origine caractérise la proportionnalité"]],p:["Méthode de simple fausse position"]},
+{t:"Évolutions successives",s:"Proportion de proportion, variation absolue, coefficient multiplicateur, taux d’évolution, évolutions successives ou réciproques. Distinguer un pourcentage qui exprime une proportion d’un pourcentage qui exprime une évolution.",
+o:["Pourcentage de pourcentage","Variation absolue, coefficient multiplicateur, taux d’évolution","Évolutions successives et réciproques : produit et inverse des coefficients","Calculer le taux d’évolution global et un taux réciproque"],
+a:["Calculer, appliquer, exprimer une proportion sous différentes formes","Calculer une partie connaissant le tout, ou le tout connaissant une partie","Passer de « augmenter de 5 % » à « multiplier par 1,05 »"],e:[]}
+]},
+/* ---------------- FONCTIONS ---------------- */
+{id:"fonctions",nom:"Fonctions",dom:"af",
+fil:"La notion de fonction se prépare au cycle 3 : programmes de calcul, formules, lecture de courbes, notations par parenthèses en 6e. Au cycle 4, elle décrit d’abord la dépendance entre deux grandeurs (« en fonction de » en 5e), puis se traduit par formule, tableau et graphique (4e), avant les fonctions linéaires et affines de 3e. La 2de étend le répertoire et étudie variations et extrémums.",
+bascules:[[3,"« En fonction de » : dépendance entre grandeurs"],[4,"Formule, tableau, graphique : trois représentations d’une dépendance"],[5,"Image, antécédent ; fonctions linéaires et affines"],[6,"Fonctions de référence, variations, extrémums, signe"]],
+f:[["Dépendance entre grandeurs","1112221"],["Programmes de calcul","2212211"],["Tableau de valeurs","1112213"],["Graphique cartésien","1122223"],["Image, antécédent","0000023"],["Fonctions linéaires et affines","0000023"],["Fonctions de référence","0000012"],["Variations, extrémums","0000002"],["Résolution graphique","0000022"]],
+L:[
+{t:"Préfigurations",s:"Pas de notion de fonction : programmes de calcul, lecture et interprétation de courbes, ensemble de points dans un repère préparent la dépendance entre grandeurs.",o:["Exécuter un programme de calcul","Lire et interpréter les données d’une courbe","Produire un ensemble de points dans un repère pour présenter des données"],a:[],e:[["P","Prix à payer (N × 12) + 5 en fonction du nombre de tee-shirts"]]},
+{t:"Préfigurations",s:"Programmes de calcul produits, courbes et diagrammes lus et interprétés.",o:["Exécuter ou produire un programme de calcul","Lire et interpréter les données d’une courbe"],a:[],e:[]},
+{t:"Notations anticipées",s:"Formules de périmètre et d’aire ; en proportionnalité, flèches et parenthèses anticipent la notation fonctionnelle.",o:["Représenter une situation de proportionnalité à l’aide d’un tableau ou de notations symboliques"],a:["Lire une courbe dans des cas adaptés à une lecture immédiate"],e:[]},
+{t:"« En fonction de »",s:"L’expression « en fonction de » est introduite. Tableau de valeurs, points dans un repère, lecture de graphiques, formule simple traduisant la dépendance ; caractérisation graphique de la proportionnalité.",
+o:["Introduire l’expression « en fonction de »","Produire, lire et interpréter un tableau de valeurs","Placer dans un repère des points correspondant à un tableau de valeurs","Lire et interpréter un graphique cartésien","Traduire une formule par un tableau de valeurs","Produire une formule simple représentant la dépendance de deux grandeurs","Caractériser graphiquement la proportionnalité"],a:[],
+e:[["EMO","Clotilde va chez Juliette en bus : lire sur le graphique la durée de la visite et la vitesse du bus"],["EMO","Distance de freinage en fonction de la vitesse"],["EMO","Aire du carré A(c) = c²"]]},
+{t:"Trois représentations",s:"Programmes de calcul appliqués à un nombre puis à une variable, et remontés. Une dépendance se traduit par une formule, un tableau ou un graphique.",
+o:["Appliquer un programme de calcul à plusieurs étapes à un nombre puis à une variable","Retrouver le nombre de départ en remontant un programme de calcul","Produire une formule littérale représentant la dépendance","Représenter l’expression d’une grandeur en fonction d’une autre par un graphique","Comprendre la dépendance d’une grandeur en fonction d’une autre"],a:[],
+e:[["EMO","Aire restante d’un rectangle de 20 cm sur 13 cm après avoir retiré quatre carrés aux coins, et son graphique"],["EMO","Programmes A et B : quel nombre de départ donne 9 ?"]]},
+{t:"Linéaires et affines",s:"Vocabulaire image et antécédent, notations f(x) et x ↦ ax + b. Fonctions linéaires reliées à la proportionnalité, fonctions affines, coefficients lus graphiquement, fonction carré.",
+o:["Utiliser les différentes représentations d’une fonction","Définir et connaître le vocabulaire : image, antécédents","Définir et utiliser les fonctions linéaires ; relier à la proportionnalité","Résoudre graphiquement des équations et des inéquations linéaires","Définir et utiliser les fonctions affines","Déterminer graphiquement les coefficients d’une fonction affine","Représenter la fonction carré"],a:[],
+e:[["EMO","Déterminer l’expression d’une fonction linéaire à partir d’un nombre et de son image"]]},
+{t:"Variations et références",s:"Fonctions définies sur un intervalle, courbe y = f(x), fonctions de référence (carré, inverse, racine carrée, cube, valeur absolue), signe, variations et extrémums, résolution d’équations et d’inéquations.",
+o:["Fonction définie sur un intervalle ; ensemble de définition","Courbe représentative d’équation y = f(x)","Signe d’une fonction affine ; tableau de signes d’un produit ou d’un quotient","Fonctions valeur absolue, carré, inverse : définitions et courbes","Résoudre f(x) = k, f(x) < k ; f(x) = g(x) graphiquement","Croissance, décroissance, tableau de variations, maximum, minimum","Interpréter m et p dans f(x) = mx + p","Traiter des problèmes d’optimisation"],
+a:["Déterminer graphiquement des images et des antécédents","Exploiter une équation de courbe","Reconnaître une fonction linéaire ou affine et savoir que sa courbe est une droite"],
+e:[["P","Démonstrations : variations des fonctions affines, carré, inverse ; position de y = x et y = x² pour x ⩾ 0"],["P","Algorithme : approximation d’un extrémum par balayage ou dichotomie"]]}
+]},
+/* ---------------- STATISTIQUES ---------------- */
+{id:"statistiques",nom:"Statistiques et données",dom:"dp",
+fil:"Au cours moyen, les élèves recueillent et lisent des données dans des tableaux et des diagrammes, souvent réelles (climat, biodiversité). En 6e, ils mènent une enquête. Les indicateurs apparaissent au cycle 4 : fréquence et moyenne en 5e, médiane et étendue en 4e, quartiles et boîtes à moustaches en 3e. La 2de ajoute l’écart type, les classes et le croisement de deux variables qualitatives.",
+bascules:[[1,"Diagramme circulaire, données prélevées dans un texte"],[2,"Mener soi-même une enquête statistique"],[3,"Fréquences et moyenne"],[5,"Quartiles et boîtes à moustaches"]],
+f:[["Recueillir, organiser","2222111"],["Lire et interpréter","2232333"],["Produire une représentation","2222111"],["Effectifs, fréquences","0002311"],["Moyenne","0002233"],["Médiane, étendue","0000233"],["Quartiles, boîtes à moustaches","0000023"],["Écart type, classes","0000002"],["Croiser deux variables","0000002"],["Tableur, programmation","0002222"]],
+L:[
+{t:"Tableaux, barres, courbes",s:"Caractères qualitatifs et quantitatifs ; données réelles sur des sujets d’actualité. Produire et lire tableaux, diagrammes en barres et courbes pour résoudre des problèmes.",
+o:["Recueillir des données et produire un tableau, un diagramme en barres ou un ensemble de points dans un repère","Lire et interpréter les données d’un tableau à simple ou double entrée, d’un diagramme en barres ou d’une courbe","Résoudre des problèmes en une ou plusieurs étapes à partir de ces représentations"],a:[],e:[],v:["Données réelles : changement climatique, pollution, biodiversité"]},
+{t:"Diagramme circulaire",s:"Mêmes objectifs qu’au CM1, avec en plus le diagramme circulaire et des données prélevées dans un texte.",
+o:["Recueillir des données et produire un tableau, un diagramme en barres ou un ensemble de points","Lire et interpréter un tableau, un diagramme en barres, un diagramme circulaire ou une courbe","Résoudre des problèmes en une ou deux étapes à partir de ces représentations"],a:[],e:[]},
+{t:"Enquête statistique",s:"L’élève mène lui-même les différentes phases d’une enquête : planifier, mesurer, construire un tableau, filtrer selon un critère ; l’interprétation sollicite son esprit critique.",
+o:["Planifier une enquête et recueillir des données","Réaliser des mesures et les consigner dans un tableau","Construire un tableau simple pour présenter des données","Faire un choix en filtrant les données d’un tableau selon un critère"],
+a:["Lire un tableau, un diagramme en barres, un diagramme circulaire ou une courbe dans des cas adaptés à une lecture immédiate"],e:[]},
+{t:"Fréquences et moyenne",s:"Effectifs et fréquences sous plusieurs formes, représentations sur papier ou au tableur, choix d’une représentation adaptée, moyenne simple et regard critique sur les graphiques.",
+o:["Recueillir et organiser des données","Calculer des effectifs et des fréquences (décimale, fraction, pourcentage)","Lire et interpréter tableaux, diagrammes et graphiques","Représenter des données sur papier ou avec un tableur-grapheur","Choisir une représentation adaptée","Calculer et interpréter la moyenne simple d’une série"],a:[],
+e:[["EMO","Diagramme des pointures : fréquence des personnes chaussant au moins du 42"],["EMO","Graphique à l’axe tronqué : y a-t-il vraiment deux fois plus de personnes ?"],["EMO","329 SMS en 14 jours : 23,5 SMS par jour, en gardant les unités"],["EMO","Javelot : moyenne si chaque athlète gagne 1 mètre"]],p:["Diagrammes de Florence Nightingale"]},
+{t:"Médiane et étendue",s:"Moyenne pondérée, médiane, étendue ; effet d’une valeur extrême ; comparaison de séries ; usage du tableur.",
+o:["Calculer une moyenne pondérée","Déterminer et interpréter une médiane","Calculer et interpréter l’étendue d’une série","Comprendre l’évolution de la médiane et de la moyenne quand on ajoute une valeur extrême","Résoudre des problèmes faisant intervenir les différents indicateurs","Comparer des séries statistiques","Utiliser le tableur pour calculer moyenne, médiane, étendue"],
+a:["Calculer une moyenne pour un très petit nombre de valeurs","Calculer un effectif manquant","Calculer une fréquence simple"],
+e:[["EMO","Onze salaires et un douzième à 10 000 € : comment évoluent moyenne et médiane ?"],["EMO","Inventer une série : médiane 39, moyenne 50, étendue 75"],["EMO","Nombre moyen d’animaux par élève à partir d’un diagramme"]]},
+{t:"Quartiles et boîtes",s:"Effectifs cumulés croissants, médiane et quartiles, boîtes à moustaches pour comparer et interpréter des séries réelles.",
+o:["Calculer des effectifs cumulés croissants","Donner les quartiles et la médiane d’une série","Construire et utiliser des boîtes à moustaches","Comprendre et interpréter des données statistiques","Utiliser le tableur"],
+a:["Calculer une moyenne","Donner une médiane pour un petit nombre de valeurs","Calculer l’étendue d’une série"],
+e:[["EMO","Comparer les temps au 50 m de deux classes avec des boîtes à moustaches"],["EMO","Quartiles des salaires mensuels nets 2021, secteur privé et fonction publique (Insee)"]]},
+{t:"Écart type et croisements",s:"Indicateurs de dispersion (écart type), linéarité de la moyenne, séries regroupées en classes, tableaux croisés et fréquences conditionnelles, sur des données réelles.",
+o:["Linéarité de la moyenne ; écart type","Influence de l’ajout ou de la suppression d’une valeur","Histogramme, polygone des fréquences cumulées","Moyenne pondérée par classes, classe médiane","Décrire les différences entre deux séries (moyenne-écart type, médiane-écart interquartile)","Tableau croisé d’effectifs ; fréquences conditionnelles et marginales"],
+a:["Lire et commenter des graphiques usuels","Calculer et interpréter moyenne, médiane, quartiles","Comparer des distributions à l’aide de boîtes à moustaches"],
+e:[["P","Algorithme : filtrer des individus avec ET, OU, NON ; dresser un tableau croisé à partir d’un fichier"],["P","Python : lire une fonction renvoyant une moyenne, un écart type"]]}
+]},
+/* ---------------- PROBABILITÉS ---------------- */
+{id:"probabilites",nom:"Probabilités",dom:"dp",
+fil:"Le CM1 qualifie le hasard (impossible, peu probable, une chance sur deux, certain), le CM2 le quantifie en « a chances sur b » et dénombre avec des arbres. En 6e, la probabilité devient un nombre entre 0 et 1, avec une première approche fréquentiste. Le cycle 4 formalise vocabulaire, ensembles et calcul (évènement contraire, réunion, intersection) ; la 2de introduit les probabilités conditionnelles.",
+bascules:[[0,"Vocabulaire du hasard, équiprobabilité"],[1,"« a chances sur b », arbres de dénombrement, indépendance"],[2,"La probabilité devient un nombre entre 0 et 1"],[4,"Langage ensembliste : contraire, réunion, intersection"],[6,"Probabilités conditionnelles et arbres pondérés"]],
+f:[["Expériences, issues, évènements","2222333"],["Vocabulaire qualitatif","2213111"],["Équiprobabilité, modèle","2222111"],["« a chances sur b »","0213111"],["Probabilité, nombre entre 0 et 1","0022113"],["Deux épreuves, arbres, tableaux","0201221"],["Indépendance","0201021"],["Fréquences, loi des grands nombres","1122222"],["Contraire, réunion, intersection","0000223"],["Probabilités conditionnelles","0000002"]],
+L:[
+{t:"Qualifier le hasard",s:"Première familiarisation avec des expériences aléatoires : évènements certains, impossibles ou incertains, comparés sur une échelle de « impossible » à « certain » ; modèles classiques (pièce, dé, urne, cartes) et notion d’équiprobabilité.",
+o:["Identifier des expériences aléatoires","Identifier toutes les issues possibles lors d’une expérience aléatoire simple","Comprendre et utiliser « impossible », « possible », « certain », « probable », « peu probable », « une chance sur deux »","Comparer des issues ou des évènements selon leur probabilité","Comprendre que deux issues possibles ne donnent pas chacune une chance sur deux","Reconnaître des situations d’équiprobabilité"],a:[],
+e:[["P","Obtenir pile, un nombre pair, une carte rouge : une chance sur deux ; obtenir un 2 avec un dé : peu probable"]]},
+{t:"« a chances sur b »",s:"En situation d’équiprobabilité, dénombrer les issues réalisant un évènement pour exprimer « a chances sur b ». Indépendance lors de la répétition ; tableaux et arbres pour deux étapes. Probabilités abordées au plus tard en période 2.",
+o:["Identifier toutes les issues possibles et celles réalisant un évènement","Exprimer la probabilité sous la forme « a chances sur b »","Comparer des probabilités dans des cas simples","Comprendre la notion d’indépendance lors de la répétition","Recenser les issues d’une expérience en deux étapes dans un tableau ou un arbre"],a:[],
+e:[["LCM2","Bouteilles opaques de 4 billes : retourner de nombreuses fois pour deviner le contenu"],["LCM2","Deux bouteilles (3 billes et 2 billes) : arbre des possibles, une chance sur six d’obtenir deux bleues"],["LCM2","Pièce lancée deux fois : au moins une fois face, 3 chances sur 4"],["P","Le dé « ne se souvient pas » du lancer précédent"]],
+v:["Biais d’équiprobabilité : « soit ça arrive, soit non, donc une chance sur deux »","Comparer à « une chance sur deux » en comparant a à la moitié de b"]},
+{t:"Un nombre entre 0 et 1",s:"Passer de « a chances sur b » au quotient a/b, écrit en fraction, décimal ou pourcentage. Approche fréquentiste : comparer les résultats d’une expérience répétée à la probabilité calculée.",
+o:["Savoir que la probabilité d’un évènement est un nombre compris entre 0 et 1","Calculer des probabilités dans des situations simples d’équiprobabilité","Comparer des résultats d’une expérience aléatoire répétée à une probabilité calculée"],a:[],
+e:[["L6","Roue A (4 secteurs égaux) puis roue B non équiprobable : 40 lancers simulés, la fréquence du vert approche 1/4"],["L6","Échelle graduée de 0 à 1 : placer « obtenir 7 », « un nombre pair », « un diviseur de 10 »"],["L6","Boîte de 12 billes : placer des billes pour que la probabilité d’une bleue soit 1/3, 0,5 ou 75 %"],["L6","Question PISA : « deux sur trois » de probabilité d’un tremblement de terre en 20 ans"]],
+v:["Le vocabulaire expérience, issue, univers, évènement n’est pas exigé de l’élève","Travailler les pourcentages avant cette séquence"]},
+{t:"Vocabulaire et répétitions",s:"Vocabulaire expérience aléatoire, issue, évènement ; probabilités attribuées par équiprobabilité justifiée par la symétrie ; répétition matérielle et tableau de fréquences.",
+o:["Aborder les questions relatives au hasard à partir de problèmes simples","Utiliser le vocabulaire : expérience aléatoire, issue, évènement","Attribuer des probabilités dans des cas simples (équiprobabilité)","Répéter matériellement une expérience aléatoire, enregistrer effectifs et fréquences"],
+a:["Positionner sur une échelle : impossible, certain, pile, une valeur du dé, une couleur dans une urne, perdre au loto, dix fois 1 de suite","Donner une probabilité en fraction, décimal, pourcentage","Lier « une chance sur quatre » et 1/4"],
+e:[["EMO","Justifier l’équiprobabilité par la symétrie, la remettre en question pour un dé pipé"],["EMO","Lancer vingt fois une pièce ou un dé, représenter effectifs et fréquences"]]},
+{t:"Langage des ensembles",s:"Évènements décrits par des ensembles : complémentaire, réunion, intersection, ensemble vide. Probabilité d’un évènement et de son contraire, expériences à deux épreuves, fluctuation des fréquences.",
+o:["Utiliser les notations ensemblistes pour décrire une expérience et définir un évènement","Définir complémentaire, réunion, intersection, ensemble vide","Calculer la probabilité d’un évènement et de l’évènement contraire","Expériences à deux épreuves (deux pièces, une pièce et un dé…)","Comparer des distributions fréquentielle et probabiliste","Observer la fluctuation des fréquences"],a:[],
+e:[["EMO","Lancer de dé : A = {3 ; 6}, B = {2 ; 4 ; 6}, déterminer A ∩ B et A ∪ B"],["EMO","Une pièce et un dé : 12 issues équiprobables dans un arbre ou un tableau"],["EMO","Deux dés de couleurs différentes pour distinguer les épreuves"]]},
+{t:"Stabilisation des fréquences",s:"Relation P(A ∪ B) + P(A ∩ B) = P(A) + P(B), arbres et tableaux pour deux épreuves indépendantes, simulation et stabilisation des fréquences.",
+o:["Connaître et appliquer P(A ∪ B) + P(A ∩ B) = P(A) + P(B)","Simuler des expériences aléatoires indépendantes","Observer la stabilisation des fréquences, lier fréquence et probabilité"],a:[],
+e:[["EMO","Calculer des probabilités d’évènements avec « ou », « et », « ou exclusif »"]],p:["L’erreur de D’Alembert"]},
+{t:"Probabilités conditionnelles",s:"Loi de probabilité comme hypothèse de modèle, loi des grands nombres vulgarisée, probabilité conditionnelle P_A(B), arbres pondérés, lien avec les fréquences conditionnelles, inversion des conditionnements.",
+o:["Observer la loi des grands nombres avec Python ou un tableur","Construire un arbre pondéré ou un tableau","Calculer des probabilités conditionnelles à partir d’un tableau croisé ou d’un arbre","Interpréter les pondérations des branches","Lier la définition et la multiplication le long d’un chemin","Distinguer P_A(B) et P_B(A) (faux positifs)"],
+a:["Savoir qu’une probabilité est un nombre entre 0 et 1","Calculer la probabilité de l’évènement contraire","Probabilité d’un évènement comme somme des probabilités des issues","P(A) = Card(A)/Card(Ω) en situation d’équiprobabilité"],
+e:[["P","Tests diagnostiques : faux positifs, faux négatifs, sensibilité, spécificité"],["P","Python : fonction renvoyant le résultat d’une expérience aléatoire répétée"]],
+v:["La formule des probabilités totales n’est pas un attendu"]}
+]},
+/* ---------------- GRANDEURS ---------------- */
+{id:"grandeurs",nom:"Longueurs, aires et volumes",dom:"gg",
+fil:"Les grandeurs se comparent avant de se mesurer. L’aire est introduite au CM1 par comparaison puis pavage ; au cours moyen, les conversions s’appuient sur les relations entre unités, sans tableau ni formule. Les formules s’installent en 6e (premier contact avec le calcul littéral), s’étendent au disque, au prisme et au cylindre en 5e, à la pyramide et au cône en 4e, à la boule en 3e.",
+bascules:[[0,"L’aire : comparer sans mesurer, puis paver"],[2,"Formules de périmètre et d’aire, périmètre du disque, cm³"],[3,"Aire du disque, volumes du prisme et du cylindre"],[4,"Volumes de la pyramide et du cône (1/3 × base × hauteur)"]],
+f:[["Comparer sans mesurer","2232111"],["Unités et conversions","2222113"],["Périmètre","2222113"],["Aires par pavage","2231111"],["Formules d’aires usuelles","0122333"],["Disque et cercle","0022333"],["Volumes","0123323"],["Estimer, ordres de grandeur","2212223"]],
+L:[
+{t:"Introduire l’aire",s:"Longueurs, masses, contenances au service des fractions et des décimaux. L’aire est introduite par comparaison sans mesure puis par quadrillage. Pas de mémorisation de formules ; conversions par les relations entre unités.",
+o:["Connaître les unités de longueur du millimètre au kilomètre","Choisir une unité adaptée, estimer une longueur","Savoir ce qu’est le périmètre d’une figure plane","Déterminer le périmètre d’un polygone avec une règle graduée","Unités de masse du milligramme à la tonne ; de contenance du millilitre à l’hectolitre","Comparer les aires de différentes figures planes","Déterminer des aires","Connaître et utiliser le centimètre carré"],a:[],
+e:[["P","« 3,5 mètres est égal à 350 centimètres, car 1 mètre est égal à 100 centimètres »"]],
+v:["Pas de tableau de conversion au cours moyen","Les élèves peuvent établir eux-mêmes des règles (périmètre du carré)"]},
+{t:"Aire du rectangle",s:"Unités cm², dm², m² et conversions d’aires ; aire du carré et du rectangle. Estimation de grandeurs non manipulables.",
+o:["Comparer les aires de différentes figures planes","Déterminer des aires","Connaître et utiliser cm², dm² et m²","Convertir des aires entre différentes unités","Déterminer l’aire d’un carré ou d’un rectangle"],a:[],
+e:[["P","Estimer la distance entre deux villes, la durée d’un film, le volume d’eau d’une piscine"]],v:["Pas de mémorisation de formules de périmètre attendue"]},
+{t:"Formules et disque",s:"Les formules du périmètre (carré, rectangle, disque) et de l’aire (carré, rectangle) s’installent : première sensibilisation au calcul littéral. Périmètre du disque proportionnel au diamètre ; volumes en cm³ par dénombrement de cubes.",
+o:["Savoir que le périmètre du disque est proportionnel à son diamètre","Connaître et utiliser la formule du périmètre d’un disque","Calculer des périmètres de figures composées","Effectuer des conversions d’aire","Connaître la formule de l’aire d’un carré ou d’un rectangle","Connaître l’unité centimètre cube","Comparer des volumes, déterminer un volume"],
+a:["Préfixes de kilo- à milli-, liens avec la numération","1 dm = 10 cm et 1 cm = 0,1 dm","Calculer le périmètre d’un carré et d’un rectangle","Comparer des aires par superposition ou découpage","1 m² = 100 dm² ; 1 cm² = 0,01 dm²"],e:[]},
+{t:"Disque, prisme, cylindre",s:"Volumes du cube, du pavé et du prisme, conversions volume-capacité (1 L = 1 dm³), aire du disque et volume du cylindre, aire du triangle et du parallélogramme.",
+o:["Calculer le volume du cube, du pavé droit, du prisme droit","Connaître et convertir des unités de volume et de capacité","Calculer l’aire du disque, le volume du cylindre de révolution","Calculer l’aire d’un triangle","Savoir calculer l’aire d’un parallélogramme et de figures complexes","Résoudre des problèmes de conversions de longueurs et d’aires"],a:["Connaître les unités d’aires et de volume"],
+e:[["EMO","Aire du disque « sans les mots » : réorganiser le disque en parallélogramme de base πr et de hauteur r"],["EMO","Estimer l’aire de son département avec l’échelle d’une carte"]]},
+{t:"Pyramide et cône",s:"Les formules de volumes usuels deviennent des automatismes. Volume de la pyramide et du cône : 1/3 × aire de base × hauteur.",
+o:["Connaître le volume de la pyramide et du cône de révolution"],
+a:["Formules du volume d’un cube, d’un pavé, d’un prisme, d’un cylindre","Aire des figures planes usuelles : triangle, rectangle, disque"],
+e:[["EMO","Transvaser le contenu de trois pyramides dans un pavé de même base et de même hauteur"]]},
+{t:"La boule",s:"Volume de la boule (4/3 πr³), solides composés, conversions volume-capacité.",
+o:["Connaître et utiliser la formule du volume d’une boule"],a:["Connaître et utiliser les formules du volume d’une pyramide ou d’un cône"],
+e:[["EMO","Problèmes de volumes de solides composés de solides usuels"]],p:["Archimède : la boule occupe 2/3 du cylindre qui la contient"]},
+{t:"Automatismes de calcul",s:"Périmètres, aires et volumes usuels et conversions sont des automatismes, mobilisés dans les autres disciplines ; isoler une variable dans une formule.",
+o:["Exprimer une variable en fonction des autres : S = πr², V = abc, V = πr²h"],
+a:["Conversions : longueurs, aires, volumes, contenances, durées, vitesses, masses","Périmètres (polygone, cercle), aires (rectangle, triangle, disque), volumes (pavé, prisme, cylindre, pyramide, cône, boule)"],e:[]}
+]},
+/* ---------------- FIGURES / TRIANGLES ---------------- */
+{id:"figures",nom:"Figures planes, triangles et démonstration",dom:"gg",
+fil:"Au cours moyen, on reconnaît et construit les figures à partir de leurs définitions, avec les instruments et un vocabulaire précis. La 6e fait passer à la géométrie du raisonnement (distances, angles, médiatrice, premières preuves). Au cycle 4, la mesure ne constitue plus une preuve : somme des angles démontrée en 5e, Pythagore en 4e, Thalès et trigonométrie en 3e, logique formalisée en 2de.",
+bascules:[[2,"Définitions, propriétés caractéristiques et premières preuves"],[3,"La somme des angles d’un triangle se démontre"],[4,"Pythagore, réciproque, contraposée"],[5,"Thalès et trigonométrie"]],
+f:[["Figures usuelles, définitions","2233311"],["Constructions instrumentées","2222211"],["Vocabulaire, codage, notations","2233311"],["Cercle, distance, médiatrice","2222331"],["Angles","2222311"],["Triangles, droites remarquables","1122331"],["Parallélogrammes","0002311"],["Pythagore","0000233"],["Thalès, trigonométrie","0000023"],["Raisonnement, preuve","1122222"]],
+L:[
+{t:"Reconnaître par la définition",s:"Figures de référence décrites, reconnues et construites à partir de leur définition, avec règle, équerre et compas. Perpendicularité, parallélisme, cercle comme ensemble de points. Comparaison d’angles.",
+o:["Utiliser le vocabulaire géométrique approprié","Utiliser règle, règle graduée, équerre et compas","Connaître les codes usuels","Décrire et reconnaître un cercle et un disque comme ensemble de points","Reconnaître et utiliser perpendicularité et parallélisme","Reconnaître et nommer triangle, triangle rectangle, isocèle, équilatéral, quadrilatère, carré, rectangle, losange","Connaître les propriétés de ces figures (parallélisme, longueurs, angles)","Reproduire ou construire des figures et des assemblages","Comparer des angles ; comprendre et utiliser leurs notations"],a:[],
+e:[["P","« Trace un rectangle ABCD tel que AB = 5 cm et BC = 3 cm. Trace le cercle de centre A qui passe par le milieu de [AB] »"]],
+v:["Les notations (AB), [AB], [AB) ne sont pas exigibles : on écrit « trace le segment [AB] »","Angles saillants uniquement"]},
+{t:"Programmes de construction",s:"Nouvelles figures (trapèze, pentagone, hexagone), élaboration de programmes de construction. Le degré est introduit à partir de l’angle droit ; somme et moitié d’angles par pliage, sans rapporteur.",
+o:["Reconnaître et nommer aussi trapèze, trapèze rectangle, pentagone et hexagone","Connaître les propriétés du trapèze et du trapèze rectangle","Élaborer un programme de construction","Construire un angle égal à la somme de deux angles ou un multiple d’un angle","Construire par pliage la moitié d’un angle","Savoir qu’un angle droit mesure 90°"],a:[],e:[],
+v:["Le rapporteur est introduit au collège","Distinguer définition et propriété en justifiant sa réponse"]},
+{t:"Vers la géométrie du raisonnement",s:"Distances et angles sont les deux sujets d’étude. Médiatrice (définition et propriété caractéristique), cercle circonscrit, bissectrice, mesure d’angles, somme des angles d’un triangle utilisée. Les preuves se construisent par l’argumentation et le débat.",
+o:["Connaître et utiliser la définition de la distance entre deux points et du milieu","Connaître les définitions du cercle, du disque, du rayon, du diamètre, de la corde","Connaître la définition de la médiatrice et sa propriété caractéristique","Connaître le lexique des angles (plat, plein, aigu, obtus, opposés par le sommet, adjacents, supplémentaires)","Mesurer un angle ; construire un angle de mesure donnée","Connaître la définition de la bissectrice","Construire des triangles ; propriétés angulaires des triangles particuliers","Connaître la somme des mesures des angles d’un triangle","Savoir que les médiatrices sont concourantes ; cercle circonscrit"],
+a:["Lexique et codage : angle droit, égalité de longueurs, d’angles","Reconnaître un carré, un rectangle, un triangle","Reconnaître si une figure a un ou plusieurs axes de symétrie"],
+e:[["L6","Défi dans la cour : où placer l’objet pour que deux élèves partant de deux plots aient la même distance à parcourir ?"],["L6","Géométrie mentale : tracer à main levée tous les points équidistants de S et T"],["L6","Débat avec déductogramme : les points D, F, E et C sont-ils alignés ?"],["L6","Restauration de figure : retrouver le centre d’un cercle avec deux médiatrices"]],
+v:["Trois longueurs ne permettent pas toujours de construire un triangle","Pas de rédaction stéréotypée : le raisonnement prime sur la mise en forme"]},
+{t:"Démontrer avec les angles",s:"La somme des angles d’un triangle se démontre. Angles alternes-internes et correspondants, hauteurs, médianes, aire du triangle, parallélogrammes et propriétés caractéristiques.",
+o:["Caractériser le parallélisme par les angles alternes-internes et correspondants","Connaître la somme des angles d’un triangle et savoir la démontrer","Construire des triangles à partir de données partielles","Médiatrices et cercle circonscrit des triangles particuliers","Définir et tracer les hauteurs et les médianes ; hauteurs concourantes","Démontrer qu’une médiane partage un triangle en deux triangles d’aires égales","Définir le parallélogramme ; propriétés caractéristiques des côtés et des diagonales","Définir rectangle, losange, carré comme parallélogrammes particuliers"],
+a:["Reconnaître et citer les angles d’une configuration","Angle droit 90°, angle plat 180°","Angles de l’équerre (30°, 60°, 90° ou 45°, 45°, 90°)","Reconnaître un triangle particulier codé","Calculer le 3e angle d’un triangle","Reconnaître en justifiant un quadrilatère dans une figure complexe"],
+e:[["EMO","Justifier la nature du quadrilatère DOLE obtenu par demi-tour d’un triangle rectangle"],["EMO","Montrer avec les angles que trois points sont alignés dans un carré"]],p:["Éléments d’Euclide, livre I, propositions 27-28 ; pentagone régulier"]},
+{t:"Pythagore et logique",s:"Théorèmes de la droite des milieux, théorème de Pythagore, sa réciproque et sa contraposée, avec un travail de logique ; triangle rectangle et demi-cercle.",
+o:["Connaître les trois théorèmes relatifs à la droite des milieux","Connaître le théorème de Pythagore, sa réciproque, sa contraposée","Mener un travail de logique sur la réciproque et la contraposée","Caractériser un triangle rectangle par son inscription dans un demi-cercle","Déterminer le centre du cercle circonscrit d’un triangle rectangle","Construire des rectangles sans équerre"],
+a:["Reconnaître des droites remarquables (médiatrices, médianes, hauteurs, bissectrices)","Reconnaître un parallélogramme particulier par ses diagonales"],
+e:[["EMO","Le mot « contraposée » est attendu pour prouver qu’un triangle n’est pas rectangle"],["EMO","Démontrer la droite des milieux par le demi-tour ou par les aires"]],p:["Théorème de Varignon ; démonstration d’Euclide par les aires"]},
+{t:"Thalès et trigonométrie",s:"Théorème de Thalès (triangles emboîtés et papillon), réciproque et contraposée, démonstration par les aires ; cosinus, sinus, tangente.",
+o:["Connaître et appliquer le théorème de Thalès, sa réciproque, sa contraposée","Connaître et utiliser cosinus, sinus, tangente dans le triangle rectangle"],
+a:["Utiliser la propriété du triangle rectangle et de son cercle circonscrit","Écrire l’égalité de Pythagore","Utiliser la droite des milieux"],
+e:[["EMO","Démontrer (cos A)² + (sin A)² = 1"],["EMO","Comprendre la démonstration de Thalès par les aires"]],p:["Thalès porte d’autres noms dans d’autres pays"]},
+{t:"Logique et géométrie repérée",s:"Pythagore, Thalès et trigonométrie deviennent des automatismes. La logique est formalisée (implication, réciproque, contraposée, absurde, disjonction des cas) ; les vecteurs et la géométrie repérée offrent de nouvelles méthodes de preuve.",
+o:["Formuler une implication, une équivalence, la réciproque, la contraposée","Mobiliser un contre-exemple","Raisonnements par disjonction des cas et par l’absurde","Résoudre des problèmes par des méthodes vectorielles, repérées ou géométriques"],
+a:["Application simple du théorème de Pythagore, du théorème de Thalès","Cosinus, sinus, tangente dans le triangle rectangle","Périmètres, aires, volumes usuels"],
+e:[["P","Approfondissement : démontrer que les hauteurs sont concourantes, aire 1/2 ab sin C"]]}
+]},
+/* ---------------- TRANSFORMATIONS ---------------- */
+{id:"transformations",nom:"Symétries, translations, vecteurs, repérage",dom:"gg",
+fil:"La symétrie axiale se construit d’abord sur quadrillage au cours moyen, avant d’être définie en 6e sur papier uni. Le demi-tour arrive en 5e, la translation par son effet en 4e puis par sa définition ponctuelle en 3e, où naissent les vecteurs. En parallèle, le repérage passe de la demi-droite graduée (cycle 3) au repère du plan (5e) puis à la géométrie repérée de la 2de.",
+bascules:[[2,"Définition du symétrique d’un point, papier uni"],[3,"Le demi-tour (symétrie centrale) ; repère orthogonal"],[5,"Vecteurs, somme, relation de Chasles"],[6,"Coordonnées de vecteurs, colinéarité, équations de droites"]],
+f:[["Symétrie axiale","2223311"],["Demi-tour (symétrie centrale)","0002311"],["Translation","0000221"],["Vecteurs","0000022"],["Repérage sur une droite","2223331"],["Repère du plan, coordonnées","1002333"],["Équations de droites","0000012"]],
+L:[
+{t:"Symétrie sur quadrillage",s:"Axes de symétrie d’une figure, compléter une figure pour la rendre symétrique, construire un symétrique sur quadrillage par rapport à un axe horizontal ou vertical. Repérage sur demi-droite graduée.",
+o:["Reconnaître si une figure possède un ou plusieurs axes de symétrie","Compléter une figure pour la rendre symétrique par rapport à une droite horizontale ou verticale","Construire sur papier quadrillé le symétrique d’une figure","Savoir placer des nombres et repérer des points sur une demi-droite graduée"],a:[],e:[]},
+{t:"Axe en diagonale",s:"La construction s’étend aux axes suivant une diagonale du quadrillage.",o:["Construire sur quadrillage le symétrique d’une figure par rapport à une droite verticale, horizontale ou une diagonale"],a:[],e:[]},
+{t:"Définir la symétrie axiale",s:"Définition du symétrique d’un point par rapport à une droite ; propriétés utilisées pour construire sur papier quadrillé, pointé, puis uni.",
+o:["Connaître la définition du symétrique d’un point par rapport à une droite","Connaître et utiliser les propriétés de la symétrie axiale pour construire"],a:["Reconnaître si une figure possède un ou plusieurs axes de symétrie"],e:[]},
+{t:"Le demi-tour",s:"Symétrie centrale présentée comme un demi-tour ; propriétés de conservation admises ; lien avec le parallélogramme. Repère orthogonal : lire et placer des coordonnées.",
+o:["Définir le demi-tour, ou symétrie centrale","Connaître les propriétés du demi-tour","Sur une droite graduée : lire et placer une abscisse","Dans un repère orthogonal : lire les coordonnées d’un point, placer un point"],
+a:["Construire le symétrique d’une figure par symétrie axiale sur quadrillage","Construire le symétrique d’un point, d’une figure par rapport à un axe sur feuille blanche","Placer et repérer un nombre décimal sur une demi-droite graduée"],
+e:[["EMO","Identifier symétries axiales ou centrales dans des frises, pavages, rosaces"]],p:["Rosaces et pavages du Moyen Âge"]},
+{t:"Effet d’une translation",s:"Translations découvertes par leur effet (frises, pavages), sans définition ponctuelle ; conservation des distances et des angles.",
+o:["Comprendre l’effet d’une translation","Faire le lien avec les parallélogrammes, les angles","Connaître et utiliser les propriétés de conservation des translations"],
+a:["Construire le symétrique d’un point par demi-tour","Dire si deux figures sont images par symétrie axiale ou demi-tour","Lire et placer des points dans un repère orthogonal"],
+e:[["EMO","Créer avec un logiciel de programmation une frise de parallélogrammes"]],p:["Pavages d’Escher, de l’Alhambra"]},
+{t:"Naissance des vecteurs",s:"Translation définie ponctuellement par un parallélogramme ; vecteur (direction, sens, longueur), vecteurs égaux, nul, opposés ; somme par enchaînement de translations et relation de Chasles.",
+o:["Définir et utiliser la translation : définition ponctuelle avec parallélogramme","Définir et utiliser vecteur, vecteurs égaux, vecteur nul, opposé","Définir la somme de deux vecteurs par enchaînement de translations","Découvrir et utiliser la relation de Chasles"],
+a:["Mobiliser symétrie axiale, demi-tour, translation","Lire et placer des points dans un repère"],
+e:[["EMO","ABDC est un parallélogramme si et seulement si AB→ = CD→"],["EMO","Démontrer AB→ + AD→ = AC→ dans un parallélogramme ABCD"]],p:["Flocon de Von Koch, triangle de Sierpinski"]},
+{t:"Calcul vectoriel repéré",s:"Produit d’un vecteur par un réel, colinéarité, coordonnées dans une base orthonormée, norme, déterminant, milieu. Vecteur directeur et équations de droites.",
+o:["Produit d’un vecteur par un réel ; colinéarité","Base orthonormée ; coordonnées et norme d’un vecteur","Déterminant de deux vecteurs ; alignement et parallélisme","Calculer distance et milieu","Vecteur directeur, équation cartésienne et réduite d’une droite, pente","Point d’intersection de deux droites sécantes"],
+a:["Repérer un point d’abscisse relative ; lire et placer des coordonnées"],
+e:[["P","Démonstration : colinéarité par nullité du déterminant ou proportionnalité des coordonnées"],["P","Algorithme : tester l’alignement de trois points"]]}
+]},
+/* ---------------- INFORMATIQUE ---------------- */
+{id:"informatique",nom:"Algorithmique et programmation",dom:"pi",
+fil:"La pensée informatique est intégrée aux autres domaines au cours moyen (déplacements codés, programmes de calcul et de construction, suites). Elle devient un domaine spécifique en 6e : instructions, séquences, répétitions. Le cycle 4 introduit pas à pas boucles, variables et conditions en programmation par blocs ; la 2de passe à Python.",
+bascules:[[2,"Domaine spécifique : instructions, séquences, répétitions"],[3,"Boucle inconditionnelle, entrées et sorties"],[4,"Variable et instruction conditionnelle"],[6,"Langage textuel Python, fonctions"]],
+f:[["Déplacements codés","2222111"],["Instructions et séquences","1122333"],["Programmes de calcul, de construction","2212211"],["Répétitions, boucles bornées","0122222"],["Entrées et sorties","0012211"],["Variables","0001222"],["Conditions","0000222"],["Boucle non bornée","0000022"],["Fonctions, blocs personnalisés","0000022"],["Langage textuel (Python)","0000002"]],
+L:[
+{t:"Codages de déplacements",s:"Coder et décoder des déplacements dans des environnements élargis, programmer un robot si l’école en est équipée ; suites, programmes de calcul et de construction relèvent aussi de la pensée informatique.",
+o:["Comprendre, utiliser et produire une suite d’instructions décrivant un déplacement","Exécuter un programme de calcul","Construire une figure suivant un programme de construction"],a:[],
+e:[["P","Suite « 1 ; 2 ; 6 ; 7 ; 11 ; 12 ; 16 » : termes éloignés avec un logiciel de blocs ou un tableur"],["P","Programme « choisir un nombre ; ajouter 2 ; multiplier par 4 » codé dans Scratch"]]},
+{t:"Programmes plus longs",s:"Plus d’instructions, programmes de calcul jusqu’à trois instructions, production de programmes de construction simples, problèmes préparant à l’utilisation d’algorithmes.",
+o:["Produire une suite d’instructions décrivant un déplacement","Exécuter ou produire un programme de calcul","Élaborer un programme de construction","Résoudre des problèmes préparant à l’utilisation d’algorithmes"],a:[],e:[]},
+{t:"Instructions et répétitions",s:"Initiation aux notions d’instruction, séquence, entrée, sortie, répétition, avec ou sans machine (robot, Scratch, tableur).",
+o:["Identifier une instruction ou une séquence d’instructions","Produire et exécuter une séquence d’instructions","Répéter à la main une séquence d’instructions pour accomplir une tâche","Programmer la construction d’un chemin simple"],a:[],e:[]},
+{t:"Boucle inconditionnelle",s:"Instructions séquencées, entrées et sorties, formules en blocs (l’imbrication remplace les parenthèses), boucle répétant un nombre précis de fois. La variable n’est vue qu’en lecture d’une donnée saisie.",
+o:["Manipuler des instructions simples et les séquencer","Identifier les entrées et sorties d’un programme","Représenter des formules en programmation par blocs","Prévoir la valeur d’une expression avant son exécution","Analyser un programme simple et modifier ses paramètres","Effectuer une boucle inconditionnelle simple"],a:[],
+e:[["EMO","(réponse + 10) × 2 en blocs : si on saisit 4, l’expression vaut 28"],["EMO","Modifier un programme de tracé de rectangle pour tracer un carré"],["EMO","Répéter dix fois un motif"]]},
+{t:"Variable et condition",s:"Conditions simples (<, >, =), instructions conditionnelles, une variable pour accumuler dans une boucle ; premiers programmes écrits en autonomie.",
+o:["Représenter des conditions simples","Écrire des instructions conditionnelles","Manipuler une variable","Écrire un programme simple pour résoudre un problème","Modifier un programme donné"],a:[],
+e:[["EMO","Compter le nombre de 6 obtenus en 1 000 lancers d’un dé"],["EMO","Afficher un message différent selon le nombre saisi"]]},
+{t:"Vers l’autonomie",s:"Plusieurs variables, conditions composées, boucle conditionnelle, blocs personnalisés pour structurer : les élèves écrivent des programmes en autonomie.",
+o:["Approfondir la notion de variables","Utiliser des conditions composées","Utiliser une boucle conditionnelle","Structurer des programmes","Écrire un programme pour résoudre un problème"],a:[],
+e:[["EMO","Calculer le reste d’une division par soustractions successives"],["EMO","Définir et utiliser un bloc personnalisé"]]},
+{t:"Python",s:"Langage textuel Python : types de variables, affectation, conditionnelle, boucles for et while, fonctions à un ou plusieurs arguments, fonction aléatoire. L’algorithmique irrigue toutes les parties du programme.",
+o:["Choisir le type d’une variable (entier, flottant, chaîne)","Écrire une affectation, une séquence, une instruction conditionnelle","Programmer une boucle bornée, une boucle non bornée","Écrire des fonctions simples ; appeler une fonction","Écrire des fonctions renvoyant le résultat d’une expérience aléatoire","Lire, comprendre, modifier un programme plus complexe"],a:[],
+e:[["P","Encadrer √2 par balayage ; tester l’alignement de trois points ; dichotomie"]],v:["Aucune connaissance sur les listes n’est exigée"]}
+]}
+];
+
+{
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const SLUG=["cm1","cm2","6e","5e","4e","3e","2de"];
+const CYC=[["Cycle 3",3],["Cycle 4",3],["Lycée",1]];
+const STAT=["absent","préparé ou mobilisé","objectif d’apprentissage","automatisme attendu"];
+const domOf=id=>DOMAINS.find(d=>d.id===id);
+const st={n:NOTIONS[0].id,l:2,show:{o:true,a:true,e:true,v:true}};
+try{const s=JSON.parse(localStorage.getItem("cont-show")||"null");if(s)Object.assign(st.show,s)}catch(e){}
+const notion=()=>NOTIONS.find(x=>x.id===st.n);
+const codes=n=>n.f.map(([nm,c])=>({nm,v:[...c].map(Number)}));
+const introAt=v=>v.findIndex(x=>x>=2);
+
+function renderPicker(){
+ $("#doms").innerHTML=DOMAINS.map(d=>`<div class="dom" style="--dc:${d.c}"><h3><i></i>${esc(d.nom)}</h3><div class="chips">${NOTIONS.filter(n=>n.dom===d.id).map(n=>`<button class="chip" type="button" data-n="${n.id}" aria-pressed="${n.id===st.n}">${esc(n.nom)}</button>`).join("")}</div></div>`).join("");
+}
+function renderNotion(){
+ const n=notion(),d=domOf(n.dom);
+ document.documentElement.style.setProperty("--c",`light-dark(${d.c},color-mix(in srgb,${d.c} 70%,#fff))`);
+ $("#nname").textContent=n.nom;
+ $("#fil").textContent=n.fil;
+ $("#bas").innerHTML=n.bascules.map(([l,t])=>`<li><b>${LEVELS[l]}</b><span>${esc(t)}</span></li>`).join("");
+ const fs=codes(n);
+ let h=`<div class="corner"></div>`+CYC.map(([c,k])=>`<div class="cyc" style="grid-column:span ${k}">${c}</div>`).join("");
+ h+=`<div class="corner" style="border-bottom:2px solid var(--line)"></div>`+LEVELS.map((L,i)=>`<button class="lvl" type="button" data-l="${i}" data-col="${i}">${L}</button>`).join("");
+ fs.forEach(f=>{
+  const ia=introAt(f.v);
+  h+=`<div class="flab">${esc(f.nm)}</div>`;
+  f.v.forEach((v,i)=>{
+   const p=f.v[i-1]||0,q=f.v[i+1]||0;
+   let c="cell s"+v;
+   if(v&&!p)c+=" st";
+   if(v&&!q)c+=" en";
+   if(i===ia)c+=" intro";
+   const lab=`${f.nm}, ${LEVELS[i]} : ${STAT[v]}${i===ia?" (première année)":""}`;
+   h+=`<button class="${c}" type="button" data-l="${i}" data-col="${i}" title="${esc(lab)}" aria-label="${esc(lab)}">${v?'<i class="dot"></i>':""}</button>`;
+  });
+ });
+ h+=`<div class="sumlab">En bref</div>`+n.L.map((x,i)=>`<button class="sum" type="button" data-l="${i}" data-col="${i}"><b>${esc(x.t)}</b><span>${esc(x.s)}</span><small>${x.o.length} obj. · ${x.a.length} autom. · ${(x.e||[]).length} ex.</small></button>`).join("");
+ $("#map").innerHTML=h;
+ document.querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.n===st.n));
+}
+function list(arr,fmt){return arr&&arr.length?`<ul>${arr.map(fmt).join("")}</ul>`:`<p class="empty">Rien d’explicite dans les documents pour cette année.</p>`}
+function box(t,arr,fmt,cls){return `<div class="box ${cls||""}"><h3>${t}<small>${(arr||[]).length||""}</small></h3>${list(arr,fmt)}</div>`}
+function renderLevel(){
+ const n=notion(),i=st.l,x=n.L[i],fs=codes(n);
+ document.querySelectorAll("#map [data-col]").forEach(e=>e.classList.toggle("on",+e.dataset.col===i));
+ const cyc=i<3?"Cycle 3":i<6?"Cycle 4":"Lycée";
+ $("#crumb").textContent=`${n.nom} · ${cyc}`;
+ $("#dtitle").textContent=`${LEVELS[i]} · ${x.t}`;
+ $("#dsyn").textContent=x.s;
+ const nw=fs.filter(f=>introAt(f.v)===i).map(f=>f.nm);
+ const au=fs.filter(f=>f.v[i]===3&&(f.v[i-1]||0)!==3).map(f=>f.nm);
+ const tw=fs.filter(f=>f.v[i]===2&&introAt(f.v)!==i).map(f=>f.nm);
+ let tg="";
+ if(nw.length)tg+=`<em>Nouveau :</em>`+nw.map(t=>`<span class="tag n">${esc(t)}</span>`).join("");
+ if(tw.length)tg+=`<em>Approfondi :</em>`+tw.map(t=>`<span class="tag">${esc(t)}</span>`).join("");
+ if(au.length)tg+=`<em>Devient automatisme :</em>`+au.map(t=>`<span class="tag">${esc(t)}</span>`).join("");
+ $("#tags").innerHTML=tg;
+ const S=st.show;
+ $("#colA").innerHTML=S.o?box(`Objectifs d’apprentissage${i===6?" et capacités attendues":""}`,x.o,t=>`<li>${esc(t)}</li>`):"";
+ let b="";
+ if(S.a)b+=box(i<2?"Automatismes (calcul mental)":"Automatismes",x.a,t=>`<li>${esc(t)}</li>`);
+ if(S.e)b+=box("Exemples de réussite et de mise en œuvre",x.e,([s,t])=>`<li>${esc(t)}<small>${esc(SOURCES[s])}</small></li>`,"ex");
+ if(S.v&&((x.v&&x.v.length)||(x.p&&x.p.length))){b+=box("Points de vigilance",x.v,t=>`<li>${esc(t)}</li>`);if(x.p)b+=box("Mises en perspective historiques et culturelles",x.p,t=>`<li>${esc(t)}</li>`)}
+ $("#colB").innerHTML=b;
+ if(!S.o){$("#colA").innerHTML=b;$("#colB").innerHTML=""}
+ const pv=$("#prev"),nx=$("#next"),cp=$("#cprev"),cn=$("#cnext");
+ pv.disabled=cp.disabled=i===0;nx.disabled=cn.disabled=i===6;
+ pv.textContent=i?`← ${LEVELS[i-1]}`:"←";nx.textContent=i<6?`${LEVELS[i+1]} →`:"→";
+ cp.innerHTML=i?`<b>Avant, en ${LEVELS[i-1]} : ${esc(n.L[i-1].t)}</b><span>${esc(n.L[i-1].s)}</span>`:"";
+ cn.innerHTML=i<6?`<b>Ensuite, en ${LEVELS[i+1]} : ${esc(n.L[i+1].t)}</b><span>${esc(n.L[i+1].s)}</span>`:"";
+ document.querySelectorAll(".tog").forEach(t=>t.setAttribute("aria-pressed",S[t.dataset.k]));
+}
+function setHash(){const h=`#${st.n}-${SLUG[st.l]}`;if(location.hash!==h)try{history.replaceState(null,"",h)}catch(e){location.hash=h}}
+function go(n,l,scroll){
+ const changed=n&&n!==st.n;
+ if(n)st.n=n;
+ if(l!=null)st.l=l;
+ if(changed)renderNotion();
+ renderLevel();setHash();
+ if(scroll)$("#detail").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
+}
+function fromHash(){
+ const m=(location.hash||"").slice(1).match(/^([a-z]+)(?:-(cm1|cm2|6e|5e|4e|3e|2de))?$/);
+ if(m&&NOTIONS.some(n=>n.id===m[1])){st.n=m[1];if(m[2])st.l=SLUG.indexOf(m[2])}
+}
+function search(q){
+ const r=$("#results");q=q.trim().toLowerCase();
+ if(q.length<3){r.innerHTML="";return}
+ const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+ const nq=norm(q),hits=[];
+ NOTIONS.forEach(n=>n.L.forEach((x,i)=>{
+  const items=[["synthèse",x.s],...x.o.map(t=>["objectif",t]),...x.a.map(t=>["automatisme",t]),...(x.e||[]).map(e=>["exemple",e[1]]),...(x.v||[]).map(t=>["vigilance",t])];
+  items.forEach(([k,t])=>{if(norm(t).includes(nq))hits.push({n,i,k,t})});
+ }));
+ const hl=t=>{const nt=norm(t),j=nt.indexOf(nq);return j<0?esc(t):esc(t.slice(0,j))+"<mark>"+esc(t.slice(j,j+q.length))+"</mark>"+esc(t.slice(j+q.length))};
+ const lv=[...new Set(hits.map(h=>h.i))].sort().map(i=>LEVELS[i]).join(", ");
+ r.innerHTML=`<div class="res"><p>${hits.length?`${hits.length} occurrence${hits.length>1?"s":""} · niveaux : ${lv}`:"Aucune occurrence."}</p>${hits.slice(0,60).map(h=>`<button type="button" data-n="${h.n.id}" data-l="${h.i}"><b>${esc(h.n.nom)} · ${LEVELS[h.i]}</b> (${h.k}) : ${hl(h.t)}</button>`).join("")}</div>`;
+}
+function copyText(){
+ const n=notion();
+ let t=`${n.nom}\n\n${n.fil}\n`;
+ n.L.forEach((x,i)=>{t+=`\n${LEVELS[i]} · ${x.t}\n${x.s}\n`;if(x.o.length)t+=x.o.map(o=>"- "+o).join("\n")+"\n";if(x.a.length)t+="Automatismes :\n"+x.a.map(o=>"- "+o).join("\n")+"\n"});
+ return t;
+}
+document.addEventListener("click",ev=>{
+ const c=ev.target.closest(".chip");if(c){go(c.dataset.n,st.l);return}
+ const m=ev.target.closest("#map [data-l]");if(m){go(null,+m.dataset.l,true);return}
+ const r=ev.target.closest(".res button");if(r){go(r.dataset.n,+r.dataset.l,true);return}
+ const g=ev.target.closest(".tog");if(g){st.show[g.dataset.k]=!st.show[g.dataset.k];try{localStorage.setItem("cont-show",JSON.stringify(st.show))}catch(e){}renderLevel();return}
+ if(ev.target.closest("#prev,#cprev")&&st.l>0){go(null,st.l-1);return}
+ if(ev.target.closest("#next,#cnext")&&st.l<6){go(null,st.l+1);return}
+ if(ev.target.closest("#copy")){const b=$("#copy");Promise.resolve().then(()=>navigator.clipboard.writeText(copyText())).then(()=>{b.textContent="Copié"},()=>{b.textContent="Copie refusée"}).finally(()=>setTimeout(()=>{b.textContent="Copier le continuum"},1800))}
+});
+document.addEventListener("keydown",ev=>{
+ if(ev.target.matches("input"))return;
+ if(ev.key==="ArrowLeft"&&st.l>0&&ev.target.closest("#detail"))go(null,st.l-1);
+ if(ev.key==="ArrowRight"&&st.l<6&&ev.target.closest("#detail"))go(null,st.l+1);
+});
+$("#q").addEventListener("input",e=>search(e.target.value));
+window.addEventListener("hashchange",()=>{const a=st.n,b=st.l;fromHash();if(a!==st.n)renderNotion();if(a!==st.n||b!==st.l)renderLevel()});
+fromHash();renderPicker();renderNotion();renderLevel();
+}
+</script>
+</body>
+</html>

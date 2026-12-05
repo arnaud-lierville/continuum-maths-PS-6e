@@ -1,0 +1,109 @@
+<body class="s1">
+<div class="bar" id="bar"><div class="wrap">
+ <p class="crumbbar" id="crumbbar"></p>
+ <div class="bartools"><button type="button" data-tour title="Visite guidée"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h8.5a1 1 0 0 1 0 7h-11a1 1 0 0 0 0 7H15" /> <circle cx="18" cy="19" r="3" /> <circle cx="6" cy="5" r="3" /></svg><span class="lbl">Visite guidée</span></button><button type="button" data-help title="Aide"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5" /> <path d="M12 17h.01" /></svg><span class="lbl">Aide</span></button><button type="button" id="change" aria-expanded="false" title="Changer de notion ou chercher"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></svg><span class="lbl">Changer de notion</span></button><button type="button" id="home" title="Accueil"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg><span class="lbl">Accueil</span></button></div>
+</div></div>
+<header class="band top" id="top"><div class="wrap">
+ <div class="topact"><button type="button" data-tour><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h8.5a1 1 0 0 1 0 7h-11a1 1 0 0 0 0 7H15" /> <circle cx="18" cy="19" r="3" /> <circle cx="6" cy="5" r="3" /></svg>Visite guidée</button><button type="button" data-help><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5" /> <path d="M12 17h.01" /></svg>Aide</button></div>
+ <div class="intro">
+  <h1>Continuum des apprentissages en mathématiques, de la petite section à la 6e</h1>
+  <p class="lede">Cherchez un mot dans tous les programmes, ou choisissez une notion pour suivre son fil année après année.</p>
+ </div>
+ <div class="search"><div class="slab"><label for="q">Chercher dans tous les programmes</label></div><input id="q" type="search" placeholder="dizaine, comptine, bande numérique…" autocomplete="off"></div>
+ <div id="results" aria-live="polite"></div>
+</div></header>
+<nav class="band picker" id="picker" aria-label="Notions"><div class="wrap doms" id="doms"></div></nav>
+<main id="main">
+<section class="band" id="notion"><div class="wrap">
+ <div class="nhead">
+  <div><div class="nname"><i></i><h2 id="nname"></h2></div><p class="fil" id="fil"></p></div>
+  <div><div class="bash"><span>Les bascules de la notion <span class="lp" tabindex="0" role="note" data-note="Les bascules sont une lecture proposée : elles résument les changements d’une année à l’autre, ce ne sont pas des citations.">Lecture proposée</span></span><button class="copy" id="copy" type="button">Copier le continuum</button></div><ul class="bas" id="bas"></ul></div>
+ </div>
+ <div class="scroll" id="scroll" tabindex="0" aria-label="Plan de la notion, défilable"><div class="map" id="map"></div></div>
+ <div class="legend">
+  <span><i class="lg s1"></i>préparé ou mobilisé</span>
+  <span><i class="lg s2"></i>objectif d’apprentissage</span>
+  <span><i class="lg s3"></i>acquis attendu en fin de maternelle, puis automatisme</span>
+  <span><i class="lg intro s2"><i class="dot"></i></i>première année où l’entrée est enseignée</span>
+ </div>
+ <p class="hint">Cliquez sur une case pour ne lire que cette entrée dans l’année, sur une année pour tout lire. <button type="button" class="linkbtn" data-help>Comment lire le tableau ?</button></p>
+</div></section>
+</main>
+<aside class="drawer" id="drawer" aria-labelledby="dtitle" aria-hidden="true">
+ <div class="dtop"><p class="crumb" id="crumb"></p><div class="dbtns"><button type="button" class="close full" id="full" aria-pressed="false" aria-label="Afficher le détail en plein écran" title="Plein écran"><svg class="ic ex" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3" /> <path d="M21 8V5a2 2 0 0 0-2-2h-3" /> <path d="M3 16v3a2 2 0 0 0 2 2h3" /> <path d="M16 21h3a2 2 0 0 0 2-2v-3" /></svg><svg class="ic rd" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v3a2 2 0 0 1-2 2H3" /> <path d="M21 8h-3a2 2 0 0 1-2-2V3" /> <path d="M3 16h3a2 2 0 0 1 2 2v3" /> <path d="M16 21v-3a2 2 0 0 1 2-2h3" /></svg></button><button type="button" class="close" id="close" aria-label="Fermer le détail" title="Fermer"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></svg></button></div></div>
+ <h2 id="dtitle" tabindex="-1"></h2>
+ <p class="syn" id="dsyn"></p>
+ <div id="filt"></div>
+ <div class="tools" id="tools">Afficher :
+  <button class="tog" type="button" data-k="o">Objectifs</button>
+  <button class="tog" type="button" data-k="a">À mémoriser</button>
+  <button class="tog" type="button" data-k="m">Matériel</button>
+  <button class="tog" type="button" data-k="e">Exemples</button>
+  <button class="tog" type="button" data-k="v">Vigilance</button>
+ </div>
+ <div id="dbody"></div>
+ <p class="edu" id="edu"></p>
+ <div class="dnav"><button type="button" id="prev"></button><button type="button" id="next"></button></div>
+</aside>
+<div class="tip" id="tip" role="tooltip"></div>
+<dialog class="help" id="help" aria-labelledby="helpt">
+ <div class="hhead"><div><h2 id="helpt">Aide</h2><p class="hlead">Chaque notion est suivie de la petite section à la 6e, d’après les programmes et les documents d’accompagnement en vigueur.</p></div><div class="hact"><button type="button" class="tourbtn" data-tour><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h8.5a1 1 0 0 1 0 7h-11a1 1 0 0 0 0 7H15" /> <circle cx="18" cy="19" r="3" /> <circle cx="6" cy="5" r="3" /></svg>Visite guidée · 1 min</button><button type="button" class="close" data-closehelp aria-label="Fermer l’aide" title="Fermer"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></svg></button></div></div>
+ <section class="hsec"><h3>Lire le tableau</h3>
+  <p class="hsub">Une <b>ligne</b> par entrée de la notion, une <b>colonne</b> par année, de la PS à la 6e.</p>
+  <div class="hleg">
+   <div><i class="lg s2"></i><b>Trait plein</b><span>Objectif d’apprentissage de l’année</span></div>
+   <div><i class="lg s1"></i><b>Pointillés</b><span>Préparé ou mobilisé, sans être un objectif de l’année</span></div>
+   <div><i class="lg s3"></i><b>Double trait</b><span>Acquis attendu en fin de maternelle, puis automatisme</span></div>
+   <div><i class="lg intro s2"><i class="dot"></i></i><b>Gros point</b><span>Première année où l’entrée est enseignée</span></div>
+  </div>
+  <ul class="hnotes">
+   <li><b>Voie interrompue</b> : l’entrée n’apparaît pas explicitement dans le programme de l’année.</li>
+   <li><b>Traits verticaux</b> : charnières GS→CP et CE2→CM1.</li>
+   <li><b>Maternelle</b> : les repères sont des âges (avant 4 ans, dès 4 ans, dès 5 ans) ; une notion peut être abordée « dès que les apprentissages précédents ont pu être observés ».</li>
+  </ul>
+ </section>
+ <section class="hsec"><h3>D’où viennent les textes</h3>
+  <div class="hprov">
+   <div><span class="hmk">Aucune marque</span><b>Texte officiel</b><span>Repris mot pour mot du programme ou du document cité. Tout ce qui est entre « » est une citation exacte.</span></div>
+   <div><span class="hmk"><span class="da">d’après</span></span><b>Texte abrégé ou reformulé</b><span>À partir de la source indiquée. Survolez ou touchez l’étiquette pour savoir ce qui a été fait.</span></div>
+   <div><span class="hmk"><span class="lp">Lecture proposée</span></span><b>Rédaction du continuum</b><span>Fil de la notion, bascules, entrées et leur codage, titres et synthèses des années.</span></div>
+  </div>
+  <ul class="hnotes">
+   <li>Les exemples sont une <b>sélection</b> : les programmes en proposent davantage.</li>
+   <li>Multiples et diviseurs (CM1, CM2) seront traités dans une notion à part.</li>
+   <li>Textes complets sur éduscol : <a href="https://eduscol.education.gouv.fr/4674/acquerir-les-premiers-outils-mathematiques-cycle-1" target="_blank" rel="noopener">cycle 1 <span aria-hidden="true">↗</span></a>, <a href="https://eduscol.education.gouv.fr/4746/ressources-d-accompagnement-du-programme-de-mathematiques-au-cycle-2" target="_blank" rel="noopener">cycle 2 <span aria-hidden="true">↗</span></a>, <a href="https://eduscol.education.gouv.fr/5712/ressources-d-accompagnement-du-programme-de-mathematiques-au-cycle-3" target="_blank" rel="noopener">cycle 3 <span aria-hidden="true">↗</span></a> (connexion nécessaire).</li>
+  </ul>
+ </section>
+ <section class="hsec"><h3>Naviguer</h3>
+  <dl class="hact2">
+   <div><dt>Taper un mot dans la recherche</dt><dd>Résultats par notion et par année ; un clic ouvre le passage, surligné</dd></div>
+   <div><dt>Choisir une notion dans le menu</dt><dd>Affiche son tableau ; les notions en pointillés sont à venir</dd></div>
+   <div><dt>Survoler un titre « En bref »</dt><dd>Synthèse de l’année (sur tablette : premier toucher)</dd></div>
+   <div><dt>Cliquer sur une case</dt><dd>Détail de cette entrée pour cette année ; « Tout voir pour l’année » retire le filtre</dd></div>
+   <div><dt>Cliquer sur une année ou une entrée</dt><dd>Détail complet de l’année, ou de l’entrée à partir de sa première année</dd></div>
+   <div><dt>Pastilles « Afficher »</dt><dd>Masquer ou montrer une rubrique du détail</dd></div>
+   <div><dt>Bouton plein écran du détail</dt><dd>Agrandir pour projeter</dd></div>
+   <div><dt>Barre du haut</dt><dd>Changer de notion, chercher, revenir à l’accueil</dd></div>
+  </dl>
+  <p class="hkeys"><span><kbd>←</kbd> <kbd>→</kbd> changer d’année</span><span><kbd>Échap</kbd> quitter le plein écran, puis fermer le détail</span></p>
+ </section>
+ <section class="hsec hlast"><h3>Partager</h3>
+  <div class="hshare">
+   <p><b>Adresse de la page</b><span>Elle garde la notion, l’année et l’entrée affichées : copiez-la pour envoyer un lien précis.</span></p>
+   <p><b>Copier le continuum</b><span>Copie le texte de la notion, année par année, avec la mention [d’après] quand il y a lieu.</span></p>
+  </div>
+ </section>
+</dialog>
+<div class="welcome" id="welcome" role="region" aria-label="Première visite" hidden><p><b>Première visite ?</b> Découvrez la page en une minute.</p><div><button type="button" class="tourbtn" data-tour><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h8.5a1 1 0 0 1 0 7h-11a1 1 0 0 0 0 7H15" /> <circle cx="18" cy="19" r="3" /> <circle cx="6" cy="5" r="3" /></svg>Visite guidée</button><button type="button" id="nothanks">Non merci</button></div></div>
+<div class="tour" id="tour" hidden><div class="tblock"></div><div class="thole" id="thole"></div>
+ <div class="tpop" id="tpop" role="dialog" aria-modal="true" aria-labelledby="ttitle"><p class="tstep" id="tstep"></p><h3 id="ttitle"></h3><p id="ttext"></p>
+  <div class="tbtns"><button type="button" id="tskip">Quitter</button><span><button type="button" id="tprev">Précédent</button><button type="button" id="tnext" class="tourbtn">Suivant</button></span></div></div></div>
+<footer class="band"><div class="wrap"><details class="src"><summary><svg class="ic chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>Sources et précautions de lecture</summary>
+ <div class="srcgrid">
+  <div><h4><a href="https://eduscol.education.gouv.fr/4674/acquerir-les-premiers-outils-mathematiques-cycle-1" target="_blank" rel="noopener">Cycle 1 · éduscol <span aria-hidden="true">↗</span></a></h4><ul><li>Programme d’enseignement pour l’acquisition des premiers outils mathématiques du cycle 1 (arrêté du 22 octobre 2024, BO du 31 octobre 2024)</li><li>Livrets d’accompagnement « avant 4 ans », « à partir de 4 ans », « à partir de 5 ans » (2025)</li></ul></div>
+  <div><h4><a href="https://eduscol.education.gouv.fr/4746/ressources-d-accompagnement-du-programme-de-mathematiques-au-cycle-2" target="_blank" rel="noopener">Cycle 2 · éduscol <span aria-hidden="true">↗</span></a></h4><ul><li>Programme de mathématiques du cycle 2 (arrêté du 22 octobre 2024, BO du 31 octobre 2024)</li><li>Livrets d’accompagnement CP, CE1, CE2 (2025)</li></ul></div>
+  <div><h4><a href="https://eduscol.education.gouv.fr/5712/ressources-d-accompagnement-du-programme-de-mathematiques-au-cycle-3" target="_blank" rel="noopener">Cycle 3 · éduscol <span aria-hidden="true">↗</span></a></h4><ul><li>Programme de mathématiques du cycle 3 (BO du 17 avril 2025)</li><li>Livrets d’accompagnement CM1, CM2, 6e (2026)</li></ul></div>
+  <div><h4>Autres documents</h4><ul><li>Guides fondamentaux « La construction du nombre à l’école maternelle », « Pour enseigner les nombres, le calcul et la résolution de problèmes au CP », « La résolution de problèmes mathématiques au cours moyen » et « au collège »</li><li>Calendrier de mise en œuvre des nouveaux programmes (juillet 2026)</li></ul></div>
+ </div>
+ <p>Sans marque, un texte est repris mot pour mot de sa source, et tout ce qui figure entre « » est une citation exacte. L’étiquette « d’après » signale un texte abrégé ou reformulé à partir de la source indiquée. La mention « Lecture proposée » signale une rédaction propre au continuum : fil de la notion, bascules, entrées et leur codage, titres et synthèses des années. Les exemples sont une sélection : les programmes en proposent davantage. Aux cycles 1 et 2, la rubrique « À mémoriser » rassemble des exemples de réussite du programme ; au cycle 3, elle reprend les automatismes. Les liens éduscol s’ouvrent dans un nouvel onglet et nécessitent une connexion.</p>
+</details></div></footer>

@@ -1,0 +1,5 @@
+sources/*.pdf
+.cache/
+_a_supprimer/
+.DS_Store
+__pycache__/
