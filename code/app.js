@@ -155,13 +155,14 @@ function renderDrawer(){
  const colL=blks.filter(p=>p.k==="L").map(p=>p.html).join(""),colR=blks.filter(p=>p.k==="R").map(p=>p.html).join("");
  let body=colL||colR?`<div class="dcols${colL&&colR?"":" one"}">${colL?`<div class="dcol">${colL}</div>`:""}${colR?`<div class="dcol">${colR}</div>`:""}</div>`:"";
  const hidden=blks.reduce((s,p)=>s+p.n,0);
+ const rv=(x.r||[]).filter(([nid])=>NOTIONS.some(n=>n.id===nid));
  if(c!=null&&fs[c].v[i]===0){
   const near=fs[c].v.map((v,k)=>[v,k]).filter(([v])=>v>0).map(([,k])=>LBIG[k]);
   body=`<p class="empty">Cette ${WORD} n’apparaît pas explicitement dans le programme de ${esc(LEVELS[i])}.${near.length?` Elle est présente en ${near.join(", ")}.`:""}</p>`+body;
- }else if(!body&&!(x.r&&x.r.length))body=`<p class="empty">Rien d’explicite dans les documents pour cette année${c!=null?" et cette "+WORD:""}.</p>`;
+ }else if(!body&&!rv.length)body=`<p class="empty">Rien d’explicite dans les documents pour cette année${c!=null?" et cette "+WORD:""}.</p>`;
  if(c!=null&&hidden)body+=`<p class="more"><button type="button" id="unfilt2">${hidden} autre${hidden>1?"s":""} élément${hidden>1?"s":""} de l’année ne concerne${hidden>1?"nt":""} pas cette ${WORD} · tout voir</button></p>`;
  if(!seen("astuce"))body=`<p class="astuce"><span>Astuce : <kbd>←</kbd> <kbd>→</kbd> pour changer d’année, <kbd>Échap</kbd> pour fermer, bouton ${ic("maximize")} pour le plein écran.</span><button type="button" id="astok" aria-label="Masquer l’astuce">×</button></p>`+body;
- if(x.r&&x.r.length)body=x.r.map(([nid,t])=>`<p class="renvoi"><span>Voir aussi</span>${ic("chevron-right")}<button type="button" class="linkbtn" data-goto="${nid}" data-l="${i}">${esc(t)}</button></p>`).join("")+body;
+ if(rv.length)body=rv.map(([nid,t])=>`<p class="renvoi"><span>Voir aussi</span>${ic("chevron-right")}<button type="button" class="linkbtn" data-goto="${nid}" data-l="${i}">${esc(t)}</button></p>`).join("")+body;
  $("#dbody").innerHTML=body;
  const has={o:x.o,a:x.a,m:x.m,e:x.e,v:(x.v||[]).concat(c==null?(x.p||[]).map(t=>[txt(t),[]]):[])};
  let any=false;

@@ -534,7 +534,7 @@ const DOMAINS=[
  {id:"pi",nom:"Initiation à la pensée informatique",c:"#0f8790",eq:{c1:"pas de domaine",c2:"pas de rubrique propre ; codage de déplacements"}}
 ];
 /* Notions prévues, pas encore rédigées */
-const PLANNED=[["nc","Les quatre opérations"],["nc","Fractions"],["nc","Nombres décimaux"],["nc","Résolution de problèmes"],["al","Motifs, suites et pensée algébrique"],["gm","Longueurs, masses, contenances"],["gm","Monnaie"],["gm","Temps et durées"],["gm","Aires et volumes"],["gm","Angles"],["eg","Solides et figures planes"],["eg","Repérage et déplacements dans l’espace"],["od","Données"],["pb","Probabilités"],["pr","Proportionnalité"],["pi","Programmation"]];
+const PLANNED=[["nc","Fractions"],["nc","Nombres décimaux"],["nc","Résolution de problèmes"],["al","Motifs, suites et pensée algébrique"],["gm","Longueurs, masses, contenances"],["gm","Monnaie"],["gm","Temps et durées"],["gm","Aires et volumes"],["gm","Angles"],["eg","Solides et figures planes"],["eg","Repérage et déplacements dans l’espace"],["od","Données"],["pb","Probabilités"],["pr","Proportionnalité"],["pi","Programmation"]];
 const NOTIONS=[];
 
 /* Sources : références, dates et rentrées d'application (fenêtre « Sources »).
@@ -1002,6 +1002,124 @@ p:[
   ["Découverte de la numération sexagésimale paléo-babylonienne, qui repose sur les mêmes principes que le système utilisé pour exprimer des durées en heures, minutes et secondes", [], "Résumé du programme du cycle 3"]]}
 ]});
 
+/* Notion : Les quatre opérations */
+NOTIONS.push({id:"operations",nom:"Les quatre opérations",dom:"nc",
+fil:"À l’école maternelle, les situations d’ajout, de retrait, de groupement et de partage préparent le sens des opérations. Au cycle 2, le sens des opérations se construit dans la résolution de problèmes, avec leurs symboles et leur vocabulaire, tandis que les techniques posées arrivent une à une : addition au CP, soustraction au CE1, multiplication au CE2. Au cours moyen viennent la division posée, les calculs avec parenthèses, l’estimation et les nombres décimaux ; en 6e, le produit de deux nombres décimaux oblige à dépasser l’idée d’addition itérée.",
+bascules:[[3,"Le sens de l’addition et de la soustraction s’écrit avec des symboles ; l’addition posée arrive en fin d’année"],[4,"Soustraction posée, symbole « × », commutativité"],[5,"Sens de la division et symbole « ÷ » ; multiplication posée"],[6,"Division euclidienne posée, parenthèses, estimation, opérations posées sur les nombres décimaux"],[8,"Produit de deux nombres décimaux : la multiplication n’est plus seulement une addition itérée"]],
+f:[
+ ["Sens de l’addition et de la soustraction","111211111"],
+ ["Sens de la multiplication et de la division","011222112"],
+ ["Symboles et vocabulaire","000222111"],
+ ["Addition et soustraction posées","000222212"],
+ ["Multiplication posée","000002222"],
+ ["Division posée","000000222"],
+ ["Propriétés et écritures en ligne : commutativité, parité, parenthèses","000021221"],
+ ["Estimer et contrôler un résultat","000000222"]],
+L:[
+{t:"Ajouter, retirer",s:"Pas de rubrique « opérations » à l’école maternelle : les situations d’ajout et de retrait, résolues par manipulation et verbalisées, préparent le sens de l’addition et de la soustraction.",
+r:[["resolution","Problèmes d’ajout et de retrait : notion « Résolution de problèmes »"]]},
+{t:"Ajouter, retirer, grouper, partager",s:"Les problèmes de groupements et de partages simples, résolus d’abord par manipulation d’objets, s’ajoutent aux situations d’ajout et de retrait.",
+r:[["resolution","Problèmes d’ajout, de retrait, de groupement et de partage : notion « Résolution de problèmes »"]]},
+{t:"Premières procédures de calcul",s:"Les situations d’ajout, de retrait, de groupement et de partage, parfois avec un reste, installent les premières procédures de calcul, sans les symboles des opérations.",
+o:[["Installer les premières procédures pour effectuer des calculs simples correspondant à des situations d’ajout ou de retrait",[0]]],
+r:[["resolution","Problèmes d’ajout, de retrait, de groupement et de partage : notion « Résolution de problèmes »"]]},
+{t:"Addition et soustraction, première multiplication",s:"Le sens de l’addition et de la soustraction se construit dans la résolution de problèmes, avec les symboles « + », « - » et « = » ; l’addition posée n’arrive qu’en période 4 ou 5. La multiplication apparaît comme une addition itérée, avec le mot « fois ».",
+o:[
+  ["Comprendre le sens de l’addition et de la soustraction",[0]],
+  ["Comprendre et utiliser les symboles « + », « - » et « = »",[2]],
+  ["Poser et effectuer des additions en colonnes",[3]],
+  ["Comprendre le sens de la multiplication",[1]]],
+e:[
+  ["P2","La soustraction est comprise par l’élève comme l’opération inverse de l’addition",[0]],
+  ["P2","On a 32 + 15 = 47, donc 47 - 32 = 15 et 47 - 15 = 32",[0]],
+  ["P2","L’élève comprend que l’ordre des termes n’a pas d’importance pour l’addition, mais qu’il n’en est pas de même pour la soustraction",[0,2]],
+  ["P2","L’élève sait que le symbole « = » ne peut être placé qu’entre deux termes égaux",[2]],
+  ["P2","L’élève sait poser une addition de deux ou trois nombres à un ou deux chiffres, en positionnant les unités sous les unités, les dizaines sous les dizaines, et en calculer le résultat",[3]],
+  ["P2","L’élève comprend et utilise le mot « fois » dans le cadre d’additions itérées",[1,2]],
+  ["P2","Par exemple, pour le problème « Jan a trois paquets de biscuits. Chaque paquet contient 20 biscuits. Combien Jan a-t-il de biscuits ? », l’élève comprend et dit que « Jan a trois fois vingt biscuits » et écrit 20 + 20 + 20",[1]]],
+v:[
+  ["Au CP, l’addition posée n’est introduite qu’en période 4 ou 5 ; avant cette introduction, les élèves effectuent des additions en utilisant des faits numériques mémorisés ou en mettant en œuvre des procédures de calcul par étapes",[3]],
+  ["Des soustractions par manipulation et cassage de dizaines sont effectuées dès la période 3 dans le cadre de la résolution de problèmes",[0,3]],
+  ["La calculatrice n’est pas utilisée au cycle 2 en dehors d’un usage prescrit pour des élèves à besoins particuliers",[]]]},
+{t:"Soustraction posée et symbole « × »",s:"Additions et soustractions se posent en colonnes ; un algorithme de soustraction posée est choisi pour toute l’école. La multiplication s’écrit avec « × », se lit « fois » et s’avère commutative.",
+o:[
+  ["Poser et effectuer des additions et des soustractions en colonnes",[3]],
+  ["Comprendre et utiliser le symbole « × »",[1,2]],
+  ["Comprendre et savoir que la multiplication est commutative",[6]],
+  ["Connaitre la notion de parité d’un nombre",[6]]],
+e:[
+  ["P2","L’élève connait un algorithme de soustraction posée (« par cassage » ou « par compensation »)",[3]],
+  ["P2","Le symbole « × » est lu « fois » par l’élève",[2]],
+  ["P2","Il sait présenter l’opération sous la forme « 7 × 20 biscuits = 140 biscuits »",[1,2]],
+  ["P2","La présence des unités dans les calculs présentés est fortement encouragée",[2]],
+  ["P2","Un potager de huit colonnes de quatre salades contient 8 × 4 salades ; vu dans l’autre sens, c’est quatre rangées de huit salades, donc 4 × 8 salades",[6],"Exemple résumé"],
+  ["P2","L’élève sait dire si un nombre est pair ou impair",[6]]],
+v:[
+  ["L’addition posée est régulièrement utilisée dès le début de l’année, quand les nombres en jeu le justifient",[3]],
+  ["Les élèves sont cependant encouragés à privilégier le calcul mental à chaque fois que celui-ci est envisageable",[3]],
+  ["Un algorithme de la soustraction posée est introduit en période 3 au plus tard",[3]],
+  ["Un unique et même algorithme sera privilégié au niveau d’une école pour toutes les classes du CE1 au CM2",[3]],
+  ["La calculatrice n’est pas utilisée au cycle 2 en dehors d’un usage prescrit pour des élèves à besoins particuliers",[]]]},
+{t:"Division et multiplication posée",s:"Le vocabulaire des opérations se précise (terme, somme, différence, facteur, produit, multiple). La division prend sens dans les problèmes, avec le symbole « ÷ », comme opération inverse de la multiplication ; la multiplication posée est introduite.",
+o:[
+  ["Comprendre et utiliser les mots « terme », « somme » et « différence »",[2]],
+  ["Poser et effectuer des additions et des soustractions en colonnes",[3]],
+  ["Comprendre et utiliser les mots « facteur », « produit » et « multiple »",[2]],
+  ["Comprendre le sens de la division et utiliser le symbole « ÷ »",[1,2]],
+  ["Poser et effectuer des multiplications d’un nombre à deux ou trois chiffres par un nombre à un ou deux chiffres",[4]]],
+e:[
+  ["P2","L’élève comprend et utilise les phrases suivantes : « La somme de 12 et de 25 est 37. », « 12 et 25 sont les termes de l’addition 12 + 25. », « La différence entre 60 et 37 est 23. », « 60 et 37 sont les termes de la soustraction 60 - 37. »",[2]],
+  ["P2","L’élève sait traiter les additions et les soustractions posées avec des nombres entiers inférieurs ou égaux à 10 000",[3]],
+  ["P2","L’élève sait traiter les additions et les soustractions posées avec des nombres décimaux pour résoudre des problèmes liés à la monnaie",[3]],
+  ["P2","L’élève comprend que la division est l’opération inverse de la multiplication",[1]],
+  ["P2","On a 7 × 13 = 91, donc 91 ÷ 7 = 13 et 91 ÷ 13 = 7",[1]],
+  ["P2","Par exemple, l’élève sait calculer 16 × 548 ou 548 × 16 en posant l’opération avec le nombre ayant le moins de chiffres sur la deuxième ligne",[4]]],
+v:[
+  ["Des additions et des soustractions posées sont régulièrement utilisées dès le début de l’année, quand les nombres en jeu le justifient",[3]],
+  ["La commutativité de la multiplication est à nouveau explicitée si des élèves en ont besoin",[6]],
+  ["L’algorithme de la multiplication posée est introduit en période 4 au plus tard",[4]],
+  ["La calculatrice n’est pas utilisée au cycle 2 en dehors d’un usage prescrit pour des élèves à besoins particuliers",[]]]},
+{t:"Division euclidienne, parenthèses, estimation",s:"La division euclidienne posée (diviseur à un chiffre) et la multiplication de deux entiers complètent les techniques ; les opérations posées s’étendent aux nombres décimaux. Estimer un résultat et calculer avec des parenthèses deviennent des objectifs.",
+o:[
+  ["Estimer le résultat d’une opération",[7]],
+  ["Savoir effectuer un calcul contenant des parenthèses",[6]],
+  ["Poser en colonnes et effectuer des additions et des soustractions de nombres décimaux",[3]],
+  ["Poser et effectuer des multiplications de deux nombres entiers",[4]],
+  ["Poser et effectuer des multiplications d’un nombre décimal par un nombre entier inférieur à 10",[4]],
+  ["Poser et effectuer des divisions euclidiennes avec un diviseur à un chiffre",[5]]],
+v:[
+  ["Des additions, des soustractions et des multiplications posées sont régulièrement utilisées dès le début de l’année, quand les nombres en jeu le justifient",[3,4]],
+  ["Cependant, les élèves sont encouragés à privilégier le calcul mental à chaque fois que celui-ci est envisageable",[3,4]],
+  ["La commutativité de la multiplication est à nouveau explicitée lorsqu’elle est mobilisée",[6]],
+  ["Au cours moyen, les élèves ne disposent pas de calculatrice personnelle",[]],
+  ["Des calculatrices peuvent être distribuées par l’enseignant pour certaines activités et à certains élèves, lorsque le professeur estime que cette mise à disposition peut être utile",[]]]},
+{t:"Divisions décimales",s:"La multiplication d’un nombre décimal par un nombre entier et les divisions décimales (dividende entier ou décimal, diviseur à un chiffre) s’ajoutent ; estimation et parenthèses (une ou deux paires) se poursuivent.",
+o:[
+  ["Estimer le résultat d’une opération",[7]],
+  ["Savoir réaliser un calcul contenant une ou deux paires de parenthèses",[6]],
+  ["Poser et effectuer la multiplication d’un nombre décimal par un nombre entier",[4]],
+  ["Poser et effectuer des divisions décimales avec un dividende entier et un diviseur à un chiffre",[5]],
+  ["Poser et effectuer des divisions décimales avec un dividende décimal et un diviseur à un chiffre",[5]]],
+v:[
+  ["Des additions, des soustractions, des multiplications et des divisions euclidiennes posées sont régulièrement utilisées dès le début de l’année, quand les nombres en jeu le justifient",[3,4,5]],
+  ["Au cours moyen, les élèves ne disposent pas de calculatrice personnelle",[]],
+  ["Des calculatrices peuvent cependant être distribuées par l’enseignant pour certaines activités et à certains élèves, lorsque le professeur estime que cette mise à disposition peut être utile",[]]]},
+{t:"Produit de deux décimaux",s:"Le produit de deux nombres décimaux élargit le sens de la multiplication, en appui sur l’aire du rectangle et les conversions ; les divisions euclidienne et décimale se poursuivent, et l’ordre de grandeur sert à contrôler les résultats.",
+o:[
+  ["Additionner et soustraire des nombres décimaux",[3]],
+  ["Comprendre le sens de la multiplication de deux nombres décimaux",[1]],
+  ["Calculer le produit de deux nombres décimaux",[4]],
+  ["Contrôler les résultats à l’aide d’ordres de grandeur",[7]],
+  ["Diviser un nombre décimal par un nombre entier non nul inférieur à 10",[5]],
+  ["Effectuer la division euclidienne d’un nombre entier par un nombre entier inférieur à 100",[5]]],
+v:[
+  ["Cette notion requiert de dépasser la conception de la multiplication comme une addition itérée",[1]],
+  ["La compréhension du nouveau sens ainsi attribué à la multiplication gagne, dans un premier temps, à prendre appui sur le calcul de l’aire d’un rectangle et de conversions d’unités",[1]],
+  ["Le recours systématique à un ordre de grandeur lui permet de contrôler le résultat",[7]],
+  ["Les différents sens de la division (division partition pour calculer la valeur d’une part et division quotition pour calculer le nombre de parts égales) sont mobilisés dans le cadre de la résolution de problèmes, en complément avec le travail de la technique de la division posée (division euclidienne et division décimale), dans des cas simples précisés dans le programme",[1,5]],
+  ["Lors de la résolution d’un problème mettant en jeu des nombres dépassant ce cadre, l’élève peut utiliser une calculatrice",[]]]}
+]});
+
 const ICONS={"percent": "<line x1=\"19\" x2=\"5\" y1=\"5\" y2=\"19\" /> <circle cx=\"6.5\" cy=\"6.5\" r=\"2.5\" /> <circle cx=\"17.5\" cy=\"17.5\" r=\"2.5\" />", "dices": "<rect width=\"12\" height=\"12\" x=\"2\" y=\"10\" rx=\"2\" ry=\"2\" /> <path d=\"m17.92 14 3.5-3.5a2.24 2.24 0 0 0 0-3l-5-4.92a2.24 2.24 0 0 0-3 0L10 6\" /> <path d=\"M6 18h.01\" /> <path d=\"M10 14h.01\" /> <path d=\"M15 6h.01\" /> <path d=\"M18 9h.01\" />", "chart-column": "<path d=\"M3 3v16a2 2 0 0 0 2 2h16\" /> <path d=\"M18 17V9\" /> <path d=\"M13 17V5\" /> <path d=\"M8 17v-3\" />", "book-open": "<path d=\"M12 5v16\" /> <path d=\"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z\" />", "calculator": "<rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\" /> <line x1=\"8\" x2=\"16\" y1=\"6\" y2=\"6\" /> <line x1=\"16\" x2=\"16\" y1=\"14\" y2=\"18\" /> <path d=\"M16 10h.01\" /> <path d=\"M12 10h.01\" /> <path d=\"M8 10h.01\" /> <path d=\"M12 14h.01\" /> <path d=\"M8 14h.01\" /> <path d=\"M12 18h.01\" /> <path d=\"M8 18h.01\" />", "puzzle": "<path d=\"M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z\" />", "ruler": "<path d=\"M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z\" /> <path d=\"m14.5 12.5 2-2\" /> <path d=\"m11.5 9.5 2-2\" /> <path d=\"m8.5 6.5 2-2\" /> <path d=\"m17.5 15.5 2-2\" />", "shapes": "<path d=\"M8.3 10a.7.7 0 0 1-.626-1.079L11.4 3a.7.7 0 0 1 1.198-.043L16.3 8.9a.7.7 0 0 1-.572 1.1Z\" /> <rect x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"1\" /> <circle cx=\"17.5\" cy=\"17.5\" r=\"3.5\" />", "variable": "<path d=\"M8 21s-4-3-4-9 4-9 4-9\" /> <path d=\"M16 3s4 3 4 9-4 9-4 9\" /> <line x1=\"15\" x2=\"9\" y1=\"9\" y2=\"15\" /> <line x1=\"9\" x2=\"15\" y1=\"9\" y2=\"15\" />", "code-xml": "<path d=\"m18 16 4-4-4-4\" /> <path d=\"m6 8-4 4 4 4\" /> <path d=\"m14.5 4-5 16\" />", "chevron-left": "<path d=\"m15 18-6-6 6-6\" />", "chevron-right": "<path d=\"m9 18 6-6-6-6\" />", "chevron-down": "<path d=\"m6 9 6 6 6-6\" />", "route": "<path d=\"M9 5h8.5a1 1 0 0 1 0 7h-11a1 1 0 0 0 0 7H15\" /> <circle cx=\"18\" cy=\"19\" r=\"3\" /> <circle cx=\"6\" cy=\"5\" r=\"3\" />", "circle-help": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5\" /> <path d=\"M12 17h.01\" />", "house": "<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\" /> <path d=\"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\" />", "search": "<path d=\"m21 21-4.34-4.34\" /> <circle cx=\"11\" cy=\"11\" r=\"8\" />", "maximize": "<path d=\"M8 3H5a2 2 0 0 0-2 2v3\" /> <path d=\"M21 8V5a2 2 0 0 0-2-2h-3\" /> <path d=\"M3 16v3a2 2 0 0 0 2 2h3\" /> <path d=\"M16 21h3a2 2 0 0 0 2-2v-3\" />", "minimize": "<path d=\"M8 3v3a2 2 0 0 1-2 2H3\" /> <path d=\"M21 8h-3a2 2 0 0 1-2-2V3\" /> <path d=\"M3 16h3a2 2 0 0 1 2 2v3\" /> <path d=\"M16 21v-3a2 2 0 0 1 2-2h3\" />", "x": "<path d=\"M18 6 6 18\" /> <path d=\"m6 6 12 12\" />"};
 const ic=(n,c)=>`<svg class="ic${c?" "+c:""}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]}</svg>`;
 /* Icônes : Lucide (lucide.dev), licence ISC */
@@ -1163,13 +1281,14 @@ function renderDrawer(){
  const colL=blks.filter(p=>p.k==="L").map(p=>p.html).join(""),colR=blks.filter(p=>p.k==="R").map(p=>p.html).join("");
  let body=colL||colR?`<div class="dcols${colL&&colR?"":" one"}">${colL?`<div class="dcol">${colL}</div>`:""}${colR?`<div class="dcol">${colR}</div>`:""}</div>`:"";
  const hidden=blks.reduce((s,p)=>s+p.n,0);
+ const rv=(x.r||[]).filter(([nid])=>NOTIONS.some(n=>n.id===nid));
  if(c!=null&&fs[c].v[i]===0){
   const near=fs[c].v.map((v,k)=>[v,k]).filter(([v])=>v>0).map(([,k])=>LBIG[k]);
   body=`<p class="empty">Cette ${WORD} n’apparaît pas explicitement dans le programme de ${esc(LEVELS[i])}.${near.length?` Elle est présente en ${near.join(", ")}.`:""}</p>`+body;
- }else if(!body&&!(x.r&&x.r.length))body=`<p class="empty">Rien d’explicite dans les documents pour cette année${c!=null?" et cette "+WORD:""}.</p>`;
+ }else if(!body&&!rv.length)body=`<p class="empty">Rien d’explicite dans les documents pour cette année${c!=null?" et cette "+WORD:""}.</p>`;
  if(c!=null&&hidden)body+=`<p class="more"><button type="button" id="unfilt2">${hidden} autre${hidden>1?"s":""} élément${hidden>1?"s":""} de l’année ne concerne${hidden>1?"nt":""} pas cette ${WORD} · tout voir</button></p>`;
  if(!seen("astuce"))body=`<p class="astuce"><span>Astuce : <kbd>←</kbd> <kbd>→</kbd> pour changer d’année, <kbd>Échap</kbd> pour fermer, bouton ${ic("maximize")} pour le plein écran.</span><button type="button" id="astok" aria-label="Masquer l’astuce">×</button></p>`+body;
- if(x.r&&x.r.length)body=x.r.map(([nid,t])=>`<p class="renvoi"><span>Voir aussi</span>${ic("chevron-right")}<button type="button" class="linkbtn" data-goto="${nid}" data-l="${i}">${esc(t)}</button></p>`).join("")+body;
+ if(rv.length)body=rv.map(([nid,t])=>`<p class="renvoi"><span>Voir aussi</span>${ic("chevron-right")}<button type="button" class="linkbtn" data-goto="${nid}" data-l="${i}">${esc(t)}</button></p>`).join("")+body;
  $("#dbody").innerHTML=body;
  const has={o:x.o,a:x.a,m:x.m,e:x.e,v:(x.v||[]).concat(c==null?(x.p||[]).map(t=>[txt(t),[]]):[])};
  let any=false;
