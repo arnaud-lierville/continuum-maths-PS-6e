@@ -13,11 +13,11 @@ f:[
  ["Fluence : restitution rapide","000222111"]],
 L:[
 {t:"Premières compositions",s:"Pas de rubrique de calcul à l’école maternelle : les compositions et décompositions de deux, trois, voire quatre préparent la mémorisation des premiers faits additifs.",
-r:[["entiers","Compositions et décompositions des petits nombres : notion « Nombres entiers et numération »"]]},
+r:[["entiers","Compositions et décompositions des petits nombres : notion « Nombres entiers et numération »",[3]]]},
 {t:"Compositions jusqu’à six",s:"Les compositions et décompositions verbalisées des nombres jusqu’à six installent des résultats que le CP écrira sous forme d’égalités.",
-r:[["entiers","Compositions et décompositions jusqu’à six : notion « Nombres entiers et numération »"]]},
+r:[["entiers","Compositions et décompositions jusqu’à six : notion « Nombres entiers et numération »",[3]]]},
 {t:"Doubles et surcomptage",s:"Les doubles (« deux et deux font quatre », « deux fois deux font quatre »…) et le surcomptage à partir du plus grand des deux nombres sont les premières procédures de calcul.",
-r:[["entiers","Doubles, décompositions jusqu’à dix et surcomptage : notion « Nombres entiers et numération »"]]},
+r:[["entiers","Doubles, décompositions jusqu’à dix et surcomptage : notion « Nombres entiers et numération »",[3]]]},
 {t:"Tables d’addition, doubles et dizaines",s:"Trois types d’apprentissages : mémoriser les tables d’addition, les doubles et les moitiés ; calculer avec les dizaines ; apprendre des procédures enseignées explicitement. Tous les calculs restent inférieurs ou égaux à cent.",
 o:[
   ["Connaitre dans les deux sens les tables d’addition",[0]],

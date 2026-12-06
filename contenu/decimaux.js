@@ -13,13 +13,13 @@ f:[
  ["Reconnaître un nombre décimal ; multiplier par 0,1, 0,01, 0,001","000000002"]],
 L:[
 {t:"Pas encore de décimaux",s:"Le programme de l’école maternelle ne comporte pas d’objectif sur les nombres décimaux.",
-r:[["entiers","Premiers nombres : notion « Nombres entiers et numération »"]]},
+r:[["entiers","Premiers nombres : notion « Nombres entiers et numération »",[1, 2]]]},
 {t:"Pas encore de décimaux",s:"Le programme de l’école maternelle ne comporte pas d’objectif sur les nombres décimaux.",
-r:[["entiers","Premiers nombres et bande numérique : notion « Nombres entiers et numération »"]]},
+r:[["entiers","Premiers nombres et bande numérique : notion « Nombres entiers et numération »",[1, 7]]]},
 {t:"Pas encore de décimaux",s:"Le programme de l’école maternelle ne comporte pas d’objectif sur les nombres décimaux.",
-r:[["entiers","Premiers nombres et bande numérique : notion « Nombres entiers et numération »"]]},
+r:[["entiers","Premiers nombres et bande numérique : notion « Nombres entiers et numération »",[1, 7]]]},
 {t:"Pas encore de décimaux",s:"Le programme du CP ne comporte pas d’objectif sur les nombres décimaux ; la monnaie y est travaillée avec des euros entiers.",
-r:[["entiers","Numération décimale de position : notion « Nombres entiers et numération »"],["monnaie","Euros : notion « Monnaie »"]]},
+r:[["entiers","Numération décimale de position : notion « Nombres entiers et numération »",[4]],["monnaie","Euros : notion « Monnaie »",[1, 6]]]},
 {t:"La virgule de la monnaie",s:"Avec les centimes d’euro, les élèves rencontrent l’écriture à virgule d’une somme d’argent, sans que soient nommés les dixièmes ou les centièmes.",
 o:[["Connaitre le sens de l’écriture à virgule d’une somme d’argent",[0]]],
 e:[
@@ -33,13 +33,13 @@ v:[
   ["Toutefois, la virgule est ici présentée comme le signe qui permet de repérer le chiffre des unités d’euro",[0]],
   ["Une attention particulière est portée à l’écriture à virgule d’expressions du type « deux euros et cinq centimes », en la distinguant de celle de « deux euros et cinquante centimes »",[0]],
   ["Les centimes d’euro sont introduits au plus tard en période 2. L’écriture à virgule est utilisée à partir de la période 3",[0]]],
-r:[["monnaie","Euros et centimes : notion « Monnaie »"]]},
+r:[["monnaie","Euros et centimes : notion « Monnaie »",[2, 3]]]},
 {t:"La virgule, point d’appui",s:"La monnaie reste le point d’appui de l’écriture à virgule ; les additions et soustractions posées s’étendent aux montants en euro.",
 v:[
   ["Au CE2, la monnaie est avant tout un point d’appui pour utiliser l’écriture à virgule des nombres décimaux",[0]],
   ["Toutefois, dès le cycle 2, la virgule est présentée comme le signe qui permet de repérer le chiffre des unités",[0]],
   ["Les techniques posées rencontrées au CE1 pour l’addition et la soustraction des nombres entiers sont étendues au CE2 aux montants en euro utilisant l’écriture à virgule",[0]]],
-r:[["operations","Additions et soustractions posées de montants en euro : notion « Les quatre opérations »"],["monnaie","Rendre la monnaie, montants en euro : notion « Monnaie »"]]},
+r:[["operations","Additions et soustractions posées de montants en euro : notion « Les quatre opérations »",[3]],["monnaie","Rendre la monnaie, montants en euro : notion « Monnaie »",[4, 5]]]},
 {t:"Des fractions décimales à la virgule",s:"Les nombres décimaux sont réintroduits sous la forme de fractions décimales ; l’écriture à virgule vient ensuite les coder. L’étude se limite aux dixièmes et aux centièmes.",
 o:[
   ["Interpréter, représenter, écrire et lire des fractions décimales",[1]],
@@ -62,7 +62,7 @@ v:[
   ["Au CM1, les nombres décimaux rencontrés ne vont pas au-delà des centièmes et s’écrivent donc avec au plus deux chiffres après la virgule",[2,3]],
   ["Des nombres décimaux exprimés avec une écriture à virgule sont rencontrés dès la période 1 dans le cadre de problèmes sur la monnaie prolongeant le travail mené au cycle 2",[0]],
   ["L’étude plus générale des nombres décimaux, introduits sous la forme de fractions décimales puis exprimés avec une écriture à virgule, est menée dès la période 2 du CM1",[1,3]]],
-r:[["fractions","Fractions : notion « Fractions »"],["operations","Additions, soustractions et multiplications posées avec des décimaux : notion « Les quatre opérations »"],["calcul","Calculs mentaux sur les décimaux : notion « Calcul mental et faits numériques »"]]},
+r:[["fractions","Fractions : notion « Fractions »",[0]],["operations","Additions, soustractions et multiplications posées avec des décimaux : notion « Les quatre opérations »",[3, 4]],["calcul","Calculs mentaux sur les décimaux : notion « Calcul mental et faits numériques »",[2, 3, 4]]]},
 {t:"Jusqu’aux millièmes",s:"Les décimaux sont rencontrés dès la période 1, sous leurs deux écritures ; l’étude s’étend aux millièmes.",
 o:[
   ["Interpréter, représenter, écrire et lire des fractions décimales",[1]],
@@ -79,7 +79,7 @@ o:[
   ["Comparer, encadrer, intercaler, ordonner par ordre croissant ou décroissant des nombres décimaux donnés par leur écriture à virgule en utilisant les symboles =, < et >",[5]]],
 v:[
   ["Au CM2, des nombres décimaux sont rencontrés dès la période 1 dans la continuité du travail mené au CM1 aussi bien par des écritures fractionnaires que des écritures à virgule. L’étude des nombres décimaux s’étend aux millièmes",[1,2,3]]],
-r:[["operations","Opérations posées avec des décimaux : notion « Les quatre opérations »"],["calcul","Calculs mentaux sur les décimaux : notion « Calcul mental et faits numériques »"]]},
+r:[["operations","Opérations posées avec des décimaux : notion « Les quatre opérations »",[3, 4, 5]],["calcul","Calculs mentaux sur les décimaux : notion « Calcul mental et faits numériques »",[2, 3, 4]]]},
 {t:"Écritures d’un décimal",s:"Les différentes écritures d’un nombre décimal sont consolidées et s’enrichissent du pourcentage ; les arrondis vont jusqu’au centième.",
 o:[
   ["Connaître les liens entre les unités de numération unité, dizaine, centaine, millier, dixième, centième, millième",[2]],
@@ -106,5 +106,5 @@ p:[
   ["la découverte de l’écriture des nombres décimaux utilisée par Simon Stevin de Bruges pour illustrer le lien entre numération décimale et fractions décimales",[1,3]]],
 v:[
   ["En classe de 6e, l’élève consolide sa compréhension des nombres décimaux et utilise leurs différentes écritures apprises au cours moyen. À celles-ci vient s’ajouter l’écriture sous forme de pourcentage",[3]]],
-r:[["entiers","Valeur des chiffres, grands nombres : notion « Nombres entiers et numération »"],["operations","Produit de deux décimaux, divisions décimales : notion « Les quatre opérations »"],["calcul","Multiplier ou diviser par 10, 100, 1 000 : notion « Calcul mental et faits numériques »"],["proportionnalite","Appliquer un pourcentage : notion « Proportionnalité »"]]}
+r:[["entiers","Valeur des chiffres, grands nombres : notion « Nombres entiers et numération »",[4]],["operations","Produit de deux décimaux, divisions décimales : notion « Les quatre opérations »",[4, 5]],["calcul","Multiplier ou diviser par 10, 100, 1 000 : notion « Calcul mental et faits numériques »",[4]],["proportionnalite","Appliquer un pourcentage : notion « Proportionnalité »",[6]]]}
 ]});

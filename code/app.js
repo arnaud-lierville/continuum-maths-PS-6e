@@ -24,7 +24,7 @@ const srcName=k=>{const l=SOURCES[k]||k;return "le "+l[0].toLowerCase()+l.slice(
 const norm=s=>String(s).normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
 const domOf=id=>DOMAINS.find(d=>d.id===id);
 const cycOf=i=>i<3?"Cycle 1":i<6?"Cycle 2":"Cycle 3";
-const st={n:null,l:null,c:null,hl:"",full:false,show:{o:true,a:true,m:true,e:true,v:true}};
+const st={n:null,l:null,c:null,hl:"",from:null,full:false,show:{o:true,a:true,m:true,e:true,v:true}};
 try{const s=JSON.parse(localStorage.getItem("cont-ps6-show")||"null");if(s)Object.assign(st.show,s);st.full=localStorage.getItem("cont-ps6-full")==="1"}catch(e){}
 const notion=()=>NOTIONS.find(x=>x.id===st.n);
 const codes=n=>n.f.map(([nm,c])=>({nm,v:[...c].map(Number)}));
@@ -157,7 +157,8 @@ function renderDrawer(){
   fh=fh?`<div class="tags">${fh}</div><p class="tagh">Cliquez sur une ${WORD} pour ne lire que ce qui la concerne.</p>`:"";
  }
  $("#filt").innerHTML=fh;
- const S=st.show,L=it=>{const p=parts(it);return `<li>${hl(p.t,q)}${p.n?" "+da(/guillemets/.test(p.n)?p.n.replace(" ; ",", texte reformulé ; ")+".":p.n+" : texte abrégé ou reformulé, ce n’est pas une citation exacte."):""}</li>`};
+ const F=st.from&&st.from.to===n.id?st.from:null,HE=F&&F.e&&F.e.length?F.e:null,H=it=>HE&&tagsOf(it).some(k=>HE.includes(k))?' class="rvhl"':"";
+ const S=st.show,L=it=>{const p=parts(it);return `<li${H(it)}>${hl(p.t,q)}${p.n?" "+da(/guillemets/.test(p.n)?p.n.replace(" ; ",", texte reformulé ; ")+".":p.n+" : texte abrégé ou reformulé, ce n’est pas une citation exacte."):""}</li>`};
  const P=(k,p)=>p?Object.assign(p,{k}):null;
  const blks=[
   S.o&&P("L",box("Objectifs d’apprentissage",x.o,it=>L(it),"",c)),
@@ -165,7 +166,7 @@ function renderDrawer(){
   S.v&&c==null&&x.p&&P("L",box("Mises en perspective historiques et culturelles",x.p,it=>L(it),"",null)),
   S.a&&P("R",box(i<3?"À mémoriser (comptine, compositions)":i<6?"Faits et procédures à mémoriser":"Automatismes",x.a,it=>L(it),"",c)),
   S.m&&P("R",box("Matériel et représentations",x.m,it=>L(it),"mat",c)),
-  S.e&&P("R",box(i<6?"Exemples de réussite et situations":"Exemples de mise en œuvre",x.e,it=>{const p=parts(it);return `<li>${hl(p.t,q)}<small>${p.n?da(eNote(p),"D’après")+" ":""}${srcLink(p.s,!!p.n)}</small></li>`},"ex",c))
+  S.e&&P("R",box(i<6?"Exemples de réussite et situations":"Exemples de mise en œuvre",x.e,it=>{const p=parts(it);return `<li${H(it)}>${hl(p.t,q)}<small>${p.n?da(eNote(p),"D’après")+" ":""}${srcLink(p.s,!!p.n)}</small></li>`},"ex",c))
  ].filter(Boolean);
  const colL=blks.filter(p=>p.k==="L").map(p=>p.html).join(""),colR=blks.filter(p=>p.k==="R").map(p=>p.html).join("");
  let body=colL||colR?`<div class="dcols${colL&&colR?"":" one"}">${colL?`<div class="dcol">${colL}</div>`:""}${colR?`<div class="dcol">${colR}</div>`:""}</div>`:"";
@@ -178,7 +179,9 @@ function renderDrawer(){
  if(c!=null&&hidden)body+=`<p class="more"><button type="button" id="unfilt2">${hidden} autre${hidden>1?"s":""} élément${hidden>1?"s":""} de l’année ne concerne${hidden>1?"nt":""} pas cette ${WORD} · tout voir</button></p>`;
  if(!seen("astuce"))body=`<p class="astuce"><span>Astuce : <kbd>←</kbd> <kbd>→</kbd> pour changer d’année, <kbd>Échap</kbd> pour fermer, bouton ${ic("maximize")} pour le plein écran.</span><button type="button" id="astok" aria-label="Masquer l’astuce">×</button></p>`+body;
  if(x.fig&&FIGS[x.fig]&&c==null){const F=FIGS[x.fig];body=`<figure class="dfig">${F.svg}<figcaption>${esc(F.cap)} ${srcLink(i<6?"P2":"P3")}</figcaption></figure>`+body}
- if(rv.length)body=`<div class="renvoi"><p class="rvh">Ailleurs dans le continuum</p>${rv.map(([nid,t])=>`<p class="rvl">${ic("chevron-right")}<button type="button" class="linkbtn" data-goto="${nid}" data-l="${i}">${esc(t)}</button></p>`).join("")}</div>`+body;
+ if(rv.length)body=`<div class="renvoi"><p class="rvh">Ailleurs dans le continuum</p>${rv.map(([nid,t,e])=>`<p class="rvl">${ic("chevron-right")}<button type="button" class="linkbtn" data-goto="${nid}" data-l="${i}" data-e="${(e||[]).join(",")}" data-t="${esc(t)}">${esc(t)}</button></p>`).join("")}</div>`+body;
+ if(st.from&&st.from.to===n.id){const o=NOTIONS.find(m=>m.id===st.from.n),fs2=codes(n),E=(st.from.e||[]).filter(k=>fs2[k]);
+  body=`<div class="arrive"><p class="arh">${ic("undo-2")}<span>Depuis « ${esc(o?o.nom:"")} · ${esc(LBIG[st.from.l])} »</span></p><p class="art">${esc(st.from.t.replace(/ : notion «.*»$/,""))}</p>${E.length?`<p class="are"><span>${E.length>1?"Entrées concernées":"Entrée concernée"} :</span>${E.map(k=>`<button type="button" class="tag rvt" data-c="${k}">${esc(fs2[k].nm)}</button>`).join("")}</p>`:""}<button type="button" class="rvback" id="rvback">${ic("chevron-left")}Revenir à « ${esc(o?o.nom:"")} »</button></div>`+body}
  $("#dbody").innerHTML=body;
  const has={o:x.o,a:x.a,m:x.m,e:x.e,v:(x.v||[]).concat(c==null?(x.p||[]).map(t=>[txt(t),[]]):[])};
  let any=false;
@@ -209,7 +212,7 @@ function apply(focusDrawer){
  if(!has){b.classList.remove("pick-open")}
  $("#change").setAttribute("aria-expanded",String(b.classList.contains("pick-open")));
  if(has)markMap();
- if(open){renderDrawer();const dr=$("#drawer");dr.scrollTop=0;const mk=st.hl&&dr.querySelector("#dbody mark");if(mk)requestAnimationFrame(()=>mk.scrollIntoView({block:"center"}));requestAnimationFrame(scrollToCol);if(focusDrawer)$("#dtitle").focus({preventScroll:true})}
+ if(open){renderDrawer();const dr=$("#drawer");dr.scrollTop=0;const mk=st.hl&&dr.querySelector("#dbody mark")||st.from&&dr.querySelector("#dbody .rvhl");if(mk)requestAnimationFrame(()=>mk.scrollIntoView({block:"center"}));requestAnimationFrame(scrollToCol);if(focusDrawer)$("#dtitle").focus({preventScroll:true})}
  setHash();
 }
 function go(o,focus){
@@ -217,6 +220,7 @@ function go(o,focus){
  if("l" in o)st.l=o.l;
  if("c" in o)st.c=o.c;
  if("hl" in o)st.hl=o.hl;
+ st.from=o.from||null;
  if(o.n)document.body.classList.remove("pick-open");
  renderPicker(null);if($("#q").value.trim().length>=3)search($("#q").value);
  apply(focus);
@@ -246,7 +250,8 @@ document.addEventListener("click",ev=>{
  const tg=ev.target.closest("#filt .tag");if(tg){go({c:+tg.dataset.c});return}
  const m=ev.target.closest("#map [data-l]");if(m){hideTip();go({l:+m.dataset.l,c:m.dataset.c!=null?+m.dataset.c:null,hl:""},true);return}
  if(ev.target.closest("#astok")){mark("astuce");const a=document.querySelector(".astuce");if(a)a.remove();return}
- const gt=ev.target.closest("[data-goto]");if(gt){go({n:gt.dataset.goto,l:+gt.dataset.l,c:null,hl:""},true);return}
+ const gt=ev.target.closest("[data-goto]");if(gt){const e=gt.dataset.e?gt.dataset.e.split(",").map(Number):[];go({n:gt.dataset.goto,l:+gt.dataset.l,c:null,hl:"",from:{n:st.n,l:st.l,to:gt.dataset.goto,t:gt.dataset.t,e}},true);return}
+ const bk=ev.target.closest("#rvback");if(bk&&st.from){const f=st.from;go({n:f.n,l:f.l,c:null,hl:""},true);return}
  if(ev.target.closest("#unfilt,#unfilt2")){go({c:null});return}
  const g=ev.target.closest(".tog");if(g){st.show[g.dataset.k]=!st.show[g.dataset.k];try{localStorage.setItem("cont-ps6-show",JSON.stringify(st.show))}catch(e){}renderDrawer();return}
  if(ev.target.closest("#prev")&&st.l>0){go({l:st.l-1});return}

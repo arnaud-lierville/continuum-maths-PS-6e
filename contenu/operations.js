@@ -13,12 +13,12 @@ f:[
  ["Estimer et contrôler un résultat","000000222"]],
 L:[
 {t:"Ajouter, retirer",s:"Pas de rubrique « opérations » à l’école maternelle : les situations d’ajout et de retrait, résolues par manipulation et verbalisées, préparent le sens de l’addition et de la soustraction.",
-r:[["resolution","Problèmes d’ajout et de retrait : notion « Résolution de problèmes »"]]},
+r:[["resolution","Problèmes d’ajout et de retrait : notion « Résolution de problèmes »",[0]]]},
 {t:"Ajouter, retirer, grouper, partager",s:"Les problèmes de groupements et de partages simples, résolus d’abord par manipulation d’objets, s’ajoutent aux situations d’ajout et de retrait.",
-r:[["resolution","Problèmes d’ajout, de retrait, de groupement et de partage : notion « Résolution de problèmes »"]]},
+r:[["resolution","Problèmes d’ajout, de retrait, de groupement et de partage : notion « Résolution de problèmes »",[0, 3]]]},
 {t:"Premières procédures de calcul",s:"Les situations d’ajout, de retrait, de groupement et de partage, parfois avec un reste, installent les premières procédures de calcul, sans les symboles des opérations.",
 o:[["Installer les premières procédures pour effectuer des calculs simples correspondant à des situations d’ajout ou de retrait",[0]]],
-r:[["resolution","Problèmes d’ajout, de retrait, de groupement et de partage : notion « Résolution de problèmes »"]]},
+r:[["resolution","Problèmes d’ajout, de retrait, de groupement et de partage : notion « Résolution de problèmes »",[0, 3]]]},
 {t:"Addition et soustraction, première multiplication",s:"Le sens de l’addition et de la soustraction se construit dans la résolution de problèmes, avec les symboles « + », « - » et « = » ; l’addition posée n’arrive qu’en période 4 ou 5. La multiplication apparaît comme une addition itérée, avec le mot « fois ».",
 o:[
   ["Comprendre le sens de l’addition et de la soustraction",[0]],

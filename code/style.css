@@ -267,3 +267,12 @@ body.d-open .bartools .lbl{position:absolute;width:1px;height:1px;overflow:hidde
 .dfig figcaption{font-size:12px;color:var(--soft);margin-top:8px;text-align:center}
 .dfig figcaption a{color:var(--soft)}
 body.d-full .dfig svg{max-width:600px}
+.arrive{margin:0 0 14px;padding:10px 12px 12px;border-radius:10px;background:color-mix(in srgb,var(--c) 8%,var(--bg));border:1px solid color-mix(in srgb,var(--c) 35%,transparent)}
+.arrive .arh{display:flex;align-items:center;gap:6px;margin:0;font-size:12px;color:var(--soft)}
+.arrive .arh .ic{color:var(--c)}
+.arrive .art{margin:4px 0 0;font-weight:600;font-size:14px}
+.arrive .are{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0 0;font-size:12px;color:var(--soft)}
+.arrive .rvback{display:inline-flex;align-items:center;gap:4px;margin-top:10px;padding:5px 10px;border:1px solid var(--line);border-radius:999px;background:var(--panel);font:inherit;font-size:13px;cursor:pointer;color:var(--ink)}
+.arrive .rvback:hover{border-color:var(--c)}
+.tag.rvt{box-shadow:0 0 0 2px var(--c)}
+li.rvhl{background:color-mix(in srgb,var(--c) 12%,transparent);border-radius:6px;box-shadow:-6px 0 0 color-mix(in srgb,var(--c) 12%,transparent),6px 0 0 color-mix(in srgb,var(--c) 12%,transparent)}

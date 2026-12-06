@@ -38,7 +38,7 @@ e:[
   ["L4","Séquence « utiliser le nombre pour résoudre des problèmes » : groupements et partages simples, d’abord par manipulation d’objets concrets, puis d’objets symboliques",[3,7],"Séquence résumée"]],
 v:[
   ["À partir du milieu de la scolarité en maternelle, on propose aux élèves des séances fréquentes et régulières dédiées à la résolution de problèmes",[7]]],
-r:[["entiers","Rang, position et bande numérique : notion « Nombres entiers et numération »"]]},
+r:[["entiers","Rang, position et bande numérique : notion « Nombres entiers et numération »",[6, 7]]]},
 {t:"Écarts et partages avec reste",s:"Les problèmes s’enrichissent : quantité ajoutée ou retirée, écart entre deux collections, partage avec reste. Les élèves passent progressivement des collections effectives aux représentations sur papier et au calcul (comptage, surcomptage, décomptage, décompositions).",
 o:[
   ["Déterminer le tout ou une partie dans un problème de parties-tout (d’abord deux parties, puis éventuellement trois)",[0]],

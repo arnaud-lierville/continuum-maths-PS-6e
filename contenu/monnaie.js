@@ -12,11 +12,11 @@ f:[
  ["La monnaie, appui pour la numération","000111000"]],
 L:[
 {t:"Pas encore de monnaie",s:"Le programme de l’école maternelle ne comporte pas d’objectif sur la monnaie.",
-r:[["entiers","Quantités et premiers nombres : notion « Nombres entiers et numération »"]]},
+r:[["entiers","Quantités et premiers nombres : notion « Nombres entiers et numération »",[0, 2]]]},
 {t:"Pas encore de monnaie",s:"Le programme de l’école maternelle ne comporte pas d’objectif sur la monnaie.",
-r:[["entiers","Quantités et premiers nombres : notion « Nombres entiers et numération »"]]},
+r:[["entiers","Quantités et premiers nombres : notion « Nombres entiers et numération »",[0, 2]]]},
 {t:"Pas encore de monnaie",s:"Le programme de l’école maternelle ne comporte pas d’objectif sur la monnaie.",
-r:[["entiers","Quantités et premiers nombres : notion « Nombres entiers et numération »"]]},
+r:[["entiers","Quantités et premiers nombres : notion « Nombres entiers et numération »",[0, 2]]]},
 {t:"Des euros entiers",s:"La monnaie est introduite en période 2 ou 3, après le matériel multibase, avec des montants entiers d’euros jusqu’à cent : comparer, déterminer et constituer des sommes, simuler des achats.",
 o:[
   ["Utiliser le lexique spécifique lié à la monnaie",[0]],
@@ -38,7 +38,7 @@ v:[
   ["Les montants sont des nombres entiers d’euros toujours inférieurs ou égaux à cent",[1]],
   ["Les premiers problèmes sont résolus en simulant les situations par des manipulations effectives de pièces et de billets fictifs. Ensuite, progressivement, les élèves sont mis en situation d’anticiper les résultats de ces actions en ayant recours aux opérations et au calcul",[4]],
   ["La monnaie est introduite en période 2 ou 3",[0]]],
-r:[["entiers","Groupements par dix, numération : notion « Nombres entiers et numération »"],["resolution","Problèmes de prix : notion « Résolution de problèmes »"]]},
+r:[["entiers","Groupements par dix, numération : notion « Nombres entiers et numération »",[4]],["resolution","Problèmes de prix : notion « Résolution de problèmes »",[0]]]},
 {t:"Euros et centimes",s:"Les centimes d’euro sont introduits ; la relation « 100 centimes = 1 € » fonde les conversions, et l’écriture à virgule d’une somme d’argent apparaît à partir de la période 3.",
 o:[
   ["Connaitre le lien entre les euros et les centimes",[2]],
@@ -67,7 +67,7 @@ v:[
   ["La monnaie contribue à renforcer la compréhension du système de numération décimale que nous utilisons : dix pièces de 1 € valent 10 €, dix billets de 10 € valent 100 €, dix pièces de un centime valent dix centimes et dix pièces de dix centimes valent un euro",[6]],
   ["Le travail sur la monnaie est réinvesti dans le cadre de l’enseignement de la résolution de problèmes",[5]],
   ["Les centimes d’euro sont introduits au plus tard en période 2. L’écriture à virgule est utilisée à partir de la période 3. Le travail sur la monnaie est poursuivi et renforcé à chaque période, à l’occasion d’activités ritualisées",[2,3]]],
-r:[["decimaux","Écriture à virgule : notion « Nombres décimaux »"],["resolution","Problèmes de prix avec des centimes : notion « Résolution de problèmes »"]]},
+r:[["decimaux","Écriture à virgule : notion « Nombres décimaux »",[0]],["resolution","Problèmes de prix avec des centimes : notion « Résolution de problèmes »",[0, 5]]]},
 {t:"Calculer sur des montants",s:"La monnaie devient avant tout le point d’appui de l’écriture à virgule ; les additions et soustractions posées s’étendent aux montants en euro.",
 o:[
   ["Simuler des achats en manipulant des pièces et des billets fictifs. Rendre la monnaie",[4]],
@@ -84,12 +84,12 @@ v:[
   ["dix billets de 100 € valent mille euros",[6],"Extrait d’une phrase du programme, qui ajoute ce cas à la liste du CE1"],
   ["L’addition posée de montants en euro utilisant l’écriture à virgule est introduite au plus tard en période 2. La soustraction posée de montants en euro utilisant l’écriture à virgule est introduite au plus tard en période 4",[5]],
   ["La manipulation a posteriori de monnaie fictive permet aux élèves de contrôler les résultats qu’ils ont obtenus",[5]]],
-r:[["operations","Additions et soustractions posées : notion « Les quatre opérations »"],["decimaux","Écriture à virgule : notion « Nombres décimaux »"]]},
+r:[["operations","Additions et soustractions posées : notion « Les quatre opérations »",[3]],["decimaux","Écriture à virgule : notion « Nombres décimaux »",[0]]]},
 {t:"Les décimaux prennent le relais",s:"Le programme du CM1 n’a plus de rubrique monnaie ; des écritures à virgule sont encore rencontrées dans des problèmes sur la monnaie en début d’année.",
 v:[["Des nombres décimaux exprimés avec une écriture à virgule sont rencontrés dès la période 1 dans le cadre de problèmes sur la monnaie prolongeant le travail mené au cycle 2",[3]]],
-r:[["decimaux","Fractions décimales et écriture à virgule : notion « Nombres décimaux »"]]},
+r:[["decimaux","Fractions décimales et écriture à virgule : notion « Nombres décimaux »",[0, 3]]]},
 {t:"Plus de rubrique monnaie",s:"Le programme du CM2 ne comporte pas de rubrique monnaie.",
-r:[["decimaux","Nombres décimaux : notion « Nombres décimaux »"]]},
+r:[["decimaux","Nombres décimaux : notion « Nombres décimaux »",[3]]]},
 {t:"Plus de rubrique monnaie",s:"Le programme de 6e ne comporte pas de rubrique monnaie ; les prix interviennent dans la proportionnalité (« prix au kilo »).",
-r:[["decimaux","Nombres décimaux : notion « Nombres décimaux »"],["proportionnalite","« Prix au kilo » : notion « Proportionnalité »"]]}
+r:[["decimaux","Nombres décimaux : notion « Nombres décimaux »",[3]],["proportionnalite","« Prix au kilo » : notion « Proportionnalité »",[0]]]}
 ]});

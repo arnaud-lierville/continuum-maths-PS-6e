@@ -13,21 +13,21 @@ f:[
  ["Problèmes d’échelles","000000002"]],
 L:[
 {t:"Pas encore de proportionnalité",s:"Le programme de l’école maternelle ne traite pas de la proportionnalité ; les problèmes de groupement et de partage relèvent de la résolution de problèmes.",
-r:[["resolution","Groupements et partages : notion « Résolution de problèmes »"]]},
+r:[["resolution","Premiers problèmes de parties-tout : notion « Résolution de problèmes »",[0]]]},
 {t:"Pas encore de proportionnalité",s:"Le programme de l’école maternelle ne traite pas de la proportionnalité ; les problèmes de groupement et de partage relèvent de la résolution de problèmes.",
-r:[["resolution","Groupements et partages : notion « Résolution de problèmes »"]]},
+r:[["resolution","Groupements et partages : notion « Résolution de problèmes »",[3]]]},
 {t:"Pas encore de proportionnalité",s:"Le programme de l’école maternelle ne traite pas de la proportionnalité ; les problèmes de groupement et de partage relèvent de la résolution de problèmes.",
-r:[["resolution","Groupements et partages : notion « Résolution de problèmes »"]]},
+r:[["resolution","Groupements et partages : notion « Résolution de problèmes »",[3]]]},
 {t:"Pas encore de proportionnalité",s:"Le programme du CP ne traite pas de la proportionnalité ; les premiers problèmes multiplicatifs relèvent de la résolution de problèmes.",
-r:[["resolution","Problèmes multiplicatifs : notion « Résolution de problèmes »"]]},
+r:[["resolution","Problèmes multiplicatifs : notion « Résolution de problèmes »",[3]]]},
 {t:"Pas encore de proportionnalité",s:"Le programme du CE1 ne traite pas de la proportionnalité ; les problèmes multiplicatifs relèvent de la résolution de problèmes.",
-r:[["resolution","Problèmes multiplicatifs : notion « Résolution de problèmes »"]]},
+r:[["resolution","Problèmes multiplicatifs : notion « Résolution de problèmes »",[3]]]},
 {t:"« Fois plus », « fois moins »",s:"Les problèmes de comparaison multiplicative installent les expressions « fois plus » et « fois moins », qui serviront aux raisonnements de proportionnalité du cours moyen.",
 o:[["Résoudre des problèmes de comparaison multiplicative en une étape",[5]]],
 e:[
   ["P2","L’élève comprend le sens des locutions « fois plus » et « fois moins » et les distingue des locutions « de plus » et « de moins » qui apparaissent dans les problèmes de comparaison additive",[5]],
   ["P2","« Une trottinette coute quatre fois plus cher qu’un casque. Le casque coute 32 €. Combien coute la trottinette ? »",[5]]],
-r:[["resolution","Problèmes multiplicatifs et de comparaison multiplicative : notion « Résolution de problèmes »"]]},
+r:[["resolution","Problèmes multiplicatifs et de comparaison multiplicative : notion « Résolution de problèmes »",[3, 4]]]},
 {t:"Raisonner par linéarité",s:"La proportionnalité entre deux grandeurs est introduite explicitement dans le cadre de la résolution de problèmes ; les raisonnements, fondés sur la linéarité pour la multiplication, sont formulés en langage naturel.",
 o:[
   ["Identifier une situation de proportionnalité",[0]],
@@ -44,7 +44,7 @@ v:[
   ["La résolution de problèmes de proportionnalité s’appuie uniquement sur des raisonnements formulés en langage naturel, à l’oral comme à l’écrit",[4]],
   ["Au cours moyen, les problèmes posés le sont tous dans le cadre des grandeurs et ne portent pas sur des suites de nombres hors contexte",[0]],
   ["Le retour à l’unité n’est introduit qu’en 6e ; un élève qui l’utilise au cours moyen voit cependant sa réponse validée",[1],"D’après le livret d’accompagnement du CM2"]],
-r:[["resolution","Problèmes multiplicatifs : notion « Résolution de problèmes »"]]},
+r:[["resolution","Problèmes multiplicatifs : notion « Résolution de problèmes »",[3]]]},
 {t:"Plusieurs étapes",s:"Les savoir-faire du CM1 se consolident ; la linéarité pour l’addition s’ajoute, et les problèmes nécessitent plusieurs étapes. Ni coefficient de proportionnalité ni « produit en croix ».",
 o:[
   ["Identifier une situation de proportionnalité",[0]],
@@ -82,5 +82,5 @@ v:[
   ["Lorsqu’il s’agit d’un tableau, le nom de chaque grandeur, accompagné de son unité, y figure explicitement",[4]],
   ["Dans cette optique de compréhension du sens de la proportionnalité, notion essentielle dans la vie quotidienne et dans de nombreuses autres disciplines, la technique du « produit en croix » n’est pas enseignée",[4]],
   ["En classe de 6e, la fraction opère également sur un nombre, notamment quand elle est exprimée sous forme de pourcentage",[6]]],
-r:[["decimaux","Définition d’un pourcentage, écritures d’un décimal : notion « Nombres décimaux »"],["fractions","Fraction opérateur : notion « Fractions »"]]}
+r:[["decimaux","Définition d’un pourcentage, écritures d’un décimal : notion « Nombres décimaux »",[3]],["fractions","Fraction opérateur : notion « Fractions »",[5]]]}
 ]});

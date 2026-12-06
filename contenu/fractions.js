@@ -13,13 +13,13 @@ f:[
  ["Relations entre fractions usuelles et écriture décimale","000010223"]],
 L:[
 {t:"Pas encore de fractions",s:"Le programme de l’école maternelle ne comporte pas d’objectif sur les fractions. Le partage équitable relève de la résolution de problèmes.",
-r:[["resolution","Partage équitable : notion « Résolution de problèmes »"]]},
+r:[["resolution","Premiers problèmes de parties-tout : notion « Résolution de problèmes »",[0]]]},
 {t:"Pas encore de fractions",s:"Le programme de l’école maternelle ne comporte pas d’objectif sur les fractions. La bande numérique et les partages équitables se travaillent dans d’autres notions.",
-r:[["entiers","Bande numérique : notion « Nombres entiers et numération »"],["resolution","Partage équitable : notion « Résolution de problèmes »"]]},
+r:[["entiers","Bande numérique : notion « Nombres entiers et numération »",[7]],["resolution","Partage équitable : notion « Résolution de problèmes »",[3]]]},
 {t:"Pas encore de fractions",s:"Le programme de l’école maternelle ne comporte pas d’objectif sur les fractions. Il présente la bande numérique comme préfigurant la ligne numérique où seront représentées fractions et décimaux.",
-r:[["entiers","Bande numérique : notion « Nombres entiers et numération »"],["resolution","Partage équitable : notion « Résolution de problèmes »"]]},
+r:[["entiers","Bande numérique : notion « Nombres entiers et numération »",[7]],["resolution","Partage équitable : notion « Résolution de problèmes »",[3]]]},
 {t:"Pas encore de fractions",s:"Le programme du CP ne comporte pas de section sur les fractions ; les moitiés de nombres pairs relèvent du calcul mental.",
-r:[["calcul","Moitiés de nombres usuels : notion « Calcul mental et faits numériques »"]]},
+r:[["calcul","Moitiés de nombres usuels : notion « Calcul mental et faits numériques »",[1]]]},
 {t:"Fractions d’un tout",s:"Les élèves découvrent les mots « moitié », « demi » et « quart », puis les fractions unitaires et leur écriture fractionnaire, avant les fractions non unitaires. Ils comparent et additionnent des fractions dans des cas simples, en s’appuyant sur la manipulation et la verbalisation.",
 o:[
   ["Savoir interpréter, représenter, écrire et lire les fractions unitaires de dénominateur 2, 3, 4, 5, 6, 8 et 10",[0],"Objectif du programme ; les fractions, écrites en chiffres dans le texte, sont énumérées ici par leur dénominateur"],
@@ -64,7 +64,7 @@ v:[
   ["Au CE2, le partage d’une unité de longueur en fractions de cette unité permet de positionner des fractions sur une bande-unité graduée. Cette approche contribue à s’affranchir du « tout » et à donner aux fractions un statut de nombre",[1,2]],
   ["À chaque fois que l’élève en aura besoin, les changements de dénominateurs sont accompagnés de manipulations ou de représentations correspondant aux fractions en jeu",[4]],
   ["Les fractions rencontrées au CE2 ont un dénominateur inférieur ou égal à douze et sont toutes inférieures ou égales à un",[0]]],
-r:[["resolution","Problèmes avec des additions ou des soustractions de fractions : notion « Résolution de problèmes »"]]},
+r:[["resolution","Problèmes avec des additions ou des soustractions de fractions : notion « Résolution de problèmes »",[0]]]},
 {t:"Au-delà de 1",s:"L’étude s’étend aux fractions supérieures à 1, au repérage sur une demi-droite graduée et, pour les fractions unitaires, à la fraction opérateur.",
 o:[
   ["Savoir interpréter, représenter, écrire et lire des fractions",[0]],
@@ -84,7 +84,7 @@ v:[
   ["le travail sur la mesure de longueurs à l’aide de fractions permet d’introduire le repérage de points sur une demi-droite graduée par des fractions, et contribue ainsi à donner aux fractions le statut de nombres, qui s’intercalent entre les nombres entiers déjà connus",[2]],
   ["au CM1, les fractions acquièrent également le statut d’opérateur multiplicatif pour le cas particulier des fractions unitaires ; les élèves apprennent à calculer des fractions de quantités ou de grandeurs comme un tiers de 12 billes ou un quart de 100 mètres",[5]],
   ["Les fractions rencontrées au CM1 ont toutes un dénominateur inférieur ou égal à 20, hormis les fractions décimales qui peuvent avoir un dénominateur égal à 100",[0]]],
-r:[["decimaux","Fractions décimales : notion « Nombres décimaux »"]]},
+r:[["decimaux","Fractions décimales : notion « Nombres décimaux »",[1]]]},
 {t:"Opérer avec des fractions",s:"Les connaissances sont consolidées ; la fraction opère sur des quantités et des grandeurs, et l’on calcule le produit d’un entier et d’une fraction.",
 o:[
   ["Interpréter, représenter, écrire et lire des fractions",[0]],
@@ -106,7 +106,7 @@ v:[
   ["les fractions ont également le statut d’opérateur multiplicatif : au CM2, les élèves apprennent à calculer des fractions de quantités ou de grandeurs comme deux tiers de 12 € ou trois quarts de 100 mètres",[5]],
   ["La connaissance des notions de diviseur et de multiple est renforcée en vue de leur utilisation lors de travaux sur les fractions (comparaison de fractions, additions et soustractions)",[3,4]],
   ["Les fractions rencontrées au CM2 ont toutes un dénominateur inférieur ou égal à 60, hormis les fractions décimales qui peuvent avoir un dénominateur égal à 100 ou à 1 000",[0]]],
-r:[["entiers","Diviseurs et multiples : notion « Nombres entiers et numération »"],["decimaux","Fractions décimales : notion « Nombres décimaux »"]]},
+r:[["entiers","Diviseurs et multiples : notion « Nombres entiers et numération »"],["decimaux","Fractions décimales : notion « Nombres décimaux »",[1]]]},
 {t:"La fraction quotient",s:"La fraction acquiert le sens de quotient, en lien avec la division ; elle opère désormais sur des nombres. Les techniques de calcul s’étendent à la multiplication par un entier.",
 o:[
   ["Relier une fraction au résultat exact de la division de son numérateur par son dénominateur",[6]],
@@ -139,5 +139,5 @@ v:[
   ["Ce sens de quotient, qui fait explicitement le lien avec la division, est introduit par des manipulations comme le partage d’une bande de papier ou d’un morceau de ficelle",[6]],
   ["En 6e, l’objectif est de faire opérer une fraction, non seulement sur une quantité ou sur une grandeur comme au cours moyen, mais également sur un nombre entier, ce qui constitue un niveau d’abstraction plus élevé",[5]],
   ["Pour favoriser ces apprentissages, l’explicitation des procédures par le professeur et leur verbalisation par les élèves, l’utilisation de représentations variées et la mise à disposition de matériel de manipulation pour les élèves qui en ont besoin sont indispensables",[0,1,2,3,4,5,6,7]]],
-r:[["decimaux","Fractions décimales et écritures d’un nombre décimal : notion « Nombres décimaux »"],["proportionnalite","Pourcentages : notion « Proportionnalité »"]]}
+r:[["decimaux","Fractions décimales et écritures d’un nombre décimal : notion « Nombres décimaux »",[1, 3]],["proportionnalite","Pourcentages : notion « Proportionnalité »",[6]]]}
 ]});
