@@ -178,7 +178,7 @@ function renderDrawer(){
  if(c!=null&&hidden)body+=`<p class="more"><button type="button" id="unfilt2">${hidden} autre${hidden>1?"s":""} élément${hidden>1?"s":""} de l’année ne concerne${hidden>1?"nt":""} pas cette ${WORD} · tout voir</button></p>`;
  if(!seen("astuce"))body=`<p class="astuce"><span>Astuce : <kbd>←</kbd> <kbd>→</kbd> pour changer d’année, <kbd>Échap</kbd> pour fermer, bouton ${ic("maximize")} pour le plein écran.</span><button type="button" id="astok" aria-label="Masquer l’astuce">×</button></p>`+body;
  if(x.fig&&FIGS[x.fig]&&c==null){const F=FIGS[x.fig];body=`<figure class="dfig">${F.svg}<figcaption>${esc(F.cap)} ${srcLink(i<6?"P2":"P3")}</figcaption></figure>`+body}
- if(rv.length)body=rv.map(([nid,t])=>`<p class="renvoi"><span>Voir aussi</span>${ic("chevron-right")}<button type="button" class="linkbtn" data-goto="${nid}" data-l="${i}">${esc(t)}</button></p>`).join("")+body;
+ if(rv.length)body=`<div class="renvoi"><p class="rvh">Ailleurs dans le continuum</p>${rv.map(([nid,t])=>`<p class="rvl">${ic("chevron-right")}<button type="button" class="linkbtn" data-goto="${nid}" data-l="${i}">${esc(t)}</button></p>`).join("")}</div>`+body;
  $("#dbody").innerHTML=body;
  const has={o:x.o,a:x.a,m:x.m,e:x.e,v:(x.v||[]).concat(c==null?(x.p||[]).map(t=>[txt(t),[]]):[])};
  let any=false;

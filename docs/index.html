@@ -395,9 +395,11 @@ body.d-open .bartools .lbl{position:absolute;width:1px;height:1px;overflow:hidde
 @media(max-width:600px){.stit{min-height:0}}
 .dq{cursor:help;border-bottom:1px dotted transparent}.dq:hover,.dq:focus-visible{border-bottom-color:currentColor;outline:none}
 .tip span{white-space:pre-line}
-.renvoi{display:flex;align-items:center;gap:6px;margin:0 0 12px;padding:10px 12px;border:1px dashed var(--line);border-radius:10px;background:var(--bg);font-size:14px}
-.renvoi .ic{color:var(--c)}
-.renvoi>span{font-size:12px;color:var(--soft);white-space:nowrap}.renvoi .linkbtn{text-align:left;font-size:14px}
+.renvoi{margin:0 0 12px;padding:10px 12px;border:1px dashed var(--line);border-radius:10px;background:var(--bg);font-size:14px}
+.renvoi .rvh{margin:0 0 6px;font-size:12px;color:var(--soft)}
+.renvoi .rvl{display:flex;align-items:flex-start;gap:6px;margin:4px 0 0}
+.renvoi .rvl .ic{color:var(--c);flex:none;margin-top:3px}
+.renvoi .linkbtn{text-align:left;font-size:14px}
 .dfig{margin:0 0 14px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 14px 10px;color:var(--ink)}
 .dfig svg{display:block;width:100%;max-width:520px;height:auto;margin:0 auto}
 .dfig figcaption{font-size:12px;color:var(--soft);margin-top:8px;text-align:center}
@@ -1807,7 +1809,7 @@ function renderDrawer(){
  if(c!=null&&hidden)body+=`<p class="more"><button type="button" id="unfilt2">${hidden} autre${hidden>1?"s":""} élément${hidden>1?"s":""} de l’année ne concerne${hidden>1?"nt":""} pas cette ${WORD} · tout voir</button></p>`;
  if(!seen("astuce"))body=`<p class="astuce"><span>Astuce : <kbd>←</kbd> <kbd>→</kbd> pour changer d’année, <kbd>Échap</kbd> pour fermer, bouton ${ic("maximize")} pour le plein écran.</span><button type="button" id="astok" aria-label="Masquer l’astuce">×</button></p>`+body;
  if(x.fig&&FIGS[x.fig]&&c==null){const F=FIGS[x.fig];body=`<figure class="dfig">${F.svg}<figcaption>${esc(F.cap)} ${srcLink(i<6?"P2":"P3")}</figcaption></figure>`+body}
- if(rv.length)body=rv.map(([nid,t])=>`<p class="renvoi"><span>Voir aussi</span>${ic("chevron-right")}<button type="button" class="linkbtn" data-goto="${nid}" data-l="${i}">${esc(t)}</button></p>`).join("")+body;
+ if(rv.length)body=`<div class="renvoi"><p class="rvh">Ailleurs dans le continuum</p>${rv.map(([nid,t])=>`<p class="rvl">${ic("chevron-right")}<button type="button" class="linkbtn" data-goto="${nid}" data-l="${i}">${esc(t)}</button></p>`).join("")}</div>`+body;
  $("#dbody").innerHTML=body;
  const has={o:x.o,a:x.a,m:x.m,e:x.e,v:(x.v||[]).concat(c==null?(x.p||[]).map(t=>[txt(t),[]]):[])};
  let any=false;
