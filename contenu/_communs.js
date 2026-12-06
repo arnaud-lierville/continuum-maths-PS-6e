@@ -21,7 +21,7 @@ const DOMAINS=[
  {id:"pi",nom:"Initiation à la pensée informatique",c:"#0f8790",eq:{c1:"pas de domaine",c2:"pas de rubrique propre ; codage de déplacements"}}
 ];
 /* Notions prévues, pas encore rédigées */
-const PLANNED=[["al","Motifs, suites et pensée algébrique"],["gm","Longueurs, masses, contenances"],["gm","Monnaie"],["gm","Temps et durées"],["gm","Aires et volumes"],["gm","Angles"],["eg","Solides et figures planes"],["eg","Repérage et déplacements dans l’espace"],["od","Données"],["pb","Probabilités"],["pr","Proportionnalité"],["pi","Programmation"]];
+const PLANNED=[["al","Motifs, suites et pensée algébrique"],["gm","Longueurs, masses, contenances"],["gm","Monnaie"],["gm","Temps et durées"],["gm","Aires et volumes"],["gm","Angles"],["eg","Solides et figures planes"],["eg","Repérage et déplacements dans l’espace"],["od","Données"],["pb","Probabilités"],["pi","Programmation"]];
 const NOTIONS=[];
 
 /* Sources : références, dates et rentrées d'application (fenêtre « Sources »).

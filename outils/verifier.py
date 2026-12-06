@@ -29,7 +29,7 @@ def corpus():
 def charger():
     fs=[os.path.join(R,'contenu','_communs.js')]+sorted(f for f in glob.glob(os.path.join(R,'contenu','*.js')) if not os.path.basename(f).startswith('_'))
     js='\n'.join(open(f,encoding='utf-8').read() for f in fs)+'\nconsole.log(JSON.stringify({LEVELS,SOURCES,NOTIONS,SOURCES_DOCS}))'
-    r=subprocess.run(['node','-e',js],capture_output=True,text=True)
+    r=subprocess.run(['node','-'],input=js,capture_output=True,text=True)
     if r.returncode: sys.exit("Erreur de syntaxe dans contenu/ :\n"+r.stderr[-1500:])
     return json.loads(r.stdout)
 RUB={'o':'Objectif','a':'À mémoriser','m':'Matériel','e':'Exemple','v':'Vigilance','p':'Culture'}
