@@ -73,4 +73,4 @@ def main():
     if pb:
         print(f"\n{len(pb)} problème(s) :"); [print(' -',p) for p in pb]; sys.exit(1)
     print("Fidélité vérifiée : aucun écart.")
-main()
+if __name__=='__main__': main()

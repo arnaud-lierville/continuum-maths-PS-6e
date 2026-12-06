@@ -3,4 +3,5 @@
 # Contourner exceptionnellement : git commit --no-verify
 python3 outils/build.py || exit 1
 python3 outils/verifier.py --rapport || { echo "Commit refusé : corrigez les écarts ci-dessus."; exit 1; }
+python3 outils/couverture.py --rapport || true
 git add docs/index.html contenu/audits
