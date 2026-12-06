@@ -154,10 +154,14 @@ Généré par outils/verifier.py. Sans marque = texte exact de la source ; « d�
 | CE2 | Objectif | Savoir placer des nombres sur une demi-droite graduée | Texte exact |  |
 | CE2 | Matériel | Matériel multibase pour les élèves qui en ont besoin : cubes de mille, plaques de cent, barres de dix, cubes unités | d’après | Relevé dans l’introduction du programme du cycle 2 |
 | CE2 | Matériel | Représentations du matériel multibase lors des travaux menés sur les nombres ou pour effectuer des calculs | d’après | Relevé dans l’introduction du programme du cycle 2 |
+| CE2 | Exemple | « 75 est un multiple de 25. », « les nombres pairs sont des multiples de 2. » et « Les nombres impairs ne sont pas des multiples de 2 » | Texte exact |  |
 | CE2 | Exemple | Dénombrer une collection composée de 17 unités, 8 dizaines, 32 centaines et 2 milliers | d’après | Exemple résumé |
 | CE2 | Exemple | Une entreprise a besoin de 1 235 filtres à air et souhaite acheter uniquement des lots de cent filtres : combien de lots doit-elle acheter ? | d’après | Problème résumé |
 | CE2 | Exemple | Écrire 4 635 comme 463 dizaines et 5 unités, ou comme 3 dizaines et 46 centaines et 5 unités | d’après | Liste résumée |
 | CE2 | Exemple | Placer un nombre sur une portion de demi-droite graduée de mille en mille | d’après | Exemple résumé |
+| CM1 | Objectif | Savoir reconnaître les multiples de 2, de 5 et de 10 à partir de leur écriture chiffrée | Texte exact |  |
+| CM1 | Objectif | Savoir déterminer si un nombre entier donné est un multiple d’un nombre entier inférieur ou égal à 10 | Texte exact |  |
+| CM1 | Objectif | Savoir déterminer si un nombre entier inférieur ou égal à 10 est un diviseur d’un nombre entier donné | Texte exact |  |
 | CM1 | Objectif | Comparer et dénombrer des collections en les organisant | Texte exact |  |
 | CM1 | Objectif | Construire des collections de cardinal donné | Texte exact |  |
 | CM1 | Objectif | Connaître et utiliser les relations entre les unités de numération | Texte exact |  |
@@ -169,7 +173,13 @@ Généré par outils/verifier.py. Sans marque = texte exact de la source ; « d�
 | CM1 | Objectif | Ordonner des nombres dans l’ordre croissant ou décroissant | Texte exact |  |
 | CM1 | Objectif | Savoir placer des nombres et repérer des points sur une demi-droite graduée | Texte exact |  |
 | CM1 | Matériel | Représentations du matériel multibase ; cubes de mille, plaques, barres et cubes unités pour les élèves qui en ont besoin | d’après | Relevé dans l’introduction du programme du cycle 3 |
+| CM1 | Vigilance | La notion de multiple, introduite au cycle 2, est réactivée. Seuls les critères de divisibilité par 2, par 5 et par 10 figurent au programme. Dans les autres cas, les élèves s’appuient sur la connaissance des tables de multiplication ou effectuent des divisions ou des multiplications | Texte exact |  |
 | CM1 | Vigilance | Les nombres écrits avec cinq ou six chiffres ne sont abordés qu’à partir de la période 3 ou du début de la période 4 | Texte exact |  |
+| CM2 | Objectif | Déterminer si un nombre entier inférieur ou égal à 10 est un diviseur d’un nombre entier donné ou si un nombre entier donné est un multiple d’un nombre entier inférieur ou égal à 10 | Texte exact |  |
+| CM2 | Objectif | Déterminer des diviseurs d’un nombre entier inférieur ou égal à 100 | Texte exact |  |
+| CM2 | Objectif | Déterminer tous les diviseurs d’un nombre entier inférieur ou égal à 30 | Texte exact |  |
+| CM2 | Objectif | Déterminer les diviseurs communs à deux nombres entiers inférieurs ou égaux à 30 | Texte exact |  |
+| CM2 | Objectif | Déterminer des multiples communs à deux nombres entiers inférieurs à 15 | Texte exact |  |
 | CM2 | Objectif | Connaître et utiliser les relations entre les unités de numération | Texte exact |  |
 | CM2 | Objectif | Connaître la suite écrite et la suite orale des nombres jusqu’à 999 999 999 | Texte exact |  |
 | CM2 | Objectif | Connaître et utiliser diverses représentations d’un nombre et passer de l’une à l’autre | Texte exact |  |
@@ -177,12 +187,14 @@ Généré par outils/verifier.py. Sans marque = texte exact de la source ; « d�
 | CM2 | Objectif | Comparer, encadrer, intercaler des nombres entiers en utilisant les symboles =, < et > | Texte exact |  |
 | CM2 | Objectif | Ordonner des nombres dans l’ordre croissant ou décroissant | Texte exact |  |
 | CM2 | Objectif | Placer des nombres et repérer des points sur une demi-droite graduée | Texte exact |  |
+| CM2 | Vigilance | La connaissance des notions de diviseur et de multiple est renforcée en vue de leur utilisation lors de travaux sur les fractions (comparaison de fractions, additions et soustractions). Seuls les critères de divisibilité par 2, 5 et 10 figurent au programme. Dans les autres cas, les élèves s’appuient sur la connaissance des tables de multiplication ou effectuent des divisions ou des multiplications | Texte exact |  |
 | CM2 | Vigilance | Afin de privilégier en début d’année le travail sur les fractions et les nombres décimaux, les nombres entiers rencontrés pendant les deux premières périodes sont ceux étudiés au CM1, qui s’écrivent avec au plus six chiffres | d’après | Résumé de l’introduction du programme du cycle 3 |
 | 6e | Objectif | Connaître et utiliser la valeur des chiffres selon leur rang dans l’écriture d’un nombre | Texte exact |  |
 | 6e | Objectif | Connaître les liens entre les unités de numération unité, dizaine, centaine, millier, dixième, centième, millième | Texte exact |  |
 | 6e | Objectif | Connaître des grands nombres entiers | Texte exact |  |
 | 6e | Matériel | Outil du type « glisse-nombres », en complément de la verbalisation en unités de numération, jusqu’à l’automatisation | d’après | Relevé dans le programme du cycle 3 |
 | 6e | Exemple | Activités mobilisant de très grands nombres, par exemple en démographie ou pour des distances dans l’Univers | d’après | Exemple résumé |
+| 6e | Vigilance | Les notions de diviseur et de multiple et les tables de multiplication sont réactivées en vue de leur utilisation dans le calcul sur les fractions (simplification, addition et soustraction) | Texte exact |  |
 | 6e | Culture | Découverte d’écritures des nombres à partir de lettres ou de dessins : numérations acrophoniques grecque, romaine, hiéroglyphique égyptienne | d’après | Repris du programme du cycle 3 |
 | 6e | Culture | Manipulation d’abaques à jetons ou de bouliers pour remobiliser le principe de la numération et la notion de « base de numération » | d’après | Repris du programme du cycle 3 |
 | 6e | Culture | Découverte de la numération sexagésimale paléo-babylonienne, qui repose sur les mêmes principes que le système utilisé pour exprimer des durées en heures, minutes et secondes | d’après | Résumé du programme du cycle 3 |

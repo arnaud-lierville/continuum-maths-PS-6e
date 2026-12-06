@@ -106,7 +106,7 @@ v:[
   ["les fractions ont également le statut d’opérateur multiplicatif : au CM2, les élèves apprennent à calculer des fractions de quantités ou de grandeurs comme deux tiers de 12 € ou trois quarts de 100 mètres",[5]],
   ["La connaissance des notions de diviseur et de multiple est renforcée en vue de leur utilisation lors de travaux sur les fractions (comparaison de fractions, additions et soustractions)",[3,4]],
   ["Les fractions rencontrées au CM2 ont toutes un dénominateur inférieur ou égal à 60, hormis les fractions décimales qui peuvent avoir un dénominateur égal à 100 ou à 1 000",[0]]],
-r:[["entiers","Diviseurs et multiples : notion « Nombres entiers et numération »"],["decimaux","Fractions décimales : notion « Nombres décimaux »",[1]]]},
+r:[["entiers","Diviseurs et multiples : notion « Nombres entiers et numération »",[8]],["decimaux","Fractions décimales : notion « Nombres décimaux »",[1]]]},
 {t:"La fraction quotient",s:"La fraction acquiert le sens de quotient, en lien avec la division ; elle opère désormais sur des nombres. Les techniques de calcul s’étendent à la multiplication par un entier.",
 o:[
   ["Relier une fraction au résultat exact de la division de son numérateur par son dénominateur",[6]],
