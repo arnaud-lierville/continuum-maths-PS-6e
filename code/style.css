@@ -350,3 +350,16 @@ li.rvhl{background:color-mix(in srgb,var(--c) 12%,transparent);border-radius:6px
 .phint{font-size:13px;color:var(--soft);margin:8px 0 0}
 body.s2.pick-open #planwrap .pside{position:static}
 @media(prefers-reduced-motion:reduce){#doms .chip.last{animation:none}#psvg .stn{transition:none}}
+
+/* plan : isoler un domaine */
+#psvg .dg{cursor:pointer}#psvg .dg:hover path{stroke:var(--ink)}#psvg .dg:focus-visible{outline:none}#psvg .dg:focus-visible rect{stroke:var(--ink);stroke-width:2;stroke-dasharray:3 3}
+#psvg.dimd .ln:not(.hd),#psvg.dimd .xc:not(.hd){opacity:.12}#psvg.dimd .ln.hd{opacity:1}#psvg.dimd.dim .ln.hl{opacity:1}
+/* recherche : raccourcis */
+.res .sug{margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.res .sug>p{font-size:13px;color:var(--soft);margin:0 0 6px}
+.res .sug>div{display:flex;flex-wrap:wrap;gap:6px}
+.res .sug button.fc{display:inline-flex;width:auto;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:10px;padding:4px 10px 4px 4px;min-height:44px;background:var(--bg);text-align:left}
+.res .sug button.fc:hover{border-color:var(--ink);background:var(--bg)}
+.res .sug .fc>span{display:flex;flex-direction:column;line-height:1.25}
+.res .sug .fc b{font-weight:600;color:var(--ink);font-size:14px;margin:0}
+.res .sug .fc small{font-size:12px;color:var(--soft)}

@@ -8,6 +8,7 @@ const CYC=[["Cycle 1 · repères par âge",3],["Cycle 2",3],["Cycle 3",3]];
 const HINGE=[3,6];
 const STAT=["absente","préparée ou mobilisée","objectif d’apprentissage","acquis attendu ou automatisme"];
 const FIELDS=["o","a","m","e","v"];
+const DSHORT={nc:"Nombres",al:"Algèbre",gm:"Grandeurs",eg:"Géométrie",od:"Données",pb:"Probas",pr:"Proport.",pi:"Info."};
 const DOMICON={nc:"calculator",al:"variable",gm:"ruler",eg:"shapes",od:"chart-column",pb:"dices",pr:"percent",pi:"code-xml"};
 const domNote=d=>`Intitulé du programme du cycle 3.\nCycle 2 : ${d.eq.c2}.\nCycle 1 : ${d.eq.c1}.\nRapprochement entre cycles : lecture proposée.`;
 const EDUSCOL={1:"https://eduscol.education.gouv.fr/4674/acquerir-les-premiers-outils-mathematiques-cycle-1",2:"https://eduscol.education.gouv.fr/4746/ressources-d-accompagnement-du-programme-de-mathematiques-au-cycle-2",3:"https://eduscol.education.gouv.fr/5712/ressources-d-accompagnement-du-programme-de-mathematiques-au-cycle-3"};
@@ -24,7 +25,7 @@ const srcName=k=>{const l=SOURCES[k]||k;return "le "+l[0].toLowerCase()+l.slice(
 const norm=s=>String(s).normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
 const domOf=id=>DOMAINS.find(d=>d.id===id);
 const cycOf=i=>i<3?"Cycle 1":i<6?"Cycle 2":"Cycle 3";
-const st={view:"plan",px:null,origin:null,last:null,n:null,l:null,c:null,hl:"",from:null,full:false,show:{o:true,a:true,m:true,e:true,v:true}};
+const st={pd:null,view:"plan",px:null,origin:null,last:null,n:null,l:null,c:null,hl:"",from:null,full:false,show:{o:true,a:true,m:true,e:true,v:true}};
 try{const v=localStorage.getItem("cont-ps6-vue");if(v==="liste")st.view="liste";const s=JSON.parse(localStorage.getItem("cont-ps6-show")||"null");if(s)Object.assign(st.show,s);st.full=localStorage.getItem("cont-ps6-full")==="1"}catch(e){}
 const notion=()=>NOTIONS.find(x=>x.id===st.n);
 const codes=n=>n.f.map(([nm,c])=>({nm,v:[...c].map(Number)}));
@@ -49,11 +50,11 @@ function renderPicker(hits){
 function search(q){
  const r=$("#results");q=q.trim();
  if(norm(q).length<3){r.innerHTML="";renderPicker(null);return}
- const nq=norm(q),groups=[],count=new Map();
+ const nq=norm(q),groups=[],count=new Map(),sug=[];
  NOTIONS.forEach(n=>{
   const g={n,top:[],lv:[]};
-  if(norm(n.nom).includes(nq)||norm(n.fil).includes(nq))g.top.push({k:"notion",t:norm(n.nom).includes(nq)?n.nom:n.fil});
-  n.f.forEach(([nm],ci)=>{if(norm(nm).includes(nq))g.top.push({k:WORD,t:nm,c:ci})});
+  if(norm(n.nom).includes(nq))sug.push({n});else if(norm(n.fil).includes(nq))g.top.push({k:"notion",t:n.fil});
+  n.f.forEach(([nm,cd],ci)=>{if(norm(nm).includes(nq))sug.push({n,nm,cd,ci})});
   n.L.forEach((x,i)=>{
    const items=[["synthèse",x.t+" — "+x.s]];
    FIELDS.forEach(k=>(x[k]||[]).forEach(it=>items.push([{o:"objectif",a:"à mémoriser",m:"matériel",e:"exemple",v:"vigilance"}[k],txt(it)])));
@@ -61,12 +62,17 @@ function search(q){
    const h=items.filter(([,t])=>norm(t).includes(nq));
    if(h.length)g.lv.push({i,h});
   });
-  const tot=g.top.length+g.lv.reduce((s,x)=>s+x.h.length,0);
-  if(tot){groups.push(g);count.set(n.id,tot)}
+  const tot=g.top.length+sug.filter(x=>x.n===n).length+g.lv.reduce((s,x)=>s+x.h.length,0);
+  if(tot){if(g.top.length||g.lv.length)groups.push(g);count.set(n.id,tot)}
  });
  renderPicker(count);
- if(!groups.length){r.innerHTML=`<div class="res"><p>Aucune occurrence de « ${esc(q)} ».</p></div>`;return}
- r.innerHTML=`<div class="res">${groups.map(g=>`<section><h4>${esc(g.n.nom)}</h4>${
+ const span=v=>{const a=v.findIndex(x=>x>0),b=v.length-1-[...v].reverse().findIndex(x=>x>0);return a<0?"":a===b?LBIG[a]:`${LBIG[a]} → ${LBIG[b]}`};
+ const sh=sug.sort((x,y)=>(x.nm!=null)-(y.nm!=null)).slice(0,12).map(x=>{if(x.nm==null)return `<button class="fc" type="button" data-n="${x.n.id}">${plBadge(x.n.id)}<span><b>${hl(x.n.nom,q)}</b><small>toute la ligne · ${esc(span(pmax(x.n)))}</small></span></button>`;
+  const v=[...x.cd].map(Number),l0=v.findIndex(c=>c>=2)>=0?v.findIndex(c=>c>=2):v.findIndex(c=>c>0);
+  return `<button class="fc" type="button" data-n="${x.n.id}" data-l="${l0}" data-c="${x.ci}">${plBadge(x.n.id)}<span><b>${hl(x.nm,q)}</b><small>${WORD} · ${esc(span(v))} · ${esc(x.n.nom)}</small></span></button>`}).join("");
+ const sugH=sh?`<div class="sug"><p>Suivre directement</p><div>${sh}</div></div>`:"";
+ if(!groups.length){r.innerHTML=sugH?`<div class="res">${sugH}</div>`:`<div class="res"><p>Aucune occurrence de « ${esc(q)} ».</p></div>`;return}
+ r.innerHTML=`<div class="res">${sugH}${groups.map(g=>`<section><h4>${esc(g.n.nom)}</h4>${
   g.top.map(h=>`<button type="button" data-n="${g.n.id}"${h.c!=null?` data-c="${h.c}"`:""}><b>${h.k==="notion"?"Notion":"Entrée"}</b> ${hl(h.t,q)}</button>`).join("")
  }${g.lv.map(({i,h})=>`<div class="rl"><span class="rlv">${esc(LBIG[i])}</span><div>${h.slice(0,6).map(([k,t])=>`<button type="button" data-n="${g.n.id}" data-l="${i}"><b>${k}</b> ${hl(t,q)}</button>`).join("")}${h.length>6?`<button type="button" data-n="${g.n.id}" data-l="${i}" class="more">… et ${h.length-6} autres en ${esc(LBIG[i])}</button>`:""}</div></div>`).join("")}</section>`).join("")}</div>`;
 }
@@ -319,6 +325,7 @@ document.addEventListener("click",ev=>{
  if(ev.target.closest("#astok")){mark("astuce");const a=document.querySelector(".astuce");if(a)a.remove();return}
  const vt=ev.target.closest(".vtabs [data-view]");if(vt){setView(vt.dataset.view);return}
  if(ev.target.closest("#pxclose")){st.px=null;renderPX();drawPlan();return}
+ const pdg=ev.target.closest("#psvg .dg");if(pdg){st.pd=st.pd===pdg.dataset.d?null:pdg.dataset.d;drawPlan();const f=$(`#psvg .dg[data-d="${pdg.dataset.d}"]`);if(f&&ev.detail===0)f.focus();return}
  const pxc=ev.target.closest("#psvg .xc,#pxlist [data-x]");if(pxc){st.px=+pxc.dataset.x;renderPX();drawPlan();if(pxc.closest("#pxlist"))$("#pfig").scrollIntoView({behavior:"smooth",block:"nearest"});return}
  const pst=ev.target.closest("#psvg .stn");if(pst){go({origin:{k:"plan"},n:pst.dataset.n,l:+pst.dataset.l,c:null,hl:""},true);return}
  const pln=ev.target.closest("#psvg .ln");if(pln){go({origin:{k:"plan"},n:pln.dataset.n,l:null,c:null,hl:""});window.scrollTo(0,0);return}
@@ -422,7 +429,7 @@ function drawPlan(){
  const svg=$("#psvg"),fig=$("#pfig");if(!fig.clientWidth)return;
  const ids=PLAN_ORDER.filter(id=>NOTIONS.some(n=>n.id===id)),N=ids.length,W=fig.clientWidth,left=58,right=24;
  const lane=Math.max(36,Math.min(60,(W-left-right)/N)),width=Math.max(W,Math.round(left+right+lane*N));
- const X=k=>left+lane/2+k*lane,top=74,laneOf=id=>ids.indexOf(id),lw=lane>=46?6:5,gap=lw+3;
+ const X=k=>left+lane/2+k*lane,top=106,laneOf=id=>ids.indexOf(id),lw=lane>=46?6:5,gap=lw+3;
  const lines=ids.map(id=>NOTIONS.find(n=>n.id===id)),M={};lines.forEach(n=>M[n.id]=pmax(n));
  /* 1. correspondances : centre, positions serrées des lignes reliées, rangée dans l’année */
  const pills=CORRESP.map((x,k)=>{const ls=x.lines.slice().sort((p,q)=>laneOf(p)-laneOf(q));let cx=ls.reduce((s,id)=>s+laneOf(id),0)/ls.length;
@@ -448,7 +455,7 @@ function drawPlan(){
  const seg=(p,q)=>{if(Math.abs(p.x-q.x)<.5)return `M${p.x},${p.y} V${q.y}`;const d=Math.min(26,(q.y-p.y)/3),a=p.y+d,b=q.y-d,m=(a+b)/2;return `M${p.x},${p.y} V${a} C${p.x},${m} ${q.x},${m} ${q.x},${b} V${q.y}`};
  const order=lines.slice().sort((a,b)=>(a.id===st.n)-(b.id===st.n));
  order.forEach(n=>{const L=PLAN_LINES[n.id],m=M[n.id],pts=wp(n.id),ia=plFirst(n);if(!pts.length)return;
-  let g=`<g class="ln${n.id===st.n?" cur":""}" data-n="${n.id}"><title>${esc(n.nom)} · ouvrir la notion</title>`;
+  let g=`<g class="ln${n.id===st.n?" cur":""}${n.dom===st.pd?" hd":""}" data-n="${n.id}"><title>${esc(n.nom)} · ouvrir la notion</title>`;
   for(let k=0;k<pts.length-1;k++){const p=pts[k],q=pts[k+1],a=m[p.i],b=m[q.i],d=seg(p,q);
    const sty=p.i===q.i?(a>=2?"":` stroke-dasharray="7 6"`):(!a||!b?` stroke-dasharray="2 7" opacity=".45"`:(a>=2&&b>=2?"":` stroke-dasharray="7 6"`));
    g+=`<path d="${d}" fill="none" stroke="var(--bg)" stroke-width="${lw+5}"/><path d="${d}" fill="none" stroke="${L.c}" stroke-width="${lw}" stroke-linecap="round"${sty}/><path d="${d}" fill="none" stroke="transparent" stroke-width="14"/>`}
@@ -460,10 +467,14 @@ function drawPlan(){
  });
  /* 3. pastilles des correspondances, par-dessus les lignes */
  pills.forEach(p=>{const y=Y(p.x.l)+p.dy,on=p.k===st.px,lab=String(p.k+1),w=Math.max(p.b-p.a,lab.length*8+20),a=(p.a+p.b)/2-w/2;
-  s+=`<g class="xc${on?" on":""}" data-x="${p.k}" tabindex="0" role="button" aria-label="Correspondance ${p.k+1} : ${esc(p.x.nm)}, ${esc(LEVELS[p.x.l])}"><title>${p.k+1}. ${esc(p.x.nm)} (${esc(LEVELS[p.x.l])})</title><rect x="${a}" y="${y-11}" width="${w}" height="22" rx="11" fill="${on?"light-dark(#fff6c7,#3a3412)":"var(--bg)"}" stroke="var(--ink)" stroke-width="${on?3.5:2.5}"/><text x="${a+w/2}" y="${y+4.5}" font-size="12" font-weight="700" text-anchor="middle" fill="var(--ink)">${lab}</text></g>`});
+  s+=`<g class="xc${on?" on":""}${p.ls.some(id=>NOTIONS.find(n=>n.id===id).dom===st.pd)?" hd":""}" data-x="${p.k}" tabindex="0" role="button" aria-label="Correspondance ${p.k+1} : ${esc(p.x.nm)}, ${esc(LEVELS[p.x.l])}"><title>${p.k+1}. ${esc(p.x.nm)} (${esc(LEVELS[p.x.l])})</title><rect x="${a}" y="${y-11}" width="${w}" height="22" rx="11" fill="${on?"light-dark(#fff6c7,#3a3412)":"var(--bg)"}" stroke="var(--ink)" stroke-width="${on?3.5:2.5}"/><text x="${a+w/2}" y="${y+4.5}" font-size="12" font-weight="700" text-anchor="middle" fill="var(--ink)">${lab}</text></g>`});
  lines.forEach(n=>{const L=PLAN_LINES[n.id],x=X(laneOf(n.id)),bw=Math.min(lane-4,52);
-  s+=`<g class="ln" data-n="${n.id}"><title>${esc(n.nom)}</title><rect x="${x-bw/2}" y="8" width="${bw}" height="48" rx="7" fill="${L.c}"/><svg x="${x-9}" y="12" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[DOMICON[n.dom]]}</svg><text x="${x}" y="48" font-size="12" font-weight="700" text-anchor="middle" fill="#fff">${esc(L.court)}</text></g>`});
- svg.innerHTML=s;svg.classList.toggle("hascur",!!st.n&&document.body.classList.contains("s2"));
+  s+=`<g class="ln${n.dom===st.pd?" hd":""}" data-n="${n.id}"><title>${esc(n.nom)}</title><rect x="${x-bw/2}" y="40" width="${bw}" height="48" rx="7" fill="${L.c}"/><svg x="${x-9}" y="44" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[DOMICON[n.dom]]}</svg><text x="${x}" y="80" font-size="12" font-weight="700" text-anchor="middle" fill="#fff">${esc(L.court)}</text></g>`});
+ /* 4. accolades des domaines, au-dessus des pictogrammes : un clic isole le domaine */
+ const runs=[];ids.forEach((id,k)=>{const d=NOTIONS.find(n=>n.id===id).dom,r=runs[runs.length-1];if(r&&r.d===d)r.b=k;else runs.push({d,a:k,b:k})});
+ runs.forEach(r=>{const D=DOMAINS.find(z=>z.id===r.d),x0=X(r.a)-lane/2+3,x1=X(r.b)+lane/2-3,cx=(x0+x1)/2,lab=DSHORT[r.d],fits=lab.length*6.6+26<x1-x0,on=st.pd===r.d,iw=fits?lab.length*6.6+20:15,ix=cx-iw/2,col=on?"var(--ink)":"var(--soft)";
+  s+=`<g class="dg${on?" on":""}" data-d="${r.d}" tabindex="0" role="button" aria-pressed="${on}" aria-label="${esc(D.nom)} : ${on?"réafficher toutes les lignes":"isoler les lignes de ce domaine"}"><title>${esc(D.nom)} · ${on?"réafficher toutes les lignes":"isoler les lignes de ce domaine"}</title><rect x="${x0}" y="0" width="${x1-x0}" height="36" fill="transparent"/><path d="M${x0},34 V28 H${x1} V34" fill="none" stroke="${on?D.c:"var(--soft)"}" stroke-width="${on?3:1.5}" stroke-linejoin="round"/><svg x="${ix}" y="7" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="${on?D.c:"var(--soft)"}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[DOMICON[r.d]]}</svg>${fits?`<text x="${ix+19}" y="19" font-size="12" font-weight="${on?700:500}" fill="${col}">${esc(lab)}</text>`:""}</g>`});
+ svg.innerHTML=s;svg.classList.toggle("dimd",!!st.pd);svg.classList.toggle("hascur",!!st.n&&document.body.classList.contains("s2"));
 }
 function renderPX(){
  const x=st.px==null?null:CORRESP[st.px];
@@ -479,7 +490,7 @@ function renderPLeg(){
 (()=>{const svg=$("#psvg");
  svg.addEventListener("mouseover",e=>{const g=e.target.closest(".ln");svg.classList.toggle("dim",!!g);svg.querySelectorAll(".ln").forEach(x=>x.classList.toggle("hl",!!g&&x.dataset.n===g.dataset.n))});
  svg.addEventListener("mouseleave",()=>svg.classList.remove("dim"));
- svg.addEventListener("keydown",e=>{const x=e.target.closest(".xc");if(x&&(e.key==="Enter"||e.key===" ")){e.preventDefault();st.px=+x.dataset.x;renderPX();drawPlan();const g=$(`#psvg .xc[data-x="${st.px}"]`);if(g)g.focus()}});
+ svg.addEventListener("keydown",e=>{const dg=e.target.closest(".dg");if(dg&&(e.key==="Enter"||e.key===" ")){e.preventDefault();dg.dispatchEvent(new MouseEvent("click",{bubbles:true}));return}const x=e.target.closest(".xc");if(x&&(e.key==="Enter"||e.key===" ")){e.preventDefault();st.px=+x.dataset.x;renderPX();drawPlan();const g=$(`#psvg .xc[data-x="${st.px}"]`);if(g)g.focus()}});
  new ResizeObserver(()=>{if(st.view==="plan"&&!$("#planwrap").hidden)drawPlan()}).observe($("#pfig"));
 })();
 const STEPS=[
