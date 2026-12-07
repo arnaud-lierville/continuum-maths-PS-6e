@@ -36,7 +36,7 @@ def objectifs(c,t):
             j=i;rows=[]
             while j<len(lines):  # cycles 1 et 2 : on délimite d'abord le tableau
                 l2=lines[j]
-                if l2.strip() and not l2.startswith(' ') and not l2.lstrip().startswith('-'): break
+                if l2.strip() and not l2.startswith(' ') and not l2.lstrip().startswith('-') and not re.search(r'\S\s{3,}\S',l2): break
                 rows.append(l2); j+=1
             pos={}
             for l2 in rows:

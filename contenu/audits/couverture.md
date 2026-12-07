@@ -1,6 +1,6 @@
 # Couverture des objectifs d'apprentissage
 
-312 objectifs repris sur 570. Objectifs non repris (texte exact ou proche) dans aucune notion :
+382 objectifs repris sur 598. Objectifs non repris (texte exact ou proche) dans aucune notion :
 
 ## PS
 
@@ -35,11 +35,6 @@
 
 ## CP
 
-- **Les longueurs**
-  - Comparer des objets selon leur longueur.
-  - Comparer des segments selon leur longueur.
-  - Savoir mesurer la longueur d’un segment en utilisant une règle graduée.
-  - Connaitre et utiliser les unités mètre et centimètre et
 - **Le repérage dans le temps**
   - Lire sur une horloge à aiguilles une heure donnée en heures entières.
   - Positionner les aiguilles d’une horloge correspondant à une heure donnée (uniquement des heures entières inférieures ou égales à douze).
@@ -71,14 +66,6 @@
 
 ## CE1
 
-- **Les longueurs**
-  - Connaitre et utiliser les unités mètre, centimètre, kilomètre et les symboles associés (m, cm et km).
-  - Choisir l’unité la mieux adaptée pour exprimer une longueur.
-  - Connaitre les relations entre les unités de longueur usuelles.
-  - Savoir mesurer la longueur d’un segment en utilisant une règle graduée.
-  - Comparer des longueurs.
-  - Connaitre quelques longueurs de référence.
-  - Estimer la longueur d’un objet du quotidien.
 - **Les solides**
   - Reconnaitre les solides usuels suivants : cube, boule, cône, pyramide, cylindre, pavé.
   - Nommer un cube, une boule, un pavé, un cône ou une pyramide.
@@ -95,23 +82,16 @@
   - Connaitre et utiliser le code pour les angles droits.
 - **Le repérage dans l’espace**
   - Connaitre et utiliser le vocabulaire lié aux positions relatives.
-  - Situer des personnes ou des objets les uns par rapport
+  - Situer des personnes ou des objets les uns par rapport aux autres ou par rapport à d’autres repères dans un espace familier.
+  - Construire et utiliser des représentations d’un espace familier pour localiser, mémoriser ou communiquer un emplacement.
+  - Construire des assemblages de cubes et de pavés.
+  - Comprendre, utiliser et produire une suite d’instructions qui codent un déplacement en utilisant un vocabulaire spatial précis.
 - **Cours élémentaire première année**
   - Produire un tableau ou un diagramme en barres pour présenter des données recueillies.
   - Lire et interpréter les données d’un diagramme en barres. Lire et interpréter les données d’un tableau à double entrée.
 
 ## CE2
 
-- **Les longueurs**
-  - Connaitre et utiliser les unités mètre, décimètre, centimètre, millimètre, kilomètre et les symboles associés (m, dm, cm, mm, km).
-  - Connaitre les relations entre les unités de longueur.
-  - Choisir l’unité la mieux adaptée pour exprimer une longueur.
-  - Comparer des longueurs.
-  - Disposer de quelques longueurs de référence.
-  - Estimer la longueur d’un objet ou une distance.
-  - Savoir ce qu’est le périmètre d’une figure plane.
-  - Comparer le périmètre de plusieurs polygones sans règle graduée, en utilisant un compas.
-  - Déterminer le périmètre d’un polygone en utilisant une règle graduée.
 - **Le repérage dans le temps et les durées**
   - Lire l’heure sur une horloge à aiguilles.
   - Positionner les aiguilles d’une horloge correspondant à une heure donnée en heures entières ou en heures et minutes.
@@ -142,27 +122,6 @@
   - Exécuter un programme de calcul
   - Identifier et formuler une règle de calcul pour poursuivre une suite de nombres
   - Identifier des régularités et poursuivre une suite de motifs évolutive
-- **Les longueurs**
-  - Connaître et utiliser les unités de longueur du millimètre au kilomètre et les symboles associés
-  - Connaître les relations entre les unités de longueur
-  - Choisir une unité adaptée pour exprimer une longueur
-  - Comparer des longueurs
-  - Disposer de quelques longueurs de référence
-  - Estimer la longueur d’un objet ou d’une distance
-  - Savoir ce qu’est le périmètre d’une figure plane
-  - Déterminer le périmètre d’un polygone en utilisant une règle graduée
-  - Résoudre des problèmes mettant en jeu les longueurs des côtés d’un polygone et son périmètre
-- **Les masses**
-  - Connaître et utiliser les unités de masse du milligramme au kilogramme et la tonne, et les symboles associés
-  - Choisir une unité adaptée pour exprimer une masse
-  - Comparer des masses
-  - Disposer de quelques masses de référence
-  - Estimer la masse d’un objet
-- **Les contenances**
-  - Connaître et utiliser les unités de contenance du millilitre à l’hectolitre et les symboles associés
-  - Connaître les relations entre les unités de contenance
-  - Choisir une unité adaptée pour exprimer une contenance
-  - Comparer des contenances
 - **Les aires**
   - Comparer les aires de différentes figures planes
   - Déterminer des aires
@@ -248,19 +207,12 @@
   - Comparer et mesurer des durées écoulées entre deux instants affichés sur une horloge (instants et durées sont exprimés en heure, minute et seconde)
   - Résoudre des problèmes à une ou plusieurs étapes impliquant des durées
 - **Connaissances et capacités attendues**
-  - Savoir que le périmètre du disque est proportionnel à son diamètre
-  - Connaître la formule du périmètre d’un disque
-  - Calculer le périmètre d’un disque
-  - Calculer des périmètres de figures composées
-  - Résoudre des problèmes impliquant des longueurs
   - Effectuer des conversions d’aire
   - Connaître la formule de l’aire d’un carré ou d’un rectangle
   - Calculer l’aire d’un carré ou d’un rectangle
   - Connaître l’unité centimètre cube
-  - Comparer des volumes
   - Déterminer un volume
   - Effectuer des calculs sur des horaires et des durées
-  - Résoudre des problèmes impliquant des horaires et des durées
   - Convertir des durées
 - **La géométrie plane**
   - Utiliser le vocabulaire géométrique approprié dans le contexte d’apprentissage des notions correspondantes

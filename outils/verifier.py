@@ -35,6 +35,8 @@ def charger():
 RUB={'o':'Objectif','a':'À mémoriser','m':'Matériel','e':'Exemple','v':'Vigilance','p':'Culture'}
 def main():
     D=charger(); LV=D['LEVELS']; src=corpus(); pb=[]; rapport='--rapport' in sys.argv
+    mf=os.path.join(R,'outils','verifies-a-la-main.txt')
+    MAIN={norm(l).strip(' .') for l in open(mf,encoding='utf-8') if l.strip() and not l.startswith('#')} if os.path.exists(mf) else set()
     docs=[c['prog'] for c in D['SOURCES_DOCS']['cycles']]+[d for c in D['SOURCES_DOCS']['cycles'] for d in c['docs']]+D['SOURCES_DOCS']['autres']
     for d in docs:
         p=os.path.join(R,'sources',d['fichier'])
@@ -58,7 +60,7 @@ def main():
                     lieu=f"{nid} · {LV[i]} · {RUB[k]}"
                     if note is None:
                         ex+=1
-                        if norm(t).strip(' .') not in src: pb.append(f"{lieu} : texte sans marque introuvable mot pour mot → {t[:90]}")
+                        if norm(t).strip(' .') not in src and norm(t).strip(' .') not in MAIN: pb.append(f"{lieu} : texte sans marque introuvable mot pour mot → {t[:90]}")
                     else: da+=1
                     for q in re.findall(r'«\s*(.*?)\s*»',t):
                         nq=norm(q).strip(' .,;:?')

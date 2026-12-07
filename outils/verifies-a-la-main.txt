@@ -1,0 +1,4 @@
+# Textes exacts que la mise en page des PDF empêche de retrouver automatiquement
+# (phrase coupée par l'autre colonne ou par un saut de page). Chaque ligne a été vérifiée à la main dans le PDF indiqué.
+# Programme du cycle 2, CP, « Les longueurs » : l'objectif est coupé par la colonne « Exemples de réussite ».
+Connaitre et utiliser les unités mètre et centimètre et les symboles associés (m et cm)
