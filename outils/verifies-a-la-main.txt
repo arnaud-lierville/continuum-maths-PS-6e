@@ -2,3 +2,8 @@
 # (phrase coupée par l'autre colonne ou par un saut de page). Chaque ligne a été vérifiée à la main dans le PDF indiqué.
 # Programme du cycle 2, CP, « Les longueurs » : l'objectif est coupé par la colonne « Exemples de réussite ».
 Connaitre et utiliser les unités mètre et centimètre et les symboles associés (m et cm)
+# Programme du cycle 2, CE1, « Le repérage dans le temps et les durées » : objectifs coupés par la colonne « Exemples de réussite ».
+Positionner les aiguilles d’une horloge correspondant à une heure donnée en heures entières, en heures et demi-heure ou en heures et quart d’heure
+Comparer et mesurer des durées écoulées entre deux instants affichés sur une horloge (pour des intervalles de temps situés dans une même journée, avec des heures données en heures entières, en heures et demi-heure ou en heures et quarts d’heure)
+# Programme du cycle 2, CE1, « Le repérage dans l’espace » : objectif coupé par la colonne « Exemples de réussite ».
+Situer des personnes ou des objets les uns par rapport aux autres ou par rapport à d’autres repères dans un espace familier

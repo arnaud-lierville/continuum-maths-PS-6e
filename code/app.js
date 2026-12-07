@@ -35,7 +35,7 @@ const hl=(t,q)=>{t=String(t);if(!q)return esc(t);const nt=norm(t),nq=norm(q);let
 function renderPicker(hits){
  $("#doms").innerHTML=DOMAINS.map(d=>`<div class="dom" style="--dc:${d.c}"><h3><span class="dic">${ic(DOMICON[d.id])}</span><span class="dq" tabindex="0" role="note" data-note="${esc(domNote(d))}">${esc(d.nom)}</span></h3><div class="chips">${
   NOTIONS.filter(n=>n.dom===d.id).map(n=>{const c=hits?(hits.has(n.id)?" hit":" dim"):"";return `<button class="chip${c}" type="button" data-n="${n.id}" aria-pressed="${n.id===st.n}">${esc(n.nom)}${hits&&hits.has(n.id)?`<small>${hits.get(n.id)}</small>`:""}</button>`}).join("")
- }${PLANNED.filter(p=>p[0]===d.id).map(p=>`<span class="chip soon${hits?" dim":""}" title="Notion à venir">${esc(p[1])}</span>`).join("")}</div></div>`).join("")+`<p class="domleg"><span class="chip">Notion disponible</span><span class="chip soon">Notion à venir</span></p>`;
+ }${PLANNED.filter(p=>p[0]===d.id).map(p=>`<span class="chip soon${hits?" dim":""}" title="Notion à venir">${esc(p[1])}</span>`).join("")}</div></div>`).join("")+(PLANNED.length?`<p class="domleg"><span class="chip">Notion disponible</span><span class="chip soon">Notion à venir</span></p>`:"");
 }
 function search(q){
  const r=$("#results");q=q.trim();

@@ -1,0 +1,72 @@
+/* Notion : Repérage et déplacements dans l’espace */
+NOTIONS.push({id:"reperage",nom:"Repérage et déplacements dans l’espace",dom:"eg",
+fil:"Le programme de mathématiques de l’école maternelle ne comporte pas de rubrique sur le repérage dans l’espace. Au CP, les élèves décrivent des positions et des déplacements dans la classe, utilisent un plan de la classe et codent des déplacements, éventuellement pour un robot ; au CE1, le travail s’étend à des espaces familiers (école, quartier) et aux assemblages de cubes et de pavés. Le CE2 n’a pas de rubrique de repérage dans l’espace. Au cours moyen, les élèves décrivent et produisent des suites d’instructions de déplacement et résolvent des problèmes sur des assemblages de cubes ; en 6e, ce travail se prolonge dans la vision dans l’espace et la programmation.",
+bascules:[[3,"Positions et déplacements dans la classe ; plan de la classe ; coder un déplacement"],[4,"Espaces familiers : école, quartier ; assemblages de cubes et de pavés"],[6,"Suites d’instructions précises ; problèmes sur des assemblages de cubes"],[8,"Plus de rubrique : vision dans l’espace et programmation"]],
+f:[
+ ["Vocabulaire des positions relatives","000220000"],
+ ["Situer, localiser ; plans et représentations d’un espace","000220000"],
+ ["Assemblages de cubes et de pavés","000220220"],
+ ["Se déplacer, décrire des déplacements","000220220"],
+ ["Coder et décoder des déplacements","000220220"]],
+L:[
+{t:"Pas de rubrique",s:"Le programme de mathématiques de l’école maternelle ne comporte pas de rubrique sur le repérage dans l’espace.",
+r:[["solides","Assemblages de solides : notion « Solides et vision dans l’espace »",[2]]]},
+{t:"Pas de rubrique",s:"Le programme de mathématiques de l’école maternelle ne comporte pas de rubrique sur le repérage dans l’espace.",
+r:[["solides","Assemblages de solides : notion « Solides et vision dans l’espace »",[2]]]},
+{t:"Pas de rubrique",s:"Le programme de mathématiques de l’école maternelle ne comporte pas de rubrique sur le repérage dans l’espace.",
+r:[["solides","Assemblages de solides : notion « Solides et vision dans l’espace »",[2]]]},
+{t:"L’espace de la classe",s:"Les élèves décrivent des positions et des déplacements dans l’espace de la classe, utilisent un plan de la classe et relient un déplacement à des instructions.",
+o:[
+  ["Connaitre et utiliser le vocabulaire lié aux positions relatives",[0]],
+  ["Situer des personnes ou des objets les uns par rapport aux autres ou par rapport à d’autres repères dans la classe",[1]],
+  ["Construire et utiliser des représentations de la classe pour localiser, mémoriser et communiquer un emplacement",[1]],
+  ["Construire et reproduire des assemblages de solides à partir d’un modèle en trois dimensions ou de représentations planes",[2]],
+  ["Se déplacer et décrire des déplacements dans la classe en s’orientant et en utilisant des repères",[3]],
+  ["Construire et utiliser un plan de la classe pour communiquer un déplacement",[1,3]],
+  ["Utiliser et produire une suite d’instructions qui codent un déplacement en utilisant un vocabulaire spatial précis",[4]]],
+e:[
+  ["P2","L’élève sait retrouver un objet ou un élève dont la position dans la classe a été décrite oralement",[0,1]],
+  ["P2","L’élève sait repérer la position de ses camarades sur un plan de la classe",[1]],
+  ["P2","Face à trois photographies avec les mêmes personnages et les mêmes objets, l’élève sait déterminer celle qui correspond à une maquette placée devant lui",[1]],
+  ["P2","L’élève construit des assemblages de cubes et de pavés à partir d’un modèle physique en trois dimensions ou d’une photographie",[2]],
+  ["P2","L’élève comprend et utilise les instructions suivantes : avancer, reculer, tourner à droite, tourner à gauche, monter, descendre",[3,4]],
+  ["P2","L’élève sait coder un déplacement qu’un autre élève doit ensuite effectuer, par exemple : « avancer de deux pas, tourner à droite, reculer de trois pas »",[4]],
+  ["P2","Si un robot est disponible, l’élève peut programmer son déplacement sur un tapis quadrillé",[4]],
+  ["P2","Les déplacements à programmer comprennent au maximum dix instructions, dont deux virages",[4]]],
+v:[
+  ["Les élèves consolident les compétences développées au cycle 1 pour décrire des positions et des déplacements en utilisant différents types de repères, en se limitant à l’espace de la classe",[0,3]],
+  ["Les élèves apprennent aussi à faire le lien entre un déplacement et des instructions correspondant à ce déplacement, que ces instructions soient données oralement ou par écrit",[4]]],
+r:[["solides","Solides : notion « Solides et vision dans l’espace »",[2]]]},
+{t:"Espaces familiers",s:"Le lexique s’enrichit ; les élèves relient des espaces familiers (école, quartier) à leurs représentations (maquettes, plans, photographies) et codent des déplacements plus longs.",
+o:[
+  ["Connaitre et utiliser le vocabulaire lié aux positions relatives",[0]],
+  ["Situer des personnes ou des objets les uns par rapport aux autres ou par rapport à d’autres repères dans un espace familier",[1]],
+  ["Construire et utiliser des représentations d’un espace familier pour localiser, mémoriser ou communiquer un emplacement",[1]],
+  ["Construire des assemblages de cubes et de pavés",[2]],
+  ["Comprendre, utiliser et produire une suite d’instructions qui codent un déplacement en utilisant un vocabulaire spatial précis",[3,4]]],
+e:[
+  ["P2","L’élève produit un plan de l’école sur lequel il positionne sa classe, la cantine, les toilettes, le bureau du directeur ou de la directrice, etc.",[1]],
+  ["P2","L’élève construit des assemblages de cubes et de pavés à partir d’un modèle physique en trois dimensions ou d’une représentation plane (une photographie ou une représentation en perspective cavalière)",[2]],
+  ["P2","L’élève sait représenter sur un plan de la ville, du quartier ou de l’école un itinéraire qu’il a effectué",[1,3]],
+  ["P2","L’élève sait coder un déplacement qu’un autre élève doit tracer ensuite sur un plan",[4]],
+  ["P2","Les déplacements à programmer comprennent au maximum quinze instructions, dont quatre virages",[4]]],
+v:[
+  ["Au CE1, les élèves étendent leurs apprentissages en enrichissant le lexique acquis à la maternelle et au CP. Ils apprennent à établir des relations entre des espaces familiers et des représentations de ces espaces (maquettes, plans, photographies)",[0,1]],
+  ["Les élèves comprennent, utilisent et produisent des instructions correspondant à des déplacements",[4]]]},
+{t:"Pas de rubrique au CE2",s:"Le programme du CE2 ne comporte pas de rubrique de repérage dans l’espace ; les solides et leurs représentations en perspective y sont travaillés.",
+r:[["solides","Solides et représentations en perspective : notion « Solides et vision dans l’espace »",[0,4]]]},
+{t:"Instructions et assemblages",s:"Les élèves décrivent et produisent des suites d’instructions de déplacement avec un vocabulaire précis et résolvent des problèmes sur des assemblages de cubes.",
+o:[
+  ["Connaître et utiliser le vocabulaire lié aux déplacements",[3]],
+  ["Comprendre, utiliser et produire une suite d’instructions qui décrivent un déplacement en utilisant un vocabulaire spatial précis",[3,4]],
+  ["Résoudre des problèmes portant sur des assemblages de cubes",[2]]],
+r:[["programmation","Programmer des déplacements : notion « Programmation »",[0]]]},
+{t:"Instructions et assemblages",s:"Le travail du CM1 se poursuit : déplacements décrits par des suites d’instructions et problèmes sur des assemblages de cubes.",
+o:[
+  ["Connaître et utiliser le vocabulaire lié aux déplacements",[3]],
+  ["Comprendre, utiliser et produire une suite d’instructions qui décrivent un déplacement en utilisant un vocabulaire spatial précis",[3,4]],
+  ["Résoudre des problèmes portant sur des assemblages de cubes",[2]]],
+r:[["programmation","Programmer des déplacements : notion « Programmation »",[0]]]},
+{t:"Vision dans l’espace",s:"Le programme de 6e n’a plus de rubrique de repérage dans l’espace : les assemblages de cubes relèvent de la vision dans l’espace, et les déplacements codés de la programmation.",
+r:[["solides","Assemblages de cubes : notion « Solides et vision dans l’espace »",[5]],["programmation","Programmer la construction d’un chemin : notion « Programmation »",[0,3]]]}
+]});

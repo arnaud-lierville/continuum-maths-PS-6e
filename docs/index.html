@@ -550,7 +550,7 @@ const DOMAINS=[
  {id:"pi",nom:"Initiation à la pensée informatique",c:"#0f8790",eq:{c1:"pas de domaine",c2:"pas de rubrique propre ; codage de déplacements"}}
 ];
 /* Notions prévues, pas encore rédigées */
-const PLANNED=[["al","Motifs, suites et pensée algébrique"],["gm","Temps et durées"],["gm","Aires et volumes"],["gm","Angles"],["eg","Solides et figures planes"],["eg","Repérage et déplacements dans l’espace"],["od","Données"],["pb","Probabilités"],["pi","Programmation"]];
+const PLANNED=[];
 const NOTIONS=[];
 
 /* Sources : références, dates et rentrées d'application (fenêtre « Sources »).
@@ -585,6 +585,242 @@ const SOURCES_DOCS={
   {k:"CAL",titre:"Calendrier de mise en œuvre des nouveaux programmes",date:"Document de juillet 2026",fichier:"calendriernouveauxprogrammes-129025.pdf",sha:"cdbefc6818f58933"}
  ]
 };
+
+/* Notion : Aires et volumes */
+NOTIONS.push({id:"aires",nom:"Aires et volumes",dom:"gm",
+fil:"L’aire est introduite au CM1, en suivant la progressivité des autres grandeurs : comparer des surfaces sans mesurer, puis déterminer des aires avec une unité et un quadrillage, en centimètres carrés. Au CM2 s’ajoutent le décimètre carré, le mètre carré, les conversions et l’aire du carré et du rectangle. En 6e, les comparaisons et les relations entre unités deviennent des automatismes, les formules s’installent et le volume apparaît avec le centimètre cube. Les cycles 1 et 2 n’ont pas d’objectif sur les aires ni sur les volumes.",
+bascules:[[6,"L’aire est introduite : comparer sans mesurer, puis mesurer avec un quadrillage"],[7,"Décimètre carré, mètre carré, conversions ; aire du carré et du rectangle"],[8,"Formules ; le volume et le centimètre cube"]],
+f:[
+ ["Comparer des aires sans les mesurer","000000223"],
+ ["Déterminer des aires avec une unité ou un quadrillage","000000223"],
+ ["Unités d’aire et conversions","000000223"],
+ ["Aire du carré et du rectangle","000000022"],
+ ["Volumes","000000002"]],
+L:[
+{t:"Pas encore d’aires",s:"Le programme de l’école maternelle ne comporte pas d’objectif sur les aires ni sur les volumes."},
+{t:"Pas encore d’aires",s:"Le programme de l’école maternelle ne comporte pas d’objectif sur les aires ni sur les volumes."},
+{t:"Pas encore d’aires",s:"Le programme de l’école maternelle ne comporte pas d’objectif sur les aires ni sur les volumes."},
+{t:"Pas encore d’aires",s:"Le programme du CP ne comporte pas d’objectif sur les aires ni sur les volumes."},
+{t:"Pas encore d’aires",s:"Le programme du CE1 ne comporte pas d’objectif sur les aires ni sur les volumes."},
+{t:"Pas encore d’aires",s:"Le programme du CE2 ne comporte pas d’objectif sur les aires ni sur les volumes ; le périmètre et les contenances y sont étudiés.",
+r:[["longueurs","Périmètre et contenances : notion « Longueurs, périmètres, masses, contenances »",[3,6]]]},
+{t:"Comparer, puis mesurer",s:"Les élèves comparent des surfaces selon leur aire sans mesure, puis déterminent des aires avec une unité et un quadrillage ; le centimètre carré est introduit. Aucune formule n’est à mémoriser.",
+o:[
+  ["Comparer les aires de différentes figures planes",[0]],
+  ["Déterminer des aires",[1]],
+  ["Connaître et utiliser les centimètres carrés pour exprimer des aires",[2]]],
+v:[
+  ["L’aire est introduite au CM1, en suivant la même progressivité que pour les autres grandeurs au cycle 2 : les élèves abordent cette notion en comparant des surfaces selon leur aire sans utiliser de mesures, puis ils apprennent à déterminer des aires en utilisant une unité et un quadrillage",[0,1]],
+  ["Il n’est pas attendu de mémorisation de formules de périmètres ou d’aires de figures planes au CM1, l’enseignement privilégiant l’acquisition de leur sens et la détermination de mesures s’appuyant sur des pavages",[1]]]},
+{t:"Unités d’aire",s:"Le décimètre carré et le mètre carré s’ajoutent ; les élèves convertissent des aires et déterminent l’aire d’un carré ou d’un rectangle.",
+o:[
+  ["Comparer les aires de différentes figures planes",[0]],
+  ["Déterminer des aires",[1]],
+  ["Connaître et utiliser les unités centimètre carré, décimètre carré et mètre carré pour exprimer des aires",[2]],
+  ["Convertir des aires entre différentes unités",[2]],
+  ["Déterminer l’aire d’un carré ou d’un rectangle",[3]]]},
+{t:"Formules ; le volume",s:"Comparaisons, mesures sur quadrillage et relations entre unités d’aire deviennent des automatismes ; les formules de l’aire du carré et du rectangle s’installent, et le volume apparaît avec le centimètre cube.",
+o:[
+  ["Effectuer des conversions d’aire",[2]],
+  ["Connaître la formule de l’aire d’un carré ou d’un rectangle",[3]],
+  ["Calculer l’aire d’un carré ou d’un rectangle",[3]],
+  ["Connaître l’unité centimètre cube",[4]],
+  ["Comparer des volumes",[4]],
+  ["Déterminer un volume",[4]]],
+a:[
+  ["L’élève sait comparer des aires sans avoir recours à la mesure, par superposition ou par découpage et recollement de surfaces",[0]],
+  ["L’élève sait que 1 cm² est l’aire d’un carré de 1 cm de côté, que 1 m² est l’aire d’un carré de 1 m de côté, que 1 dm² est l’aire d’un carré de 1 dm de côté",[2]],
+  ["Dans des cas simples, l’élève sait déterminer l’aire d’une surface en s’appuyant sur un quadrillage composé de carreaux dont les côtés mesurent 1 cm",[1]],
+  ["L’élève sait que : 1 m² = 1 m × 1 m = 10 dm × 10 dm = 10 × 10 dm² = 100 dm² ; 1 dm² = 1 dm × 1 dm = 10 cm × 10 cm = 10 × 10 cm² = 100 cm²",[2],"Automatisme du programme ; les exposants y sont écrits en petits caractères"],
+  ["L’élève mémorise que 1 cm² est égal à un centième de 1 dm² (1 cm² = 1/100 dm² ou 0,01 dm²), et que 1 dm² est égal à un centième de 1 m² (1 dm² = 1/100 m² ou 0,01 m²)",[2],"Deux automatismes du programme réunis ; les fractions y sont écrites avec une barre horizontale"]],
+v:[
+  ["Les formules du périmètre d’un carré, d’un rectangle, d’un disque et celles de l’aire d’un carré ou d’un rectangle s’installent progressivement. Ces formules constituent une première sensibilisation au calcul littéral. L’élève substitue une valeur numérique à une lettre pour calculer, en situation, un périmètre ou une aire",[3]],
+  ["En lien avec les problèmes de dénombrement d’assemblages de cubes, il détermine des volumes",[4]]],
+r:[["solides","Assemblages de cubes : notion « Solides et vision dans l’espace »",[5]],["algebre","Pensée algébrique : notion « Motifs, suites et pensée algébrique »",[5]]]}
+]});
+
+/* Notion : Motifs, suites et pensée algébrique */
+NOTIONS.push({id:"algebre",nom:"Motifs, suites et pensée algébrique",dom:"al",
+fil:"À l’école maternelle, les élèves mémorisent, reproduisent, reconnaissent et prolongent des motifs répétitifs de différentes natures (visuels, sonores, gestuels), puis, à partir de 5 ans, repèrent la structure de motifs évolutifs et créent leurs propres motifs. Au cycle 2, les suites de symboles et de nombres sont travaillées avec les nombres ordinaux. Au cours moyen, l’algèbre devient une sous-partie du programme : égalités à trous, nombres inconnus désignés par un symbole ou une lettre, problèmes algébriques, programmes de calcul et suites de nombres ou de motifs. En 6e, la pensée algébrique s’appuie sur des modèles pré-algébriques comme le schéma en barre ; les lettres ne seront introduites formellement qu’au cycle 4.",
+bascules:[[0,"Motifs répétitifs : mémoriser, reproduire"],[1,"Reconnaître, décrire et prolonger un motif répétitif"],[2,"Motifs évolutifs ; identifier une structure ; créer des motifs"],[4,"Suites de symboles et de nombres, avec les nombres ordinaux"],[6,"L’algèbre au programme : égalités à trous, nombre inconnu, programmes de calcul"],[8,"Modèles pré-algébriques"]],
+f:[
+ ["Motifs répétitifs : mémoriser, reproduire, prolonger","222000000"],
+ ["Structure d’un motif : décrire, transcrire, créer","022000000"],
+ ["Motifs évolutifs et suites de motifs","002010222"],
+ ["Suites de nombres : règle de calcul","000000220"],
+ ["Égalités à trous ; nombre inconnu désigné par un symbole","000000221"],
+ ["Problèmes algébriques ; modèles pré-algébriques","000000222"],
+ ["Programmes de calcul","000000220"]],
+L:[
+{t:"Motifs répétitifs très simples",s:"Les élèves mémorisent et reproduisent à l’identique des motifs répétitifs très simples, gestuels, sonores ou visuels.",
+o:[
+  ["Mémoriser un motif répétitif très simple",[0]],
+  ["Reproduire un motif répétitif à l’identique",[0]]],
+e:[
+  ["P1","Recopier à l’identique un motif répétitif composé de quelques éléments",[0]],
+  ["P1","Reproduire de mémoire un motif répétitif présentant une alternance",[0]],
+  ["P1","Ou encore, l’élève est capable de reproduire une partie du motif qui est cachée, d’anticiper les éléments cachés puis de vérifier en retirant le cache",[0]],
+  ["L3","Séquence « Se familiariser avec les motifs organisés » : découvrir des motifs répétitifs simples (gestuels, sonores, visuels) pour observer, mémoriser, reproduire et verbaliser des régularités",[0],"Séquence résumée"]],
+v:[
+  ["Il importe de varier la nature (gestuelle, visuelle, sonore) et la structure (répétitive ou évolutive) des motifs ainsi que le type d’activités les impliquant. Celles-ci ne sauraient être limitées à la fabrication de colliers de perles ou à la construction de tours à partir de blocs colorées",[0]],
+  ["La traduction formelle (par exemple sous la forme AABBBAABBB…) d’un motif n’est pas un attendu de la maternelle",[0,1]]]},
+{t:"Reconnaître et prolonger",s:"Les élèves reconnaissent un motif répétitif à ses régularités, le décrivent oralement et le prolongent en verbalisant la règle utilisée.",
+o:[
+  ["Mémoriser un motif répétitif simple",[0]],
+  ["Reconnaitre un motif répétitif à ses régularités",[0]],
+  ["Décrire oralement des motifs répétitifs simples de différentes natures, sans nécessairement recourir au vocabulaire spécialisé",[1]],
+  ["Prolonger l’amorce d’un motif répétitif et verbaliser la règle de prolongement utilisée",[0,1]]],
+e:[
+  ["P1","Identifier parmi plusieurs configurations celles qui contiennent un motif répétitif",[0]],
+  ["P1","Verbaliser les éléments d’un motif répétitif simple visuel, sonore ou gestuel",[1]],
+  ["P1","Prolonger l’amorce d’un motif répétitif visuel, sonore ou gestuel en verbalisant sa structure",[0,1]],
+  ["P1","Par exemple, l’élève est capable de reproduire de mémoire, après l’avoir observée, une tour de neuf briques avec alternance d’une brique bleue et de deux briques jaunes",[0]],
+  ["L4","Séquence « Se familiariser avec les motifs organisés » : décrire oralement des motifs répétitifs simples, en compléter, repérer un intrus",[0,1],"Séquence résumée"]],
+v:[
+  ["Même si, parmi les multiples façons de prolonger l’amorce d’un motif, certaines peuvent sembler plus naturelles que d’autres, l’enseignant veillera à accepter toutes les propositions cohérentes pourvu que les élèves justifient la règle de prolongement qu’ils ont retenue",[0,1]],
+  ["Si on accepte des élèves de multiples formulations pour décrire un motif, il importe que l’enseignant utilise les termes appropriés (répétition, alternance, etc.)",[1]]]},
+{t:"Motifs évolutifs",s:"Les motifs évolutifs apparaissent : les élèves en repèrent la structure, identifient une même structure sous des éléments différents et créent des motifs.",
+o:[
+  ["Repérer et décrire oralement la structure d’un motif évolutif (par exemple relevant de la transcription formelle ABAABBAAABBB)",[1,2]],
+  ["Identifier la structure d’un motif répétitif ou évolutif indépendamment des éléments physiques qui le composent",[0,1,2]],
+  ["Créer des motifs de différentes natures",[1]]],
+e:[
+  ["P1","Verbaliser les éléments d’un motif évolutif simple en utilisant un lexique plus élaboré (notamment géométrique). Par exemple, « un carré, un disque, deux carrés, deux disques et on recommence en ajoutant un à chaque fois »",[2]],
+  ["P1","Transcrire un motif visuel simple en utilisant des symboles différents de ceux qui le composent",[1]],
+  ["P1","Transcrire sous forme visuelle ou gestuelle un motif sonore (et vice versa)",[1]],
+  ["P1","Créer un motif (visuel, sonore ou gestuel) et le décrire afin qu’un autre élève soit capable de le reproduire",[1]],
+  ["P1","Identifier et verbaliser les règles donnant lieu à différents prolongements d’une même amorce",[1,2]],
+  ["L5","Séquence « Se familiariser avec les motifs organisés » : décrire oralement des motifs évolutifs simples, les reproduire et en identifier la structure",[1,2],"Séquence résumée"]],
+v:[
+  ["Les motifs évolutifs ne seront travaillés qu’à partir de cinq ans",[2]],
+  ["Dans des situations de mémorisation, de reproduction ou de communication d’un motif complet, on incitera l’élève à analyser sa structure (motif de base et règle de prolongement)",[1]]],
+p:[["de faciliter l’introduction ultérieure de concepts mathématiques plus avancés comme les suites organisées de nombres ou la notion d’algorithme (suite organisée d’instructions)",[2]]]},
+{t:"Pas de rubrique",s:"Le programme du CP ne comporte pas de rubrique sur les motifs ou l’algèbre.",
+r:[["entiers","Nombres et suite des nombres : notion « Nombres entiers et numération »",[1]]]},
+{t:"Suites et nombres ordinaux",s:"Les suites répétitives et évolutives de symboles, de lettres ou de nombres sont travaillées avec les nombres ordinaux, dans la poursuite des motifs de l’école maternelle.",
+e:[
+  ["P2","Dans la suite évolutive « 1, 2, 4, 7, 11, 16… », quel est le onzième nombre ?",[2]],
+  ["P2","Dans la suite évolutive « 1, 2, 4, 8, 16… », quel est le neuvième nombre ?",[2]]],
+v:[["La connaissance des nombres ordinaux permet de travailler sur des suites de nombres, dans la poursuite de l’étude de motifs organisés initiée à l’école maternelle",[2]]],
+r:[["entiers","Rang et nombres ordinaux : notion « Nombres entiers et numération »",[6]]]},
+{t:"Pas de rubrique",s:"Le programme du CE2 ne comporte pas de rubrique sur les motifs ou l’algèbre."},
+{t:"Raisonner sur des nombres inconnus",s:"L’algèbre devient une sous-partie du programme : égalités à trous, nombres inconnus désignés par un symbole ou une lettre, problèmes algébriques, programmes de calcul, suites de nombres et de motifs.",
+o:[
+  ["Trouver le nombre manquant dans une égalité à trous",[4]],
+  ["Déterminer la valeur d’un nombre inconnu en utilisant un symbole ou une lettre pour le représenter",[4]],
+  ["Résoudre des problèmes algébriques",[5]],
+  ["Exécuter un programme de calcul",[6]],
+  ["Identifier et formuler une règle de calcul pour poursuivre une suite de nombres",[3]],
+  ["Identifier des régularités et poursuivre une suite de motifs évolutive",[2]]],
+e:[
+  ["P3","si on achète des tee-shirts à 12 € et si le coût de la livraison est 5 € alors, quel que soit le nombre de tee-shirts achetés, le prix à payer, en euro, peut s’écrire (N × 12) + 5, où N est le nombre de tee-shirts achetés",[4,6]],
+  ["P3","« 178 – … = 6 × 8 »",[4]],
+  ["LCM1","Séquence « Initiation au raisonnement algébrique » : chercher la valeur d’un nombre inconnu représenté par un symbole ou une lettre, avec du matériel (cartes, enveloppes, balance à plateaux), puis des représentations",[4,5],"Séquence résumée"]],
+v:[
+  ["L’objectif de cette sous-partie est d’initier les élèves à la « pensée algébrique » et en particulier de développer leur capacité à résoudre des problèmes en raisonnant sur des nombres sans connaître leur valeur",[4,5]],
+  ["Ils sont aussi amenés à identifier et à généraliser des structures, notamment dans le cadre de suites de motifs ou de suites de nombres ou de symboles en exprimant la relation entre deux éléments consécutifs ou entre le rang d’un élément et la valeur associée",[2,3]],
+  ["Des relations faisant intervenir des nombres inconnus peuvent aussi être représentées par des schémas en barre dans le cadre de la résolution de problèmes",[5]],
+  ["Le travail mené conduit à étendre le sens du signe « = » : il n’est pas simplement un symbole placé entre une opération et son résultat. Il peut être placé entre deux expressions qui sont égales, ce qui conduit notamment à faire poindre la notion d’équation",[4]]],
+r:[["resolution","Schéma en barre : notion « Résolution de problèmes »",[7]]]},
+{t:"Programmes de calcul et suites",s:"Les élèves produisent des programmes de calcul et déterminent le nombre d’éléments d’une étape donnée dans une suite de motifs évolutive.",
+o:[
+  ["Trouver le nombre manquant dans une égalité à trous",[4]],
+  ["Résoudre des problèmes algébriques",[5]],
+  ["Exécuter ou produire un programme de calcul",[6]],
+  ["Identifier et formuler une règle de calcul pour poursuivre une suite de nombres",[3]],
+  ["Identifier des régularités et poursuivre une suite de motifs évolutive",[2]],
+  ["Trouver le nombre d’éléments pour une étape donnée dans une suite de motifs évolutive",[2]]],
+v:[
+  ["L’objectif de cette sous-partie est d’initier les élèves à la « pensée algébrique » et en particulier de développer leur capacité à résoudre des problèmes en raisonnant sur des nombres sans connaître leur valeur",[4,5]],
+  ["Des relations faisant intervenir des nombres inconnus peuvent aussi être représentées par des schémas en barre dans le cadre de la résolution de problèmes",[5]]],
+r:[["resolution","Schéma en barre : notion « Résolution de problèmes »",[7]]]},
+{t:"Modèles pré-algébriques",s:"La pensée algébrique s’appuie sur des représentations visuelles (motifs évolutifs, schémas en barre) ; les quantités inconnues s’expriment par des mots, des dessins ou éventuellement des lettres.",
+o:[
+  ["Utiliser des modèles pré-algébriques pour résoudre des problèmes algébriques",[5]],
+  ["Identifier la structure d’un motif évolutif en repérant une régularité et en identifiant une structure",[2]]],
+v:[
+  ["La pensée algébrique est une manière de réfléchir et de résoudre des problèmes mathématiques en utilisant des outils et des concepts qui ne nécessitent pas toujours la connaissance exacte des nombres. Elle consiste à raisonner sur les relations entre des quantités plutôt que sur les valeurs elles-mêmes",[5]],
+  ["Pour faciliter cette transition, les élèves utilisent des représentations visuelles et des outils qui rendent les concepts abstraits plus concrets, tels que les motifs évolutifs et les schémas en barre",[2,5]],
+  ["Dans un premier temps, les quantités inconnues sont exprimées à l’aide de mots, de dessins ou éventuellement de lettres. Ce n’est qu’au cycle 4 que les lettres seront introduites de manière formelle. Ce passage à l’abstraction doit se faire avec soin, car il n’est pas un objectif prioritaire en 6e",[4,5]]],
+r:[["fractions","Égalités à trous multiplicatives : notion « Fractions »",[6]],["aires","Formules de périmètre et d’aire : notion « Aires et volumes »",[3]]]}
+]});
+
+/* Notion : Angles */
+NOTIONS.push({id:"angles",nom:"Angles",dom:"gm",
+fil:"L’angle apparaît au CE1, en géométrie, avec l’angle droit : on le reconnaît, on le trace avec un gabarit puis une équerre et on le code ; les angles aigus et obtus sont repérés par comparaison avec l’angle droit. Au cours moyen, l’angle devient une grandeur : les élèves le nomment, le notent et comparent des angles au CM1 ; au CM2, ils construisent des sommes, des multiples et des moitiés d’angles, et le degré est introduit à partir de l’angle droit, sans rapporteur. En 6e, le programme rattache les angles à la géométrie : mesure au rapporteur, bissectrice et angles du triangle.",
+bascules:[[4,"L’angle droit : gabarit, équerre, codage ; aigu et obtus"],[6,"L’angle comme grandeur : lexique, notations, comparaison"],[7,"Construire des angles ; le degré, à partir de l’angle droit"],[8,"Mesure au rapporteur ; bissectrice ; somme des angles d’un triangle"]],
+f:[
+ ["Angle droit : reconnaître, tracer, coder","000022123"],
+ ["Angles aigus, obtus ; lexique et notations","000022222"],
+ ["Comparer des angles","000000220"],
+ ["Construire des angles","000000022"],
+ ["Mesurer des angles : degré, rapporteur","000000022"],
+ ["Bissectrice ; angles du triangle","000000002"]],
+L:[
+{t:"Pas d’angles",s:"Le programme de l’école maternelle ne comporte pas d’objectif sur les angles."},
+{t:"Pas d’angles",s:"Le programme de l’école maternelle ne comporte pas d’objectif sur les angles."},
+{t:"Pas d’angles",s:"Le programme de l’école maternelle ne comporte pas d’objectif sur les angles."},
+{t:"Pas encore d’angles",s:"Le programme du CP décrit le carré, le rectangle et le triangle par leurs sommets et leurs côtés, sans parler d’angle.",
+r:[["figures","Figures de référence : notion « Figures planes, constructions et symétrie »",[0]]]},
+{t:"L’angle droit",s:"Les élèves identifient et tracent des angles droits avec un gabarit puis une équerre, les codent et distinguent angles aigus et obtus par comparaison avec l’angle droit.",
+o:[
+  ["Utiliser la règle pour vérifier des alignements et l’équerre pour vérifier qu’un angle est droit",[0]],
+  ["Connaitre et utiliser le code pour les angles droits",[0]]],
+m:[["un gabarit en carton, puis avec une équerre",[0]]],
+e:[
+  ["P2","L’élève sait identifier et tracer des angles droits avec un gabarit en carton, puis avec une équerre",[0]],
+  ["P2","L’élève sait dire qu’un angle n’est pas droit sans équerre quand il n’y a aucun doute. Il sait alors dire si l’angle est aigu (plus petit qu’un angle droit) ou obtus (plus grand qu’un angle droit)",[1]],
+  ["P2","L’élève sait indiquer qu’un angle est droit en utilisant le code usuel",[0]],
+  ["P2","L’élève sait dire qu’un rectangle a quatre sommets, quatre angles droits, quatre côtés et que les côtés opposés ont la même longueur",[0]]],
+r:[["figures","Propriétés des carrés et des rectangles : notion « Figures planes, constructions et symétrie »",[1]]]},
+{t:"Angles droits des polygones",s:"Les élèves vérifient à l’équerre si les angles d’un polygone sont droits et codent les angles droits ; le vocabulaire angle droit, aigu, obtus est utilisé à bon escient.",
+o:[["Connaitre et utiliser le codage d’un angle droit et celui qui indique que des segments ont la même longueur",[0]]],
+e:[
+  ["P2","L’élève sait dire si chacun des angles d’un polygone est ou non un angle droit en utilisant l’équerre si la réponse n’est pas évidente",[0]],
+  ["P2","Un triangle rectangle dont les côtés de l’angle droit mesurent 10 cm et 4 cm",[0]],
+  ["P2","« Ce n’est pas un carré car l’un de ses angles n’est pas un angle droit. Or un carré a ses quatre angles qui sont des angles droits. »",[0]],
+  ["P2","angle droit, angle aigu, angle obtus",[1],"Fin de la liste du vocabulaire géométrique usuel donnée par le programme"]],
+r:[["figures","Propriétés des figures : notion « Figures planes, constructions et symétrie »",[1]]]},
+{t:"L’angle, une grandeur",s:"Le travail sur la grandeur « angle » se généralise : lexique, notations et comparaison d’angles, uniquement saillants.",
+o:[
+  ["Utiliser le lexique spécifique associé aux angles",[0,1]],
+  ["Comprendre et utiliser les notations des angles",[1]],
+  ["Comparer des angles",[2]]],
+v:[
+  ["Au cycle 2, les élèves ont commencé à évoquer les angles dans le cadre de travaux sur les polygones en parlant d’angle droit. Au CM1, le travail sur la grandeur « angle » se généralise en comparant des angles",[0,2]],
+  ["Au cours moyen, les élèves ne travaillent qu’avec des angles saillants",[1,2]]]},
+{t:"Le degré",s:"Les élèves construisent des sommes, des multiples et des moitiés d’angles ; le degré est introduit à partir de l’angle droit, sans rapporteur.",
+o:[
+  ["Utiliser le lexique spécifique associé aux angles",[1]],
+  ["Comprendre et utiliser les notations des angles",[1]],
+  ["Comparer des angles",[2]],
+  ["Construire un angle égal à la somme de deux angles donnés ou un angle multiple d’un angle donné",[3]],
+  ["Construire par pliage la moitié d’un angle donné",[3]],
+  ["Savoir qu’un angle droit mesure 90°",[0,4]]],
+v:[
+  ["Le travail sur les angles, amorcé au CM1, se poursuit au CM2. L’unité degré est introduite à partir de la mesure de l’angle droit",[4]],
+  ["L’utilisation d’un instrument de mesure des angles (rapporteur) ne relève pas du CM2 et sera introduite au collège",[4]],
+  ["Au cours moyen, les élèves ne travaillent qu’avec des angles saillants",[1,2]]]},
+{t:"Mesurer ; angles du triangle",s:"L’objet géométrique « angle » et sa mesure sont traités ensemble : lexique étendu, mesure et construction au rapporteur, bissectrice, propriétés angulaires des triangles.",
+o:[
+  ["Connaître et utiliser les angles ainsi que le lexique et les notations qui s’y rapportent : angle droit, angle plat, angle plein, angle nul, angle aigu, angle obtus, angles opposés par le sommet, angles adjacents, angles supplémentaires",[0,1]],
+  ["Mesurer un angle",[4]],
+  ["Construire un angle de mesure donnée",[3,4]],
+  ["Connaître la définition de la bissectrice d’un angle saillant",[5]],
+  ["Utiliser la définition de la bissectrice d’un angle pour effectuer des constructions et résoudre des problèmes",[5]],
+  ["Construire des triangles",[3,5]],
+  ["Connaître et utiliser les propriétés angulaires des triangles particuliers : triangle rectangle, triangle isocèle, triangle équilatéral",[5]],
+  ["Connaître la valeur de la somme des mesures des angles d’un triangle",[5]],
+  ["L’utiliser pour calculer des angles, effectuer des constructions et résoudre des problèmes",[5]]],
+a:[
+  ["L’élève connaît le lexique et le codage des objets de base de la géométrie plane : angle droit, égalité de longueurs, égalité d’angles",[0,1]],
+  ["Il sait coder des angles droits et des longueurs égales",[0]]],
+v:[
+  ["Le travail sur les mesures d’angle est intégré au champ « Géométrie », dans lequel on traite simultanément l’objet géométrique « angle » et la mesure de la grandeur « angle »",[4]],
+  ["Le triangle se prête à un travail portant conjointement sur les distances et sur les angles. Le positionnement d’un triangle sur la feuille doit être varié",[5]],
+  ["À l’aide du compas, l’élève remarque que la donnée de trois longueurs ne permet pas toujours de construire un triangle",[5]]],
+r:[["figures","Distances, médiatrice, cercle circonscrit : notion « Figures planes, constructions et symétrie »",[4]]]}
+]});
 
 /* Notion : Calcul mental et faits numériques */
 NOTIONS.push({id:"calcul",nom:"Calcul mental et faits numériques",dom:"nc",
@@ -865,6 +1101,81 @@ v:[
 r:[["entiers","Valeur des chiffres, grands nombres : notion « Nombres entiers et numération »",[4]],["operations","Produit de deux décimaux, divisions décimales : notion « Les quatre opérations »",[4, 5]],["calcul","Multiplier ou diviser par 10, 100, 1 000 : notion « Calcul mental et faits numériques »",[4]],["proportionnalite","Appliquer un pourcentage : notion « Proportionnalité »",[6]]]}
 ]});
 
+/* Notion : Données */
+NOTIONS.push({id:"donnees",nom:"Données",dom:"od",
+fil:"Le programme de l’école maternelle ne comporte pas d’objectif sur les données. Au CP, les élèves recueillent eux-mêmes des données sur un caractère qualitatif et les organisent dans un tableau ou un diagramme en barres ; au CE1, ils lisent aussi des tableaux et des diagrammes qu’ils n’ont pas construits ; au CE2, les caractères peuvent être quantitatifs et les données servent à résoudre des problèmes. Au cours moyen s’ajoutent les courbes, les ensembles de points dans un repère et, au CM2, les diagrammes circulaires. En 6e, l’élève mène lui-même toutes les phases d’une enquête statistique.",
+bascules:[[3,"Recueillir des données ; tableau et diagramme en barres"],[4,"Lire des tableaux et des diagrammes construits par d’autres"],[5,"Caractères quantitatifs ; problèmes à partir de données"],[6,"Courbes ; ensembles de points dans un repère"],[7,"Diagrammes circulaires"],[8,"Mener toutes les phases d’une enquête statistique"]],
+f:[
+ ["Recueillir des données ; mener une enquête","000222222"],
+ ["Organiser des données dans un tableau","000222222"],
+ ["Produire des représentations graphiques","000222220"],
+ ["Lire et interpréter tableaux et graphiques","000122223"],
+ ["Résoudre des problèmes à partir de données","000002222"]],
+L:[
+{t:"Pas de données",s:"Le programme de l’école maternelle ne comporte pas d’objectif sur l’organisation de données."},
+{t:"Pas de données",s:"Le programme de l’école maternelle ne comporte pas d’objectif sur l’organisation de données."},
+{t:"Pas de données",s:"Le programme de l’école maternelle ne comporte pas d’objectif sur l’organisation de données."},
+{t:"Recueillir et organiser",s:"Les élèves organisent dans un tableau ou un diagramme en barres des données qu’ils ont eux-mêmes recueillies sur un caractère qualitatif, et complètent des tableaux à double entrée.",
+o:[
+  ["Collecter des données et présenter ces données sous forme d’un tableau ou d’un diagramme en barres",[0,1,2]],
+  ["Construire et compléter un tableau à double entrée",[1]]],
+m:[["une représentation des données en trois dimensions avec des barres constituées de cubes, à raison d’un cube par individu",[2]]],
+e:[
+  ["P2","L’élève apprend à effectuer un recueil de données pour des populations de moins de quarante individus, à partir d’une question du type : « Quel est ton animal préféré ? »",[0]],
+  ["P2","L’élève sait ensuite organiser dans un tableau les données recueillies",[1]],
+  ["P2","L’élève sait construire un diagramme en barres restituant les résultats de son enquête",[2]],
+  ["P2","À chacune des étapes, l’élève sait interpréter, lire et communiquer sur les données disponibles en utilisant les expressions: « le plus », « le moins », « le plus grand », « le plus petit », « autant que », « plus que » ou « moins que »",[3]],
+  ["P2","L’élève sait qu’un tableau à double entrée permet de représenter tous les couples qu’il est possible de former à partir de deux critères, par exemple la forme et la couleur",[1]],
+  ["P2","L’élève sait qu’une ligne et une colonne d’un tableau à double entrée permettent d’identifier le contenu de la case située à leur intersection",[1,3]]],
+v:[["Avant d’apprendre à extraire de l’information à partir de tableaux ou de graphiques, les élèves apprennent au CP à organiser sous la forme d’un tableau ou d’un graphique des données qu’ils ont eux-mêmes recueillies. L’enquête porte sur les valeurs (de deux à cinq) prises par un caractère qualitatif et permet de déterminer l’effectif associé à chacune d’elles",[0,1,2]]]},
+{t:"Lire des diagrammes",s:"Les recueils de données se poursuivent ; les élèves extraient aussi de l’information de tableaux à double entrée et de diagrammes en barres qu’ils n’ont pas construits.",
+o:[
+  ["Produire un tableau ou un diagramme en barres pour présenter des données recueillies",[0,1,2]],
+  ["Lire et interpréter les données d’un diagramme en barres. Lire et interpréter les données d’un tableau à double entrée",[3]]],
+e:[
+  ["P2","L’élève mène une enquête sur un caractère qualitatif pouvant prendre quelques valeurs (de deux à cinq), recueille les données pour une population de moins de cent individus, compile les résultats dans un tableau et produit un diagramme en barres pour présenter les données recueillies",[0,1,2]],
+  ["P2","Un axe vertical fournit l’échelle pour les barres, il est gradué de un en un",[2]],
+  ["P2","« Combien de garçons viennent à l’école en vélo ? »",[3]]],
+v:[["Au CE1, les élèves continuent d’effectuer des recueils de données et de construire des tableaux et des diagrammes en barres pour présenter les données collectées. Les élèves extraient aussi de l’information à partir de tableaux ou de diagrammes en barres qu’ils n’ont pas eux-mêmes construits",[0,3]]]},
+{t:"Résoudre des problèmes",s:"Les caractères peuvent être quantitatifs discrets ; les élèves choisissent une échelle adaptée et résolvent des problèmes à partir de tableaux et de diagrammes en barres.",
+o:[
+  ["Produire un tableau ou un diagramme en barres pour présenter des données recueillies",[0,1,2]],
+  ["Lire et interpréter les données d’un tableau à double entrée ou d’un diagramme en barres",[3]],
+  ["Résoudre des problèmes en utilisant les données d’un tableau à double entrée ou d’un diagramme en barre",[4]]],
+e:[
+  ["P2","Pour l’axe vertical du diagramme en barres, l’élève utilise une échelle adaptée aux données",[2]],
+  ["P2","L’élève utilise des données fournies sous la forme d’un texte ou d’un tableau pour produire un diagramme en barres",[2]],
+  ["P2","Les 175 élèves de l’école Poséidon habitent dans quatre villes différentes : Alphaville, Bêtaville, Gammaville et Deltaville. Compléter le graphique suivant avec la barre correspondant à l’effectif des élèves de Deltaville",[4]]],
+v:[["Au CE2, les caractères étudiés ne sont plus seulement qualitatifs, comme un moyen de transport, mais peuvent aussi être quantitatifs discrets, par exemple le nombre de frères et sœurs ou l’âge. Les élèves résolvent des problèmes pour lesquels les données sont à prélever dans des tableaux ou dans des diagrammes en barres",[0,4]]]},
+{t:"Courbes et repères",s:"Les caractères étudiés sont qualitatifs ou quantitatifs ; les courbes et les ensembles de points dans un repère s’ajoutent, avec des données réelles (climat, pollution, biodiversité).",
+o:[
+  ["Recueillir des données et produire un tableau, un diagramme en barres ou un ensemble de points dans un repère pour les présenter",[0,1,2]],
+  ["Lire et interpréter les données d’un tableau à simple ou double entrée, d’un diagramme en barres ou d’une courbe",[3]],
+  ["Résoudre des problèmes en une ou plusieurs étapes en utilisant les données d’un tableau à simple ou double entrée, d’un diagramme en barres ou d’une courbe",[4]]],
+v:[
+  ["Au CM1, les caractères statistiques étudiés peuvent être aussi bien qualitatifs comme un moyen de transport, une couleur ou un sport pratiqué, que quantitatifs comme le nombre de frères et sœurs, l’âge exprimé en années entières, la hauteur d’une plante ou la masse d’un animal",[0]],
+  ["Cette partie du programme fournit l’occasion de confronter les élèves à des données réelles relatives à des sujets d’actualité, comme le changement climatique, la pollution ou la perte de biodiversité",[3,4]],
+  ["Les connaissances et les compétences acquises sont renforcées lors de travaux réalisés dans les autres disciplines : EPS, histoire et géographie, sciences et technologie, etc. Ceci permet la confrontation à divers types de données et à des représentations graphiques variées",[2,3]]]},
+{t:"Diagrammes circulaires",s:"Les diagrammes circulaires s’ajoutent aux représentations à lire ; les données peuvent aussi être prélevées dans un texte.",
+o:[
+  ["Recueillir des données et produire un tableau, un diagramme en barres ou un ensemble de points dans un repère pour présenter des données recueillies",[0,1,2]],
+  ["Lire et interpréter les données d’un tableau, d’un diagramme en barres, d’un diagramme circulaire ou d’une courbe",[3]],
+  ["Résoudre des problèmes en une ou deux étapes en utilisant les données d’un tableau, d’un diagramme en barres, d’un diagramme circulaire ou d’une courbe",[4]]],
+v:[
+  ["Les élèves résolvent des problèmes dont les données peuvent être prélevées dans un texte, dans des tableaux, dans des diagrammes en barres, dans des diagrammes circulaires ou sur des courbes",[3,4]],
+  ["Cette partie du programme est l’occasion de confronter les élèves à des données réelles relatives à des sujets d’actualité, comme le changement climatique, la pollution ou la perte de biodiversité",[3,4]]]},
+{t:"Mener une enquête",s:"L’élève mène lui-même les différentes phases d’une enquête statistique ; la lecture de tableaux et de graphiques devient un automatisme.",
+o:[
+  ["Planifier une enquête et recueillir des données",[0]],
+  ["Réaliser des mesures et les consigner dans un tableau",[0,1]],
+  ["Construire un tableau simple pour présenter des données (observations, caractères)",[1]],
+  ["Faire un choix en filtrant les données d’un tableau selon un critère",[4]]],
+a:[["L’élève sait lire un tableau, un diagramme en barres, un diagramme circulaire ou une courbe dans des cas adaptés à une lecture immédiate",[3]]],
+v:[
+  ["En classe de 6e, l’élève consolide ces notions, en menant lui-même les différentes phases d’une enquête statistique, ce qui le conduit à prendre des initiatives et à organiser son travail",[0]],
+  ["L’interprétation de ces données sollicite son esprit critique et sa capacité d’argumentation",[3,4]]]}
+]});
+
 /* Notion : Nombres entiers et numération */
 NOTIONS.push(
 {id:"entiers",nom:"Nombres entiers et numération",dom:"nc",
@@ -1141,6 +1452,181 @@ p:[
   ["Découverte d’écritures des nombres à partir de lettres ou de dessins : numérations acrophoniques grecque, romaine, hiéroglyphique égyptienne", [], "Repris du programme du cycle 3"],
   ["Manipulation d’abaques à jetons ou de bouliers pour remobiliser le principe de la numération et la notion de « base de numération »", [], "Repris du programme du cycle 3"],
   ["Découverte de la numération sexagésimale paléo-babylonienne, qui repose sur les mêmes principes que le système utilisé pour exprimer des durées en heures, minutes et secondes", [], "Résumé du programme du cycle 3"]]}
+]});
+
+/* Notion : Figures planes, constructions et symétrie */
+NOTIONS.push({id:"figures",nom:"Figures planes, constructions et symétrie",dom:"eg",
+fil:"À l’école maternelle, les élèves reconnaissent, trient et classent des formes, puis décrivent et nomment le carré, le rectangle, le triangle et le disque ; la règle devient un outil de tracé. Au cycle 2, les figures de référence se décrivent avec le vocabulaire géométrique (côté, sommet, angle droit, milieu), se reproduisent puis se construisent à la règle, à l’équerre et au compas ; la symétrie apparaît au CE2. Au cours moyen, les figures sont reconnues par leur définition, la perpendicularité et le parallélisme sont travaillés et les élèves élaborent des programmes de construction. En 6e, l’étude porte sur les distances (cercle, milieu, médiatrice) et la symétrie axiale, avec une initiation à la preuve.",
+bascules:[[2,"Décrire et nommer carré, rectangle, triangle, disque ; la règle comme outil de tracé"],[3,"Alignements ; construire sur papier quadrillé ou pointé"],[4,"Propriétés des figures ; équerre, compas, codage de l’angle droit"],[5,"Losange, quadrilatères ; symétrie axiale"],[6,"Figures définies ; perpendicularité, parallélisme ; cercle comme ensemble de points"],[7,"Programmes de construction ; trapèze, pentagone, hexagone"],[8,"Distances, médiatrice, symétrique d’un point ; preuves"]],
+f:[
+ ["Reconnaître, trier, décrire et nommer des formes et des figures","222222223"],
+ ["Propriétés des figures : côtés, angles droits, parallélisme","000022222"],
+ ["Alignement, droites, perpendicularité, parallélisme","000220220"],
+ ["Instruments, reproductions et constructions","002222222"],
+ ["Cercle, disque, milieu, distances, médiatrice","000022222"],
+ ["Codage et notations","000022223"],
+ ["Symétrie axiale","000002223"],
+ ["Programmes de construction, raisonnement et preuve","000000022"]],
+L:[
+{t:"Reconnaître des formes",s:"Les élèves reconnaissent, trient et classent des objets selon leur forme, quelle que soit leur position, et reproduisent des assemblages de formes planes.",
+o:[
+  ["Reconnaitre, trier et classer des objets selon leur forme",[0]],
+  ["Percevoir l’invariance de la forme d’un objet par rapport aux déplacements qu’il peut subir",[0]],
+  ["Reproduire des assemblages de solides ou de formes planes",[3]]],
+e:[
+  ["P1","Reconnaitre visuellement et tactilement des objets de même forme qu’un objet donné",[0]],
+  ["P1","Classer selon leur forme des objets qui diffèrent aussi par d’autres critères",[0]],
+  ["P1","À partir d’un modèle, reproduire un assemblage à l’échelle d’au plus quatre éléments (puzzle, pavage, assemblage de solides)",[3]]],
+v:[
+  ["Les solides dont l’épaisseur est très faible sont assimilés à des formes planes et, parmi les formes planes, on distingue les formes géométriques (carré, triangle, rectangle, disque) des formes non géométriques (pièces de puzzle)",[0]],
+  ["Le tri se différencie du classement : trier des objets selon un critère (par exemple « être un cube ») revient à les répartir en deux groupes : ceux qui vérifient le critère et ceux qui ne le vérifient pas",[0]]],
+r:[["solides","Solides : notion « Solides et vision dans l’espace »",[0,2]]]},
+{t:"Triangle, carré, disque",s:"Les élèves reconnaissent et classent des formes géométriques planes (triangle, carré, disque) et reproduisent des assemblages de formes planes, jusqu’à cinq.",
+o:[
+  ["Reconnaitre et classer des solides (cube, boule, pyramide à base carrée, cylindre) et des formes géométriques planes (triangle, carré, disque)",[0]],
+  ["Reproduire des assemblages de solides ou de formes planes (au maximum cinq)",[3]]],
+e:[
+  ["P1","Reconnaitre visuellement et tactilement une forme plane correspondant à une forme donnée",[0]],
+  ["P1","Manipuler (tourner, retourner) des formes planes pour les superposer à un modèle",[0,3]],
+  ["P1","Reproduire un modèle (puzzle, pavage, assemblage de solides) comportant jusqu’à cinq éléments",[3]]],
+v:[
+  ["On sera particulièrement attentif à varier les configurations et les orientations (ne pas présenter uniquement des triangles équilatéraux ou des triangles ayant un côté horizontal ou des carrés à côtés horizontaux ou verticaux)",[0]],
+  ["Cependant, on veillera à ne pas faire nommer les objets géométriques de manière prématurée",[0]]],
+r:[["solides","Solides : notion « Solides et vision dans l’espace »",[0,2]]]},
+{t:"Décrire et nommer ; la règle",s:"Les élèves trient et classent des formes géométriques indépendamment de leur couleur, de leur taille ou de leur orientation, décrivent et nomment carré, rectangle, triangle et disque, et utilisent la règle pour tracer.",
+o:[
+  ["Reconnaitre, trier et classer des formes géométriques planes, indépendamment d’autres critères comme la couleur, la taille, l’orientation",[0]],
+  ["Décrire et nommer quelques figures géométriques simples : carré, rectangle, triangle, disque",[0]],
+  ["Reproduire des assemblages de solides (au maximum cinq) et de formes planes (au maximum huit)",[3]],
+  ["S’approprier la règle comme outil de tracé",[3]]],
+e:[
+  ["P1","Reconnaitre visuellement et tactilement une forme géométrique correspondant à une forme géométrique donnée (carré, rectangle, triangle, disque)",[0]],
+  ["P1","Décrire et nommer quelques formes géométriques planes (carré, rectangle, triangle, disque) présentées dans toutes les orientations et dans les configurations les plus générales (rectangle ou carré dont les côtés ne sont ni horizontaux ni verticaux, triangle non équilatéral et dont aucun côté n’est horizontal)",[0]],
+  ["P1","Reproduire un modèle (puzzle, pavage, assemblage de solides) non nécessairement à l’échelle",[3]],
+  ["P1","Utiliser la règle pour effectuer des tracés",[3]]],
+v:[
+  ["La nécessité de recourir au vocabulaire spécifique prend son sens dans des situations de communication. Les principaux objectifs visés sont la reconnaissance des objets géométriques et leur description. À ce stade, savoir les nommer n’est pas la priorité",[0]]],
+r:[["solides","Solides : notion « Solides et vision dans l’espace »",[0,1,2]]]},
+{t:"Alignements et premières constructions",s:"Les figures de référence s’apprennent par manipulations, descriptions et problèmes ; les élèves repèrent des alignements et construisent des figures sur papier quadrillé ou pointé.",
+o:[
+  ["Reconnaitre des formes planes (disque, carré, rectangle et triangle) dans un assemblage et dans son environnement proche",[0]],
+  ["Nommer le disque, le carré, le rectangle et le triangle",[0]],
+  ["Donner une première description du carré, du rectangle, du triangle en utilisant les termes « sommet » et « côté »",[0]],
+  ["Repérer visuellement des alignements",[2]],
+  ["Utiliser la règle pour repérer ou vérifier des alignements",[2,3]],
+  ["Utiliser la règle comme instrument de tracé",[3]],
+  ["Construire un carré, un rectangle, un triangle ou un assemblage de ces figures sur du papier quadrillé ou pointé",[3]]],
+m:[["pièces d’un puzzle géométrique comme le tangram, figures découpées en carton",[0]],["gabarits et de pochoirs",[3]]],
+e:[
+  ["P2","L’élève sait donner le nombre de sommets et le nombre de côtés d’un polygone qui lui est présenté",[0]],
+  ["P2","L’élève sait dire si trois points sont alignés ou non en utilisant la règle dans les cas où la réponse n’est pas perceptible de façon évidente",[2]],
+  ["P2","L’élève trace une droite passant par deux points à l’aide d’une règle. Cette droite peut être horizontale, verticale ou oblique",[2,3]],
+  ["P2","L’élève sait compléter un rectangle dont deux côtés consécutifs sont déjà tracés, et compléter un carré dont un côté est déjà tracé",[3]]],
+v:[
+  ["Les concepts généraux de la géométrie plane (droite, point, segment) sont introduits en situation, sans faire l’objet de définitions formelles",[2]],
+  ["Il est particulièrement important que le professeur s’exprime dans un langage précis, utilisant le vocabulaire géométrique approprié, et qu’il encourage les élèves à se l’approprier et, progressivement, à l’utiliser",[0]]]},
+{t:"Équerre, compas, propriétés",s:"Les propriétés des carrés et des rectangles (angles droits, égalités de longueurs) s’ajoutent ; l’équerre et le compas rejoignent la règle, et l’angle droit se code.",
+o:[
+  ["Utiliser le vocabulaire géométrique approprié",[0]],
+  ["Reconnaitre, nommer et décrire un cercle, un carré, un rectangle, un triangle, un triangle rectangle en utilisant le vocabulaire approprié",[0,4]],
+  ["Connaitre les propriétés des angles et des égalités de longueur pour les carrés et les rectangles",[1]],
+  ["Reproduire ou construire un carré, un rectangle, un triangle, un triangle rectangle et un cercle ou un assemblage de ces figures",[3,4]],
+  ["Utiliser la règle pour vérifier des alignements et l’équerre pour vérifier qu’un angle est droit",[2,3]],
+  ["Utiliser la règle graduée, l’équerre et le compas comme instruments de tracé",[3]],
+  ["Connaitre et utiliser le code pour les angles droits",[5]]],
+e:[
+  ["P2","carré, rectangle, triangle, triangle rectangle, côté, sommet, angle, disque, cercle, centre ; point, droite, segment, milieu d’un segment ; angle droit, angle aigu, angle obtus",[0],"Liste du vocabulaire géométrique usuel donnée par le programme ; les puces sont remplacées par des points-virgules"],
+  ["P2","L’élève sait dire qu’un rectangle a quatre sommets, quatre angles droits, quatre côtés et que les côtés opposés ont la même longueur",[1]],
+  ["P2","« Ce n’est pas un rectangle car l’un de ses angles n’est pas droit. »",[1]],
+  ["P2","L’élève confirme qu’une figure est un carré, un rectangle ou un triangle rectangle en s’assurant, avec l’équerre et la règle, qu’elle vérifie les propriétés connues sur les angles et les égalités de longueurs",[1,3]],
+  ["P2","L’élève sait tracer un cercle avec un compas. Il sait tracer le cercle de centre un point donné et passant par un autre point donné",[3,4]],
+  ["P2","L’élève sait trouver le milieu d’un segment (par pliage)",[4]],
+  ["P2","L’élève sait indiquer qu’un angle est droit en utilisant le code usuel",[5]]],
+v:[
+  ["Les tracés à la règle, à l’équerre et au compas présentent des difficultés ; ils nécessitent un apprentissage spécifique et un entrainement régulier. Il s’agit de développer l’habileté manuelle, la concentration et l’attention",[3]],
+  ["Les concepts généraux de la géométrie plane (droites, points, segments) sont introduits en situation, sans faire l’objet de définitions formelles",[2]]],
+r:[["angles","Angle droit, aigu, obtus : notion « Angles »",[0,1]]]},
+{t:"Losange et symétrie",s:"Le losange et les quadrilatères s’ajoutent ; les constructions se font sur tout support avec les instruments, les égalités de longueurs se codent et la symétrie axiale apparaît.",
+o:[
+  ["Utiliser le vocabulaire géométrique approprié",[0]],
+  ["Reconnaitre, nommer et décrire le carré, le rectangle, le triangle, le triangle rectangle et le losange",[0]],
+  ["Connaitre les propriétés des angles et les égalités de longueur pour les carrés, les rectangles et les losanges",[1]],
+  ["Reproduire ou construire un carré, un rectangle, un triangle, un triangle rectangle et un cercle ou des assemblages de ces figures sur tout support (papier quadrillé ou pointé ou papier uni), avec une règle graduée, une équerre ou un compas",[3,4]],
+  ["Connaitre et utiliser le codage d’un angle droit et celui qui indique que des segments ont la même longueur",[5]],
+  ["Reconnaitre si une figure possède un ou plusieurs axes de symétrie en utilisant des pliages ou du papier calque",[6]],
+  ["Compléter, sur une feuille quadrillée ou pointée, une figure simple pour la rendre symétrique par rapport à un axe donné",[6]]],
+e:[
+  ["P2","L’élève sait dire qu’un losange a quatre sommets et quatre côtés de même longueur",[1]],
+  ["P2","L’élève sait dire qu’un quadrilatère est un polygone ayant quatre côtés et quatre sommets",[0]],
+  ["P2","Un carré dont les côtés ont pour longueur 6 cm et un cercle de rayon 4 cm ayant pour centre un des sommets du carré",[3,4]],
+  ["P2","L’élève sait indiquer sur un rectangle les codes pour les quatre angles droits et des codes signalant l’égalité des longueurs des côtés opposés",[5]],
+  ["P2","L’élève complète une figure sur une feuille quadrillée ou pointée pour la rendre symétrique (l’axe étant vertical ou horizontal)",[6]]],
+v:[
+  ["Les tracés à la règle, à l’équerre et au compas présentent des difficultés ; ils nécessitent un apprentissage spécifique et un entrainement régulier. Il s’agit de développer l’habileté manuelle, la concentration et l’attention",[3]]],
+r:[["angles","Angles droits, aigus, obtus : notion « Angles »",[0,1]]]},
+{t:"Définitions et relations",s:"Les figures se reconnaissent par leur définition ; la perpendicularité, le parallélisme et le cercle comme ensemble de points s’ajoutent, ainsi que les figures symétriques sur quadrillage.",
+o:[
+  ["Utiliser le vocabulaire géométrique approprié dans le contexte d’apprentissage des notions correspondantes",[0]],
+  ["Utiliser les outils géométriques usuels : règle, règle graduée, équerre et compas",[3]],
+  ["Connaître les codes usuels utilisés en géométrie",[5]],
+  ["Décrire et reconnaître un cercle et un disque comme un ensemble de points caractérisés par leur distance à un point donné",[4]],
+  ["Reconnaître et utiliser la notion de perpendicularité",[2]],
+  ["Reconnaître et utiliser la notion de parallélisme",[2]],
+  ["Reconnaître et nommer les figures suivantes en faisant référence à leur définition : triangle, triangle rectangle, triangle isocèle, triangle équilatéral, quadrilatère, carré, rectangle et losange",[0]],
+  ["Connaître les propriétés de parallélisme des côtés opposés, des égalités de longueurs et d’angles pour les figures usuelles : triangle rectangle, triangle isocèle, triangle équilatéral, carré, rectangle et losange",[1]],
+  ["Reproduire ou construire un carré, un rectangle, un triangle, un triangle rectangle ou un cercle ou des assemblages de ces figures sur tout support (papier quadrillé, pointé ou uni), avec une règle graduée, une équerre ou un compas",[3]],
+  ["Construire une figure géométrique composée de segments, de droites, de polygones usuels et de cercles",[3]],
+  ["Reconnaître si une figure possède un ou plusieurs axes de symétrie",[6]],
+  ["Compléter une figure pour la rendre symétrique par rapport à une droite donnée, horizontale ou verticale",[6]],
+  ["Construire, sur papier quadrillé, la figure symétrique d’une figure donnée par rapport à une droite horizontale ou verticale",[6]]],
+v:[
+  ["Si l’enseignant utilise de manière rigoureuse les notations usuelles avec des parenthèses pour la droite (AB), des crochets pour le segment [AB], une parenthèse et un crochet pour la demi-droite [AB), et aucune parenthèse pour la longueur AB, aucune connaissance de ces conventions n’est exigible pour les élèves",[5]],
+  ["Par exemple, il ne sera pas demandé aux élèves de « tracer [AB] », mais de « tracer le segment [AB] »",[5]]],
+r:[["programmation","Programmes de construction de figures : notion « Programmation »",[2]]]},
+{t:"Programmes de construction",s:"Trapèze, pentagone et hexagone s’ajoutent ; les élèves élaborent des programmes de construction et construisent des symétriques par rapport à une diagonale du quadrillage.",
+o:[
+  ["Utiliser le vocabulaire géométrique approprié dans le contexte d’apprentissage des notions correspondantes",[0]],
+  ["Utiliser les outils géométriques usuels : règle, règle graduée, équerre et compas",[3]],
+  ["Connaître les notations et les codes usuels utilisés en géométrie",[5]],
+  ["Reconnaître et utiliser la notion de perpendicularité",[2]],
+  ["Reconnaître et utiliser la notion de parallélisme",[2]],
+  ["Décrire et reconnaître un cercle et un disque comme un ensemble de points caractérisés par leur distance à un point donné",[4]],
+  ["Reconnaître et nommer les figures suivantes en s’appuyant sur leur définition : triangle, triangle rectangle, triangle isocèle, triangle équilatéral, quadrilatère, carré, rectangle, losange, trapèze, trapèze rectangle, pentagone et hexagone",[0]],
+  ["Connaître les propriétés de parallélisme des côtés opposés, des égalités de longueurs et d’angles pour les figures usuelles : triangle rectangle, triangle isocèle, triangle équilatéral, carré, rectangle, losange, trapèze et trapèze rectangle",[1]],
+  ["Reproduire ou construire un carré, un rectangle, un triangle, un triangle rectangle ou un cercle ou des assemblages de ces figures sur tout support (papier quadrillé, pointé ou uni), avec une règle graduée, une équerre ou un compas",[3]],
+  ["Construire une figure géométrique composée de segments, de droites, de polygones usuels et de cercles",[3]],
+  ["Élaborer un programme de construction",[7]],
+  ["Construire, sur papier quadrillé, la figure symétrique d’une figure donnée par rapport à une droite verticale, horizontale ou une diagonale du quadrillage",[6]]],
+v:[
+  ["aucune connaissance de ces conventions n’est exigible pour les élèves : les consignes expliciteront donc systématiquement les symboles utilisés",[5],"Fin de phrase du programme du CM2, sur les notations (AB), [AB], [AB) et AB"]],
+r:[["programmation","Programmes de construction de figures : notion « Programmation »",[2]]]},
+{t:"Distances, médiatrice, preuves",s:"Les deux sujets d’étude sont les distances et les angles ; les définitions s’étendent (milieu, cercle, corde, médiatrice, symétrique d’un point) et les élèves s’initient à la preuve.",
+o:[
+  ["Connaître et utiliser la définition de la distance entre deux points",[4]],
+  ["Connaître et utiliser la définition du milieu d’un segment",[4]],
+  ["Connaître les définitions d’un cercle, d’un disque, d’un rayon, d’un diamètre, d’une corde",[4]],
+  ["Comprendre la définition d’un cercle et celle d’un disque sous la forme d’ensembles de points",[4]],
+  ["Résoudre des problèmes mettant en jeu des distances à un point",[4]],
+  ["Connaître la définition de la médiatrice d’un segment",[4]],
+  ["Comprendre et utiliser la propriété caractéristique de la médiatrice d’un segment",[4,7]],
+  ["Résoudre des problèmes en s’appuyant sur la propriété caractéristique de la médiatrice",[4,7]],
+  ["Connaître la définition du symétrique d’un point par rapport à une droite",[6]],
+  ["Connaître et utiliser les propriétés de la symétrie axiale pour effectuer des constructions",[3,6]],
+  ["Savoir que les médiatrices d’un triangle sont concourantes",[4]],
+  ["Connaître et construire le cercle circonscrit à un triangle",[3,4]]],
+a:[
+  ["L’élève connaît le lexique et le codage des objets de base de la géométrie plane : angle droit, égalité de longueurs, égalité d’angles",[5]],
+  ["Il reconnaît un carré, un rectangle, un triangle",[0]],
+  ["Il reconnaît si une figure possède un ou plusieurs axes de symétrie",[6]],
+  ["Il sait coder des angles droits et des longueurs égales",[5]]],
+e:[
+  ["L6","Séquence « Raisonnement illustré sur un exemple de géométrie : la médiatrice » : distinguer définition et propriété, utiliser le codage, prélever des informations et organiser les étapes d’une preuve",[4,7],"Séquence résumée"]],
+v:[
+  ["En classe de 6e, les travaux géométriques de reproduction, de description et de construction se poursuivent. L’éventail des définitions, qui s’élargit à de nouveaux objets, permet de dégager leur caractère abstrait et universel",[0,3]],
+  ["Les observations et les constructions s’appuient sur des définitions et des propriétés",[1,7]],
+  ["Au-delà de ces activités de construction, la présentation par le professeur et la mise en place progressive par l’élève lui-même de preuves favorisent le développement du raisonnement logique et de la pensée déductive",[7]],
+  ["Le travail de construction réalisé au cours moyen se poursuit. Différents supports peuvent être utilisés : papier quadrillé, papier pointé, auxquels on ajoute le papier uni",[3,6]]],
+r:[["angles","Angles, bissectrice, angles du triangle : notion « Angles »",[1,4,5]]]}
 ]});
 
 /* Notion : Fractions */
@@ -1710,6 +2196,118 @@ v:[
   ["Lors de la résolution d’un problème mettant en jeu des nombres dépassant ce cadre, l’élève peut utiliser une calculatrice",[]]]}
 ]});
 
+/* Notion : Probabilités */
+NOTIONS.push({id:"probabilites",nom:"Probabilités",dom:"pb",
+fil:"Les probabilités sont une nouveauté du cycle 3. Au CM1, les élèves se familiarisent avec des expériences aléatoires (pièce, dé, urne, cartes), recensent des issues, utilisent le vocabulaire « impossible », « possible », « certain », « probable », « peu probable », « une chance sur deux » et comparent des probabilités. Au CM2, ils quantifient des probabilités sous la forme « a chances sur b » en situation d’équiprobabilité et découvrent la notion d’indépendance. En 6e, la probabilité devient un nombre compris entre 0 et 1, et l’approche fréquentiste est introduite. Les cycles 1 et 2 n’ont pas d’objectif sur les probabilités.",
+bascules:[[6,"Expériences aléatoires ; vocabulaire ; comparer des probabilités"],[7,"« a chances sur b » ; indépendance ; tableaux et arbres"],[8,"La probabilité, nombre entre 0 et 1 ; approche fréquentiste"]],
+f:[
+ ["Expériences aléatoires et issues","000000221"],
+ ["Vocabulaire : impossible, possible, certain, probable…","000000211"],
+ ["Comparer des probabilités","000000221"],
+ ["Équiprobabilité ; « a chances sur b »","000000222"],
+ ["Indépendance ; expériences en deux étapes","000000020"],
+ ["La probabilité, un nombre entre 0 et 1 ; fréquences","000000002"]],
+L:[
+{t:"Pas de probabilités",s:"Le programme de l’école maternelle ne comporte pas d’objectif sur les probabilités."},
+{t:"Pas de probabilités",s:"Le programme de l’école maternelle ne comporte pas d’objectif sur les probabilités."},
+{t:"Pas de probabilités",s:"Le programme de l’école maternelle ne comporte pas d’objectif sur les probabilités."},
+{t:"Pas de probabilités",s:"Le programme du CP ne comporte pas d’objectif sur les probabilités."},
+{t:"Pas de probabilités",s:"Le programme du CE1 ne comporte pas d’objectif sur les probabilités."},
+{t:"Pas de probabilités",s:"Le programme du CE2 ne comporte pas d’objectif sur les probabilités ; les produits cartésiens, qui préparent le recensement d’issues, relèvent de la résolution de problèmes.",
+r:[["resolution","Produits cartésiens : notion « Résolution de problèmes »",[6]]]},
+{t:"Le hasard, première familiarisation",s:"Les élèves se familiarisent avec des expériences aléatoires, recensent leurs issues, utilisent un vocabulaire allant de « impossible » à « certain » et comparent des probabilités.",
+o:[
+  ["Identifier des expériences aléatoires",[0]],
+  ["Identifier toutes les issues possibles lors d’une expérience aléatoire simple",[0]],
+  ["Comprendre et utiliser le vocabulaire approprié : « impossible », « possible », « certain », « probable », « peu probable », « une chance sur deux »",[1]],
+  ["Comparer des issues d’expériences aléatoires ou des évènements selon leur probabilité de réalisation",[2]],
+  ["Comprendre que ce n’est pas parce qu’il y a deux issues possibles que chacune a une chance sur deux de se réaliser",[2,3]],
+  ["Reconnaître des situations d’équiprobabilité",[3]]],
+m:[["jet d’une pièce de monnaie, lancer de dé, tirages dans une urne, tirage d’une carte dans un jeu de 52 cartes",[0]]],
+e:[
+  ["LCM1","Séquence « Enseigner les probabilités » : catégoriser des évènements (certains, impossibles, probables, peu probables, « une chance sur deux ») à partir d’expériences simples, pour confronter intuitions et réalité mathématique",[0,1,2],"Séquence résumée"]],
+v:[
+  ["Un des objectifs de cet enseignement est de comprendre qu’il existe des évènements dont la réalisation est certaine, d’autres dont la réalisation est impossible, et d’autres encore dont on ne peut pas affirmer a priori s’ils se réaliseront ou pas",[1]],
+  ["Les élèves apprennent à estimer les probabilités d’évènements sur une échelle allant de « impossible » à « certain », en distinguant les évènements « peu probables » qui ont moins d’une chance sur deux de se réaliser, des évènements « probables » qui ont plus d’une chance sur deux de se réaliser",[1,2]],
+  ["Dans des cas simples, les élèves apprennent à recenser toutes les issues possibles d’une expérience aléatoire. Ils découvrent ainsi en particulier que, selon les cas, toutes les issues peuvent avoir, ou non, la même chance de se réaliser",[0,3]]]},
+{t:"« a chances sur b »",s:"En situation d’équiprobabilité, les élèves dénombrent les issues d’un évènement et expriment sa probabilité sous la forme « a chances sur b » ; la notion d’indépendance est initiée.",
+o:[
+  ["Identifier toutes les issues possibles lors d’une expérience aléatoire simple",[0]],
+  ["Identifier toutes les issues réalisant un évènement dans une expérience aléatoire simple",[0,3]],
+  ["Dans une situation d’équiprobabilité, lors d’une expérience aléatoire simple, exprimer la probabilité d’un évènement sous la forme « a chances sur b »",[3]],
+  ["Comparer des probabilités dans des cas simples",[2]],
+  ["Comprendre la notion d’indépendance lors de la répétition de la même expérience aléatoire",[4]],
+  ["Dans des situations d’équiprobabilité, recenser toutes les issues possibles d’une expérience aléatoire en deux étapes dans un tableau ou dans un arbre afin de déterminer des probabilités",[4]]],
+e:[
+  ["LCM2","Séquence « Enseigner les probabilités au CM2 » : exprimer une probabilité sous la forme « a chances sur b », comparer des évènements, représenter des expériences à plusieurs étapes par des arbres et rencontrer l’indépendance",[1,2,3,4],"Séquence résumée"]],
+v:[
+  ["Au CM2, les élèves renforcent les apprentissages du CM1",[1]],
+  ["La perception de la notion d’indépendance est initiée en reproduisant une même expérience aléatoire, par exemple celle d’un lancer de dé, et en faisant prendre conscience aux élèves que le dé « ne se souvient pas » du résultat sorti lors du lancer précédent",[4]],
+  ["Au CM2, le travail sur les probabilités est amorcé au plus tard en période 2",[0]]]},
+{t:"Un nombre entre 0 et 1",s:"La probabilité passe de « a chances sur b » à un nombre compris entre 0 et 1, écrit comme fraction, décimal ou pourcentage ; l’approche fréquentiste est introduite.",
+o:[
+  ["Savoir que la probabilité d’un évènement est un nombre compris entre 0 et 1",[5]],
+  ["Calculer des probabilités dans des situations simples d’équiprobabilité",[3]],
+  ["Comparer des résultats d’une expérience aléatoire répétée à une probabilité calculée",[2,5]]],
+e:[
+  ["L6","Séquence « Savoir que la probabilité d’un événement est un nombre compris entre 0 et 1 » : passer de « a chances sur b » à un nombre, graduer l’échelle des probabilités de 0 à 1 et comparer par simulation des fréquences à la probabilité théorique",[3,5],"Séquence résumée"]],
+v:[
+  ["L’approche fréquentiste des probabilités est également introduite. Cela permet d’interpréter certains résultats abordés au cours moyen",[5]],
+  ["Il n’est pas attendu que l’élève utilise le vocabulaire spécifique aux probabilités (expérience, issue, univers, évènement) de manière autonome, mais le professeur peut l’employer",[0,1]]],
+r:[["fractions","Fractions : notion « Fractions »",[2]],["decimaux","Écritures d’un nombre, pourcentage : notion « Nombres décimaux »",[3]]]}
+]});
+
+/* Notion : Programmation */
+NOTIONS.push({id:"programmation",nom:"Programmation",dom:"pi",
+fil:"La rubrique « Initiation à la pensée informatique » commence au cours moyen, mais le programme rappelle ce qui la prépare : les motifs organisés de l’école maternelle, le codage de déplacements et la programmation d’un robot dès le CP, les algorithmes des opérations posées et les suites évolutives du cycle 2. Au cours moyen, ces activités se poursuivent sans objectifs propres : codages de déplacements, programmes de calcul, programmes de construction, suites évolutives, éventuellement avec un logiciel de programmation par blocs ou un tableur. En 6e, l’élève s’initie aux notions d’instruction, de séquence, d’entrée, de sortie et de répétition.",
+bascules:[[3,"Coder un déplacement ; programmer un robot sur un quadrillage"],[6,"Programmes de calcul, de construction ; programmation par blocs ou tableur"],[8,"Instructions, séquences, répétitions"]],
+f:[
+ ["Coder des déplacements ; programmer un robot","000110112"],
+ ["Algorithmes, programmes de calcul, suites évolutives","000000111"],
+ ["Programmes de construction géométrique","000000110"],
+ ["Instructions, séquences d’instructions, répétitions","000000002"]],
+L:[
+{t:"Les motifs préparent",s:"Le programme de l’école maternelle ne parle pas de programmation ; il présente les motifs organisés comme une préparation à la notion d’algorithme.",
+r:[["algebre","Motifs organisés : notion « Motifs, suites et pensée algébrique »",[0]]]},
+{t:"Les motifs préparent",s:"Le programme de l’école maternelle ne parle pas de programmation ; il présente les motifs organisés comme une préparation à la notion d’algorithme.",
+r:[["algebre","Motifs organisés : notion « Motifs, suites et pensée algébrique »",[0,1]]]},
+{t:"Les motifs préparent",s:"Le programme de l’école maternelle ne parle pas de programmation ; il présente les motifs organisés comme une préparation à la notion d’algorithme.",
+r:[["algebre","Motifs organisés : notion « Motifs, suites et pensée algébrique »",[1,2]]]},
+{t:"Coder un déplacement",s:"Le codage de déplacements, éventuellement pour programmer un robot, relève du repérage dans l’espace ; le programme du cycle 3 le présente comme un premier pas vers la pensée informatique.",
+e:[["P2","Si un robot est disponible, l’élève peut programmer son déplacement sur un tapis quadrillé",[0]]],
+r:[["reperage","Coder des déplacements : notion « Repérage et déplacements dans l’espace »",[4]]]},
+{t:"Coder un déplacement",s:"Le codage de déplacements se poursuit dans le repérage dans l’espace, avec des programmes plus longs.",
+e:[["P2","Les déplacements à programmer comprennent au maximum quinze instructions, dont quatre virages",[0]]],
+r:[["reperage","Coder des déplacements : notion « Repérage et déplacements dans l’espace »",[4]],["algebre","Suites évolutives : notion « Motifs, suites et pensée algébrique »",[2]]]},
+{t:"Pas de rubrique",s:"Le programme du CE2 ne comporte ni rubrique de pensée informatique ni rubrique de repérage dans l’espace ; les algorithmes des opérations posées y contribuent.",
+r:[["operations","Opérations posées : notion « Les quatre opérations »",[3,4]]]},
+{t:"Pensée informatique",s:"La rubrique apparaît, sans objectifs propres : codages de déplacements dans des environnements plus larges, suites évolutives, programmes de calcul et de construction, éventuellement avec un logiciel de programmation par blocs ou un tableur.",
+e:[
+  ["P3","« Trace un rectangle ABCD tel que AB = 5 cm et BC = 3 cm. Trace le cercle de centre A qui passe par le milieu du côté [AB]. »",[2]]],
+v:[
+  ["Le mode de pensée informatique est une approche universelle permettant de résoudre des problèmes complexes en exploitant des processus de calcul, qu’ils soient réalisés par des humains ou par des machines",[1,3]],
+  ["Ces premiers apprentissages qui contribuent au développement de la pensée informatique se poursuivent au cours moyen : algorithmes des opérations posées, programmes de constructions géométriques, programmes de calcul, suites évolutives",[1,2]],
+  ["Au CM1, l’élève continue d’utiliser et de produire des codages de déplacements en élargissant les environnements dans lesquels ces déplacements ont lieu (quartier, ville, etc.). La programmation de robot est également toujours envisagée lorsque l’école en est équipée",[0]],
+  ["Ces programmes peuvent aussi être codés avec un logiciel de programmation par bloc comme Scratch ou sur une feuille d’un tableur en faisant apparaître les différentes étapes, de manière à vérifier les résultats obtenus",[1]]],
+r:[["algebre","Programmes de calcul, suites : notion « Motifs, suites et pensée algébrique »",[3,6]],["reperage","Suites d’instructions de déplacement : notion « Repérage et déplacements dans l’espace »",[3,4]]]},
+{t:"Des programmes plus complexes",s:"Les activités du CM1 se poursuivent en se complexifiant : plus d’instructions, programmes de calcul plus longs, production de programmes de construction dans des cas simples.",
+v:[
+  ["Les activités menées au CM1 qui contribuent au développement de la pensée informatique se poursuivent au CM2 en se complexifiant",[0,1,2]],
+  ["L’élève continue d’utiliser et de produire des codages de déplacements en élargissant les environnements dans lesquels ces déplacements ont lieu (quartier, ville, etc.) et en augmentant le nombre d’instructions des programmes utilisés ou produits",[0]],
+  ["La réalisation de figures géométriques s’appuyant sur des programmes de construction contribue également au développement de la pensée informatique. Au CM2, l’élève apprend à produire des programmes de construction dans des cas simples",[2]]],
+r:[["figures","Élaborer un programme de construction : notion « Figures planes, constructions et symétrie »",[7]],["algebre","Programmes de calcul, suites : notion « Motifs, suites et pensée algébrique »",[3,6]]]},
+{t:"Instructions et séquences",s:"L’élève s’initie aux notions d’instruction, de séquence d’instructions, d’entrée, de sortie et de répétition, avec ou sans machine.",
+o:[
+  ["Identifier une instruction ou une séquence d’instructions",[3]],
+  ["Produire et exécuter une séquence d’instructions",[3]],
+  ["Répéter à la main une séquence d’instructions pour accomplir une tâche imposée",[3]],
+  ["Programmer la construction d’un chemin simple",[0,3]]],
+v:[
+  ["En plus de la consolidation des raisonnements précédents, le programme de 6e permet l’initiation progressive à la compréhension de notions plus spécifiques de l’informatique : instructions, séquences d’instructions, entrées, sorties, répétitions",[3]],
+  ["Les activités proposées peuvent être réalisées avec ou sans machine (robot ou logiciel de programmation graphique par blocs comme Scratch)",[0,3]],
+  ["L’utilisation d’un tableur peut également être envisagée pour l’étude des suites évolutives de nombres",[1]]]}
+]});
+
 /* Notion : Proportionnalité */
 NOTIONS.push({id:"proportionnalite",nom:"Proportionnalité",dom:"pr",
 fil:"La proportionnalité devient un domaine du programme au cycle 3. Elle est préparée au cycle 2 par les problèmes multiplicatifs et, au CE2, par la comparaison multiplicative (« fois plus », « fois moins »). Au cours moyen, elle est introduite explicitement dans le cadre des grandeurs : les élèves identifient des situations de proportionnalité et raisonnent par linéarité, en langage naturel, sans tableau. En 6e, la définition est formalisée, le retour à l’unité et les représentations (tableau, flèches, notations) apparaissent, ainsi que les pourcentages et les échelles.",
@@ -1795,6 +2393,79 @@ v:[
   ["Dans cette optique de compréhension du sens de la proportionnalité, notion essentielle dans la vie quotidienne et dans de nombreuses autres disciplines, la technique du « produit en croix » n’est pas enseignée",[4]],
   ["En classe de 6e, la fraction opère également sur un nombre, notamment quand elle est exprimée sous forme de pourcentage",[6]]],
 r:[["decimaux","Définition d’un pourcentage, écritures d’un décimal : notion « Nombres décimaux »",[3]],["fractions","Fraction opérateur : notion « Fractions »",[5]]]}
+]});
+
+/* Notion : Repérage et déplacements dans l’espace */
+NOTIONS.push({id:"reperage",nom:"Repérage et déplacements dans l’espace",dom:"eg",
+fil:"Le programme de mathématiques de l’école maternelle ne comporte pas de rubrique sur le repérage dans l’espace. Au CP, les élèves décrivent des positions et des déplacements dans la classe, utilisent un plan de la classe et codent des déplacements, éventuellement pour un robot ; au CE1, le travail s’étend à des espaces familiers (école, quartier) et aux assemblages de cubes et de pavés. Le CE2 n’a pas de rubrique de repérage dans l’espace. Au cours moyen, les élèves décrivent et produisent des suites d’instructions de déplacement et résolvent des problèmes sur des assemblages de cubes ; en 6e, ce travail se prolonge dans la vision dans l’espace et la programmation.",
+bascules:[[3,"Positions et déplacements dans la classe ; plan de la classe ; coder un déplacement"],[4,"Espaces familiers : école, quartier ; assemblages de cubes et de pavés"],[6,"Suites d’instructions précises ; problèmes sur des assemblages de cubes"],[8,"Plus de rubrique : vision dans l’espace et programmation"]],
+f:[
+ ["Vocabulaire des positions relatives","000220000"],
+ ["Situer, localiser ; plans et représentations d’un espace","000220000"],
+ ["Assemblages de cubes et de pavés","000220220"],
+ ["Se déplacer, décrire des déplacements","000220220"],
+ ["Coder et décoder des déplacements","000220220"]],
+L:[
+{t:"Pas de rubrique",s:"Le programme de mathématiques de l’école maternelle ne comporte pas de rubrique sur le repérage dans l’espace.",
+r:[["solides","Assemblages de solides : notion « Solides et vision dans l’espace »",[2]]]},
+{t:"Pas de rubrique",s:"Le programme de mathématiques de l’école maternelle ne comporte pas de rubrique sur le repérage dans l’espace.",
+r:[["solides","Assemblages de solides : notion « Solides et vision dans l’espace »",[2]]]},
+{t:"Pas de rubrique",s:"Le programme de mathématiques de l’école maternelle ne comporte pas de rubrique sur le repérage dans l’espace.",
+r:[["solides","Assemblages de solides : notion « Solides et vision dans l’espace »",[2]]]},
+{t:"L’espace de la classe",s:"Les élèves décrivent des positions et des déplacements dans l’espace de la classe, utilisent un plan de la classe et relient un déplacement à des instructions.",
+o:[
+  ["Connaitre et utiliser le vocabulaire lié aux positions relatives",[0]],
+  ["Situer des personnes ou des objets les uns par rapport aux autres ou par rapport à d’autres repères dans la classe",[1]],
+  ["Construire et utiliser des représentations de la classe pour localiser, mémoriser et communiquer un emplacement",[1]],
+  ["Construire et reproduire des assemblages de solides à partir d’un modèle en trois dimensions ou de représentations planes",[2]],
+  ["Se déplacer et décrire des déplacements dans la classe en s’orientant et en utilisant des repères",[3]],
+  ["Construire et utiliser un plan de la classe pour communiquer un déplacement",[1,3]],
+  ["Utiliser et produire une suite d’instructions qui codent un déplacement en utilisant un vocabulaire spatial précis",[4]]],
+e:[
+  ["P2","L’élève sait retrouver un objet ou un élève dont la position dans la classe a été décrite oralement",[0,1]],
+  ["P2","L’élève sait repérer la position de ses camarades sur un plan de la classe",[1]],
+  ["P2","Face à trois photographies avec les mêmes personnages et les mêmes objets, l’élève sait déterminer celle qui correspond à une maquette placée devant lui",[1]],
+  ["P2","L’élève construit des assemblages de cubes et de pavés à partir d’un modèle physique en trois dimensions ou d’une photographie",[2]],
+  ["P2","L’élève comprend et utilise les instructions suivantes : avancer, reculer, tourner à droite, tourner à gauche, monter, descendre",[3,4]],
+  ["P2","L’élève sait coder un déplacement qu’un autre élève doit ensuite effectuer, par exemple : « avancer de deux pas, tourner à droite, reculer de trois pas »",[4]],
+  ["P2","Si un robot est disponible, l’élève peut programmer son déplacement sur un tapis quadrillé",[4]],
+  ["P2","Les déplacements à programmer comprennent au maximum dix instructions, dont deux virages",[4]]],
+v:[
+  ["Les élèves consolident les compétences développées au cycle 1 pour décrire des positions et des déplacements en utilisant différents types de repères, en se limitant à l’espace de la classe",[0,3]],
+  ["Les élèves apprennent aussi à faire le lien entre un déplacement et des instructions correspondant à ce déplacement, que ces instructions soient données oralement ou par écrit",[4]]],
+r:[["solides","Solides : notion « Solides et vision dans l’espace »",[2]]]},
+{t:"Espaces familiers",s:"Le lexique s’enrichit ; les élèves relient des espaces familiers (école, quartier) à leurs représentations (maquettes, plans, photographies) et codent des déplacements plus longs.",
+o:[
+  ["Connaitre et utiliser le vocabulaire lié aux positions relatives",[0]],
+  ["Situer des personnes ou des objets les uns par rapport aux autres ou par rapport à d’autres repères dans un espace familier",[1]],
+  ["Construire et utiliser des représentations d’un espace familier pour localiser, mémoriser ou communiquer un emplacement",[1]],
+  ["Construire des assemblages de cubes et de pavés",[2]],
+  ["Comprendre, utiliser et produire une suite d’instructions qui codent un déplacement en utilisant un vocabulaire spatial précis",[3,4]]],
+e:[
+  ["P2","L’élève produit un plan de l’école sur lequel il positionne sa classe, la cantine, les toilettes, le bureau du directeur ou de la directrice, etc.",[1]],
+  ["P2","L’élève construit des assemblages de cubes et de pavés à partir d’un modèle physique en trois dimensions ou d’une représentation plane (une photographie ou une représentation en perspective cavalière)",[2]],
+  ["P2","L’élève sait représenter sur un plan de la ville, du quartier ou de l’école un itinéraire qu’il a effectué",[1,3]],
+  ["P2","L’élève sait coder un déplacement qu’un autre élève doit tracer ensuite sur un plan",[4]],
+  ["P2","Les déplacements à programmer comprennent au maximum quinze instructions, dont quatre virages",[4]]],
+v:[
+  ["Au CE1, les élèves étendent leurs apprentissages en enrichissant le lexique acquis à la maternelle et au CP. Ils apprennent à établir des relations entre des espaces familiers et des représentations de ces espaces (maquettes, plans, photographies)",[0,1]],
+  ["Les élèves comprennent, utilisent et produisent des instructions correspondant à des déplacements",[4]]]},
+{t:"Pas de rubrique au CE2",s:"Le programme du CE2 ne comporte pas de rubrique de repérage dans l’espace ; les solides et leurs représentations en perspective y sont travaillés.",
+r:[["solides","Solides et représentations en perspective : notion « Solides et vision dans l’espace »",[0,4]]]},
+{t:"Instructions et assemblages",s:"Les élèves décrivent et produisent des suites d’instructions de déplacement avec un vocabulaire précis et résolvent des problèmes sur des assemblages de cubes.",
+o:[
+  ["Connaître et utiliser le vocabulaire lié aux déplacements",[3]],
+  ["Comprendre, utiliser et produire une suite d’instructions qui décrivent un déplacement en utilisant un vocabulaire spatial précis",[3,4]],
+  ["Résoudre des problèmes portant sur des assemblages de cubes",[2]]],
+r:[["programmation","Programmer des déplacements : notion « Programmation »",[0]]]},
+{t:"Instructions et assemblages",s:"Le travail du CM1 se poursuit : déplacements décrits par des suites d’instructions et problèmes sur des assemblages de cubes.",
+o:[
+  ["Connaître et utiliser le vocabulaire lié aux déplacements",[3]],
+  ["Comprendre, utiliser et produire une suite d’instructions qui décrivent un déplacement en utilisant un vocabulaire spatial précis",[3,4]],
+  ["Résoudre des problèmes portant sur des assemblages de cubes",[2]]],
+r:[["programmation","Programmer des déplacements : notion « Programmation »",[0]]]},
+{t:"Vision dans l’espace",s:"Le programme de 6e n’a plus de rubrique de repérage dans l’espace : les assemblages de cubes relèvent de la vision dans l’espace, et les déplacements codés de la programmation.",
+r:[["solides","Assemblages de cubes : notion « Solides et vision dans l’espace »",[5]],["programmation","Programmer la construction d’un chemin : notion « Programmation »",[0,3]]]}
 ]});
 
 /* Notion : Résolution de problèmes */
@@ -1953,6 +2624,231 @@ v:[
   ["Les différents sens de la division (division partition pour calculer la valeur d’une part et division quotition pour calculer le nombre de parts égales) sont mobilisés dans le cadre de la résolution de problèmes",[3]]]}
 ]});
 
+/* Notion : Solides et vision dans l’espace */
+NOTIONS.push({id:"solides",nom:"Solides et vision dans l’espace",dom:"eg",
+fil:"À l’école maternelle, les élèves reconnaissent, trient et classent des solides en les manipulant, reproduisent des assemblages et commencent à décrire cube, pavé, pyramide ou cylindre, sans représentation en perspective. Au cycle 2, ils nomment et décrivent les solides usuels avec les mots face, arête et sommet, les construisent, puis utilisent un patron du cube au CE2 et rencontrent des représentations en perspective. Au cours moyen, le prisme droit et les patrons du pavé s’ajoutent. En 6e, la connaissance des solides est entretenue par des automatismes et la vision dans l’espace se consolide avec les assemblages de cubes.",
+bascules:[[1,"Solides nommés par l’enseignant : cube, boule, pyramide, cylindre"],[3,"Le mot « face » ; construire des cubes et des pavés"],[4,"Arêtes et sommets ; premières représentations planes"],[5,"Patron du cube ; représentations en perspective"],[6,"Le prisme droit"],[8,"Vision dans l’espace : assemblages de cubes"]],
+f:[
+ ["Reconnaître, trier, classer, nommer des solides","222222223"],
+ ["Décrire des solides : faces, arêtes, sommets","002222221"],
+ ["Construire et reproduire des solides et des assemblages","222222200"],
+ ["Patrons","000002220"],
+ ["Empreintes, représentations planes, perspective","010011112"],
+ ["Vision dans l’espace : assemblages de cubes","000000002"]],
+L:[
+{t:"Reconnaître par la forme",s:"Les élèves reconnaissent, trient et classent des objets selon leur forme, les encastrent et reproduisent de petits assemblages de solides.",
+o:[
+  ["Reconnaitre, trier et classer des objets selon leur forme",[0]],
+  ["Percevoir l’invariance de la forme d’un objet par rapport aux déplacements qu’il peut subir",[0]],
+  ["Reproduire des assemblages de solides ou de formes planes",[2]]],
+e:[
+  ["P1","Reconnaitre visuellement et tactilement des objets de même forme qu’un objet donné",[0]],
+  ["P1","Encastrer des objets",[0]],
+  ["P1","À partir d’un modèle, reproduire un assemblage à l’échelle d’au plus quatre éléments (puzzle, pavage, assemblage de solides)",[2]]],
+v:[
+  ["Les représentations en perspective de solides ne sont pas abordées ou utilisées en maternelle",[4]],
+  ["Les manipulations peuvent mettre en jeu des solides et des formes planes dont la connaissance n’est pas un objectif d’apprentissage",[0]]],
+r:[["figures","Formes planes : notion « Figures planes, constructions et symétrie »",[0]]]},
+{t:"Cube, boule, pyramide, cylindre",s:"Les élèves reconnaissent et classent des solides (cube, boule, pyramide à base carrée, cylindre), les manipulent pour les encastrer et produisent des empreintes.",
+o:[
+  ["Reconnaitre et classer des solides (cube, boule, pyramide à base carrée, cylindre) et des formes géométriques planes (triangle, carré, disque)",[0]],
+  ["Reproduire des assemblages de solides ou de formes planes (au maximum cinq)",[2]]],
+e:[
+  ["P1","Reconnaitre visuellement et tactilement un solide correspondant à un solide donné",[0]],
+  ["P1","Manipuler (tourner, retourner) des solides pour les encastrer",[0]],
+  ["P1","Reproduire un modèle (puzzle, pavage, assemblage de solides) comportant jusqu’à cinq éléments",[2]],
+  ["P1","Produire différentes empreintes d’un objet ou d’un solide et, inversement, trouver un objet ou un solide associé à une empreinte donnée",[4]]],
+v:[
+  ["Le travail sur les empreintes a pour objectifs d’identifier les faces planes des solides et de faire comprendre aux élèves qu’une même empreinte peut correspondre à plusieurs solides",[4]],
+  ["Les empreintes de sommets, d’arêtes et de faces non planes ne constituent pas un objectif d’apprentissage",[4]]],
+r:[["figures","Formes planes : notion « Figures planes, constructions et symétrie »",[0]]]},
+{t:"Décrire des solides",s:"Les élèves décrivent avec des mots simples quelques solides (cube, pavé, boule, pyramides, cylindre, cône) et reproduisent des assemblages jusqu’à cinq solides.",
+o:[
+  ["Décrire quelques solides simples : cube, pavé, boule, pyramides à base carrée ou triangulaire, cylindre, cône",[1]],
+  ["Reproduire des assemblages de solides (au maximum cinq) et de formes planes (au maximum huit)",[2]]],
+e:[
+  ["P1","Décrire avec des mots simples les solides pour les différencier les uns des autres",[1]],
+  ["P1","Par exemple, l’élève est capable de préciser oralement la nature et le nombre de faces nécessaires à la réalisation d’un cube, d’une pyramide",[1]],
+  ["P1","Reproduire un modèle (puzzle, pavage, assemblage de solides) non nécessairement à l’échelle",[2]]],
+v:[
+  ["En début d’apprentissage, si les élèves peuvent recourir à un vocabulaire du quotidien, par exemple dire « rond » au lieu de « disque », il importe que l’enseignant s’exprime à l’aide du lexique mathématique adapté",[0,1]]],
+r:[["figures","Formes planes : notion « Figures planes, constructions et symétrie »",[0]]]},
+{t:"Le mot « face »",s:"Les élèves reconnaissent les solides usuels, nomment cube, pavé et boule, décrivent un cube ou un pavé par ses faces et en construisent ; le classement se fait sur des critères visuels.",
+o:[
+  ["Reconnaitre les solides usuels suivants : cube, boule, cône, cylindre, pavé",[0]],
+  ["Nommer un cube, un pavé et une boule",[0]],
+  ["Décrire un cube ou un pavé en utilisant le terme « face ». Connaitre le nombre et la nature des faces d’un cube et d’un pavé",[1]],
+  ["Construire des cubes et des pavés",[2]]],
+e:[
+  ["P2","L’élève sait repérer des solides simples dans son environnement. Par exemple, il sait dire qu’une boite à chaussures a la forme d’un pavé, qu’une boite de conserve a la forme d’un cylindre, et qu’une balle de tennis a la forme d’une boule",[0]],
+  ["P2","Un cube ou un pavé lui étant donné, l’élève sait le nommer et le décrire en parlant de ses faces : nombre de faces et nature des faces (carré ou rectangle)",[1]],
+  ["P2","À partir d’un modèle, l’élève assemble les différentes faces d’un cube ou d’un pavé pour le reproduire",[2]]],
+v:[
+  ["Au CP, où le classement se fait sur des critères visuels, le cube n’est pas considéré comme un pavé",[0]],
+  ["Dans ce programme, le terme de « pavé » est utilisé pour désigner le parallélépipède rectangle. En classe, les termes de « pavé droit » ou de « pavé » peuvent être utilisés indifféremment",[0]]],
+r:[["reperage","Assemblages de solides : notion « Repérage et déplacements dans l’espace »",[2]]]},
+{t:"Faces, arêtes, sommets",s:"La pyramide et le cône s’ajoutent ; les élèves décrivent les solides avec les mots face, sommet et arête et associent des solides à leurs premières représentations planes.",
+o:[
+  ["Reconnaitre les solides usuels suivants : cube, boule, cône, pyramide, cylindre, pavé",[0]],
+  ["Nommer un cube, une boule, un pavé, un cône ou une pyramide",[0]],
+  ["Décrire un cube, un pavé ou une pyramide en utilisant les termes « face », « sommet » et « arête »",[1]],
+  ["Connaitre le nombre et la nature des faces d’un cube ou d’un pavé",[1]],
+  ["Construire un cube, un pavé droit ou une pyramide",[2]]],
+e:[
+  ["P2","Un pavé, un cube ou une pyramide à base carrée lui étant donné, l’élève sait le nommer, décrire ses faces (carrés, rectangles, triangles) et donner le nombre de ses arêtes et de ses sommets",[1]],
+  ["P2","L’élève sait dénombrer les faces, les arêtes et les sommets d’un polyèdre qui lui est présenté",[1]],
+  ["P2","À partir d’un modèle, l’élève reproduit un polyèdre en assemblant ses faces ou ses arêtes et ses sommets",[2]]],
+v:[
+  ["Les représentations planes de solides (sur papier) par les élèves eux-mêmes ne sont pas un objet d’apprentissage, cependant l’association de solides manipulés et de premières représentations planes de ces solides (photographies ou représentations en perspective cavalière) est proposée aux élèves",[4]],
+  ["La connaissance des solides se développe à travers des activités de fabrication, de description et de tri d’objets",[0,2]]],
+r:[["reperage","Assemblages de cubes et de pavés : notion « Repérage et déplacements dans l’espace »",[2]]]},
+{t:"Patron du cube ; perspective",s:"Les élèves justifient la nature d’un solide par ses faces, construisent un cube à partir d’un patron et identifient un solide connu sur une représentation en perspective.",
+o:[
+  ["Nommer un cube, une boule, un pavé, un cône, une pyramide ou un cylindre",[0]],
+  ["Décrire un cube, un pavé ou une pyramide en utilisant les termes « face », « sommet » et « arête »",[1]],
+  ["Connaitre le nombre et la nature des faces d’un cube ou d’un pavé",[1]],
+  ["Connaitre la nature des faces d’une pyramide",[1]],
+  ["Construire un cube, un pavé ou une pyramide",[2]],
+  ["Construire un cube à partir d’un patron",[2,3]]],
+e:[
+  ["P2","L’élève sait que les faces d’une pyramide sont des triangles ayant un sommet commun, à l’exception éventuelle d’une face, appelée la base de la pyramide, qui est un polygone ayant trois côtés ou plus",[1]],
+  ["P2","L’élève sait construire un cube, un pavé ou une pyramide à partir de tiges à assembler",[2]],
+  ["P2","L’élève sait dire si un assemblage de polygones est ou non un patron d’un cube en argumentant sur le nombre de faces, la nature des faces et la position des faces les unes par rapport aux autres",[3]]],
+v:[
+  ["Les élèves doivent pouvoir justifier la nature géométrique d’un solide en ayant recours aux propriétés géométriques de ses faces",[1]],
+  ["S’ils ne construisent pas eux-mêmes de telles représentations, ils savent néanmoins identifier un solide connu à partir d’une représentation en perspective",[4]],
+  ["La question est toujours posée à partir d’assemblages de polygones manipulables permettant, dans un second temps, de vérifier la réponse par des pliages effectifs",[3]]]},
+{t:"Le prisme droit",s:"Le prisme droit s’ajoute à la liste des solides connus ; les élèves décrivent les solides par leurs propriétés, reconnaissent et construisent un patron du cube.",
+o:[
+  ["Nommer un cube, une boule, un pavé, un cône, une pyramide, un cylindre et un prisme droit",[0]],
+  ["Décrire un cube, un pavé, une pyramide et un prisme droit en faisant référence à des propriétés et en utilisant le vocabulaire approprié",[1]],
+  ["Connaître le nombre et la nature des faces d’un cube ou d’un pavé",[1]],
+  ["Connaître la nature des faces d’une pyramide",[1]],
+  ["Connaître la nature des faces d’un prisme droit",[1]],
+  ["Construire un cube, un pavé, une pyramide ou un prisme droit",[2]],
+  ["Reconnaître un patron d’un cube",[3]],
+  ["Construire un patron d’un cube",[3]]],
+v:[
+  ["Au CM1, la liste des solides connus des élèves s’enrichit avec l’introduction du prisme droit",[0]],
+  ["Les élèves travaillent avec des solides en trois dimensions, mais aussi avec leurs représentations en perspective",[4]]]},
+{t:"Patron du pavé",s:"Les connaissances se consolident par des constructions, des descriptions et des classements ; le patron du pavé s’ajoute.",
+o:[
+  ["Nommer un cube, une boule, un pavé, un cône, une pyramide, un cylindre ou un prisme droit",[0]],
+  ["Décrire un cube, un pavé, une pyramide ou un prisme droit en faisant référence à des propriétés et en utilisant le vocabulaire approprié",[1]],
+  ["Reconnaître un patron d’un cube",[3]],
+  ["Construire un patron d’un cube",[3]],
+  ["Reconnaître un patron d’un pavé",[3]]],
+v:[
+  ["Au CM2, les élèves travaillent avec des solides en trois dimensions, mais aussi avec des représentations en perspective",[4]],
+  ["Les élèves doivent pouvoir justifier la nature géométrique d’un polyèdre en ayant recours aux propriétés géométriques de ses faces",[1]]],
+r:[["reperage","Problèmes sur des assemblages de cubes : notion « Repérage et déplacements dans l’espace »",[2]]]},
+{t:"Vision dans l’espace",s:"La connaissance des solides est entretenue sous forme d’automatismes ; la vision dans l’espace se consolide avec des assemblages de cubes, entre objet et représentations.",
+o:[["Voir dans l’espace des assemblages de cubes",[4,5]]],
+a:[["L’élève identifie dans un ensemble de solides lesquels sont des pyramides, des boules, des cubes, des cylindres, des pavés, des cônes ou des prismes droits",[0]]],
+v:[
+  ["En classe de 6e, la connaissance des solides étudiés au cours moyen est entretenue sous la forme d’automatismes",[0,1]],
+  ["En prolongement des apprentissages déjà installés, la vision dans l’espace est consolidée à travers des activités de différentes natures portant sur des assemblages de cubes : passage, dans les deux sens, entre l’objet à trois dimensions et ses diverses représentations à deux dimensions, dénombrements",[4,5]]],
+r:[["aires","Volumes et assemblages de cubes : notion « Aires et volumes »",[4]]]}
+]});
+
+/* Notion : Temps et durées */
+NOTIONS.push({id:"temps",nom:"Temps et durées",dom:"gm",
+fil:"Le programme de l’école maternelle ne comporte pas d’objectif de mathématiques sur le temps. Au CP, les élèves lisent des heures entières sur une horloge à aiguilles ; au CE1 s’ajoutent la demi-heure, les quarts d’heure, les heures de l’après-midi et les premières durées en heures et minutes ; au CE2, l’heure se lit à la minute et les problèmes de durées entrent au programme. Au cours moyen, le travail se poursuit avec les secondes au CM2 ; en 6e, les relations entre unités de durée deviennent des automatismes et les élèves convertissent des durées.",
+bascules:[[3,"Lire des heures entières sur une horloge à aiguilles"],[4,"Demi-heure, quarts d’heure, heures de l’après-midi ; premières durées"],[5,"L’heure à la minute ; problèmes de durées"],[7,"Les secondes : le système sexagésimal s’étend"],[8,"Relations entre unités de durée automatisées ; conversions"]],
+f:[
+ ["Lire l’heure, positionner les aiguilles","000222223"],
+ ["Moments de la journée, heures du matin et de l’après-midi","000220000"],
+ ["Unités de durée et relations entre elles","000021123"],
+ ["Comparer, mesurer, calculer des durées","000022222"],
+ ["Problèmes impliquant des durées","000012222"]],
+L:[
+{t:"Pas d’objectif de mathématiques",s:"Le programme de mathématiques de l’école maternelle ne comporte pas d’objectif sur le temps."},
+{t:"Pas d’objectif de mathématiques",s:"Le programme de mathématiques de l’école maternelle ne comporte pas d’objectif sur le temps."},
+{t:"Pas d’objectif de mathématiques",s:"Le programme de mathématiques de l’école maternelle ne comporte pas d’objectif sur le temps."},
+{t:"Les heures entières",s:"Le repérage dans le temps se limite aux heures entières, lues sur une horloge à aiguilles et associées aux moments de la journée.",
+o:[
+  ["Lire sur une horloge à aiguilles une heure donnée en heures entières",[0]],
+  ["Positionner les aiguilles d’une horloge correspondant à une heure donnée (uniquement des heures entières inférieures ou égales à douze)",[0]],
+  ["Associer une heure à un moment de la journée",[1]]],
+e:[
+  ["P2","L’élève sait lire des heures entières (par exemple trois heures, neuf heures, mais aussi midi) montrées sur un cadran à aiguilles",[0]],
+  ["P2","L’élève sait positionner les aiguilles d’un cadran correspondant à une heure donnée du matin ou de l’après-midi",[0,1]],
+  ["P2","L’élève sait associer des actions familières (se lever, aller à l’école, déjeuner, etc.) à des heures affichées sur des horloges",[1]]],
+v:[
+  ["Le travail sur le repérage dans le temps est mené en lien avec l’enseignement « Questionner le monde »",[0,1]],
+  ["Au CP, le travail mené sur le repérage dans le temps se limite aux heures entières",[0]]]},
+{t:"Demi-heure et quarts d’heure",s:"Les heures entières supérieures à douze, la demi-heure et les quarts d’heure s’ajoutent, en lien avec les fractions ; les premières durées s’expriment en heures et en minutes.",
+o:[
+  ["Lire l’heure sur une horloge à aiguilles (lorsque l’heure est donnée en heures entières, en heures et demi-heure ou en heures et quarts d’heure)",[0]],
+  ["Positionner les aiguilles d’une horloge correspondant à une heure donnée en heures entières, en heures et demi-heure ou en heures et quart d’heure",[0]],
+  ["Connaitre, utiliser et distinguer les heures du matin et celles de l’après-midi",[1]],
+  ["Connaitre les unités de mesure de durée, heure et minute, et les symboles associés (h et min)",[2]],
+  ["Comparer et mesurer des durées écoulées entre deux instants affichés sur une horloge (pour des intervalles de temps situés dans une même journée, avec des heures données en heures entières, en heures et demi-heure ou en heures et quarts d’heure)",[3]]],
+e:[
+  ["P2","L’élève comprend et utilise les expressions « trois heures du matin », « trois heures de l’après-midi »",[1]],
+  ["P2","L’élève sait positionner les aiguilles d’une horloge correspondant à une heure exprimée en heures entières inférieures à vingt-quatre, en heures et demi-heure et en heures et quarts d’heure",[0]],
+  ["P2","« J’ai mis cinq minutes pour réaliser cet exercice » ; « Je suis resté deux heures à la piscine » ; « Nous sommes restés quatre heures au musée »",[2]],
+  ["P2","L’élève connait les relations : 1 heure = 60 minutes ; 1 demi-heure = 30 minutes ; 1 quart d’heure = 15 minutes",[2]],
+  ["P2","L’élève sait que deux quarts d’heure font une demi-heure, que deux demi-heures ou quatre quarts d’heure font une heure",[2]],
+  ["P2","L’élève sait ajouter ou soustraire des durées. Il sait résoudre des problèmes comme « Mamie a passé un quart d’heure à tailler ses rosiers et une demi-heure à bêcher son potager. Combien de temps est-elle restée dans le jardin ? »",[3,4]],
+  ["P2","L’élève sait déterminer la durée qui s’écoule entre 8 h 30 min et 8 h 45 min et celle entre 15 h 45 min et 16 h 15 min",[3]],
+  ["P2","L’élève sait comparer des durées comme 2 heures et 130 minutes",[2,3]]],
+v:[
+  ["Au CE1, en mathématiques, l’enseignement relatif au repérage dans le temps et aux durées s’applique aux temps courts, exprimés en heure et en minute",[0,3]],
+  ["Le travail sur les heures initié au CP s’étend au CE1 aux heures entières supérieures à douze ainsi qu’à la demi-heure et aux quarts d’heure, en lien avec l’introduction des fractions",[0,1]]],
+r:[["fractions","Moitié, demi, quart : notion « Fractions »",[0]]]},
+{t:"L’heure à la minute",s:"L’heure se lit et s’affiche à la minute ; les durées se comparent et se mesurent, et les problèmes de durées s’appuient sur un axe chronologique.",
+o:[
+  ["Lire l’heure sur une horloge à aiguilles",[0]],
+  ["Positionner les aiguilles d’une horloge correspondant à une heure donnée en heures entières ou en heures et minutes",[0]],
+  ["Comparer et mesurer des durées écoulées entre deux instants affichés sur une horloge (pour des intervalles de temps situés dans une même journée)",[3]],
+  ["Résoudre des problèmes à une ou deux étapes impliquant des durées",[4]]],
+m:[["un axe chronologiquement orienté pour positionner des instants et repérer une durée",[3,4]]],
+e:[
+  ["P2","L’élève lit l’heure sur un cadran à aiguilles ou sur un affichage digital (huit heures et demie, neuf heures, dix heures trente-cinq, sept heures moins le quart, sept heures quinze, quatre heures moins vingt, quinze heures quarante-deux, midi, etc.)",[0]],
+  ["P2","L’élève positionne les aiguilles des heures et des minutes de cinq heures et quart, deux heures et demie, treize heures vingt, quatre heures moins le quart ou six heures dix-huit minutes",[0]],
+  ["P2","L’élève sait déterminer le nombre de minutes qu’il y a dans deux heures et vingt minutes",[2]],
+  ["P2","L’élève sait utiliser un axe chronologiquement orienté pour positionner des instants et repérer une durée, notamment dans le cadre de la résolution de problèmes",[3,4]],
+  ["P2","Lucie est partie de chez elle à 8 h 30. Elle est rentrée à 12 h 30. Combien de temps est-elle sortie ?",[4]],
+  ["P2","Le train est parti à 7 h 10. Il a mis 1 heure et 30 minutes pour arriver à la première gare et il est arrivé à la deuxième gare 40 minutes plus tard",[4]]],
+v:[
+  ["Au cycle 2, en mathématiques, l’enseignement relatif au repérage dans le temps et aux durées s’applique aux temps courts, exprimés en heure et en minute",[0,3]]]},
+{t:"Heures et minutes",s:"Le travail du cycle 2 se poursuit et vise une parfaite compréhension des heures, des minutes et de leurs relations, avec des problèmes réguliers.",
+o:[
+  ["Lire l’heure sur une horloge à aiguilles",[0]],
+  ["Positionner les aiguilles d’une horloge correspondant à une heure donnée en heure et minute",[0]],
+  ["Comparer et mesurer des durées écoulées entre deux instants affichés sur une horloge (instants et durées sont exprimés en heure et minute)",[3]],
+  ["Résoudre des problèmes à une ou deux étapes impliquant des durées",[4]]],
+v:[
+  ["Le travail sur le repérage dans le temps et sur les durées s’appuie sur ce qui a été mené au cycle 2 et vise une parfaite compréhension des unités que sont les heures et les minutes et des relations qui les lient",[2]],
+  ["Des problèmes en une ou plusieurs étapes, utilisant des ressources variées, sont proposés régulièrement pour renforcer l’aptitude à effectuer des calculs avec les unités « heure » et « minute »",[3,4]]]},
+{t:"Les secondes",s:"Les secondes s’ajoutent ; le système sexagésimal des unités de durée est mieux compris et les problèmes peuvent compter plusieurs étapes.",
+o:[
+  ["Lire l’heure sur une horloge à aiguilles",[0]],
+  ["Positionner les aiguilles d’une horloge correspondant à une heure donnée en heure, minute et seconde",[0,2]],
+  ["Comparer et mesurer des durées écoulées entre deux instants affichés sur une horloge (instants et durées sont exprimés en heure, minute et seconde)",[2,3]],
+  ["Résoudre des problèmes à une ou plusieurs étapes impliquant des durées",[4]]],
+v:[
+  ["Au CM2, la compréhension du système sexagésimal (base soixante) utilisé pour les unités de durée s’étend avec l’introduction des secondes",[2]],
+  ["Les unités de durée sont régulièrement utilisées dans divers cadres (EPS, travail sur la fluence en lecture ou en calcul, sciences, etc.)",[2,3]]]},
+{t:"Convertir des durées",s:"La lecture de l’heure et les relations entre unités de durée deviennent des automatismes ; les élèves calculent sur des horaires et des durées et convertissent des durées.",
+o:[
+  ["Effectuer des calculs sur des horaires et des durées",[3]],
+  ["Résoudre des problèmes impliquant des horaires et des durées",[4]],
+  ["Convertir des durées",[2]]],
+a:[
+  ["L’élève lit l’heure sur un cadran à aiguilles ou sur un affichage digital (heures, minutes et secondes)",[0]],
+  ["L’élève place les aiguilles pour qu’une horloge indique une heure donnée",[0]],
+  ["L’élève connaît les unités de mesure de durées jour, heure, minute et seconde et les relations qui les lient",[2]],
+  ["L’élève sait combien de jours il y a dans une année (bissextile ou non), combien d’années il y a dans un siècle, et dans un millénaire",[2]],
+  ["L’élève sait qu’une demi-heure c’est 30 minutes, qu’un quart d’heure c’est 15 minutes, que trois quarts d’heure c’est 45 minutes",[2]]],
+p:[
+  ["L’élève découvre l’histoire et le fonctionnement de différents types de calendriers : solaires, lunaires ou luni-solaires",[2]],
+  ["Selon ses intérêts et ses besoins, l’élève peut également s’interroger sur les moyens de partager le temps, découvrir les clepsydres (horloges à eau) ou d’autres instruments historiques et interculturels (grecs, arabes, chinois)",[0]]],
+v:[
+  ["Concernant les durées, les élèves résolvent des problèmes mobilisant des conversions entre le système décimal et le système sexagésimal, consolidant leurs compétences en gestion des unités de temps",[2,4]]]}
+]});
+
 const ICONS={"percent": "<line x1=\"19\" x2=\"5\" y1=\"5\" y2=\"19\" /> <circle cx=\"6.5\" cy=\"6.5\" r=\"2.5\" /> <circle cx=\"17.5\" cy=\"17.5\" r=\"2.5\" />", "dices": "<rect width=\"12\" height=\"12\" x=\"2\" y=\"10\" rx=\"2\" ry=\"2\" /> <path d=\"m17.92 14 3.5-3.5a2.24 2.24 0 0 0 0-3l-5-4.92a2.24 2.24 0 0 0-3 0L10 6\" /> <path d=\"M6 18h.01\" /> <path d=\"M10 14h.01\" /> <path d=\"M15 6h.01\" /> <path d=\"M18 9h.01\" />", "chart-column": "<path d=\"M3 3v16a2 2 0 0 0 2 2h16\" /> <path d=\"M18 17V9\" /> <path d=\"M13 17V5\" /> <path d=\"M8 17v-3\" />", "book-open": "<path d=\"M12 5v16\" /> <path d=\"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z\" />", "calculator": "<rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\" /> <line x1=\"8\" x2=\"16\" y1=\"6\" y2=\"6\" /> <line x1=\"16\" x2=\"16\" y1=\"14\" y2=\"18\" /> <path d=\"M16 10h.01\" /> <path d=\"M12 10h.01\" /> <path d=\"M8 10h.01\" /> <path d=\"M12 14h.01\" /> <path d=\"M8 14h.01\" /> <path d=\"M12 18h.01\" /> <path d=\"M8 18h.01\" />", "puzzle": "<path d=\"M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z\" />", "ruler": "<path d=\"M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z\" /> <path d=\"m14.5 12.5 2-2\" /> <path d=\"m11.5 9.5 2-2\" /> <path d=\"m8.5 6.5 2-2\" /> <path d=\"m17.5 15.5 2-2\" />", "shapes": "<path d=\"M8.3 10a.7.7 0 0 1-.626-1.079L11.4 3a.7.7 0 0 1 1.198-.043L16.3 8.9a.7.7 0 0 1-.572 1.1Z\" /> <rect x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"1\" /> <circle cx=\"17.5\" cy=\"17.5\" r=\"3.5\" />", "variable": "<path d=\"M8 21s-4-3-4-9 4-9 4-9\" /> <path d=\"M16 3s4 3 4 9-4 9-4 9\" /> <line x1=\"15\" x2=\"9\" y1=\"9\" y2=\"15\" /> <line x1=\"9\" x2=\"15\" y1=\"9\" y2=\"15\" />", "code-xml": "<path d=\"m18 16 4-4-4-4\" /> <path d=\"m6 8-4 4 4 4\" /> <path d=\"m14.5 4-5 16\" />", "chevron-left": "<path d=\"m15 18-6-6 6-6\" />", "chevron-right": "<path d=\"m9 18 6-6-6-6\" />", "chevron-down": "<path d=\"m6 9 6 6 6-6\" />", "route": "<path d=\"M9 5h8.5a1 1 0 0 1 0 7h-11a1 1 0 0 0 0 7H15\" /> <circle cx=\"18\" cy=\"19\" r=\"3\" /> <circle cx=\"6\" cy=\"5\" r=\"3\" />", "circle-help": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5\" /> <path d=\"M12 17h.01\" />", "house": "<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\" /> <path d=\"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\" />", "search": "<path d=\"m21 21-4.34-4.34\" /> <circle cx=\"11\" cy=\"11\" r=\"8\" />", "maximize": "<path d=\"M8 3H5a2 2 0 0 0-2 2v3\" /> <path d=\"M21 8V5a2 2 0 0 0-2-2h-3\" /> <path d=\"M3 16v3a2 2 0 0 0 2 2h3\" /> <path d=\"M16 21h3a2 2 0 0 0 2-2v-3\" />", "minimize": "<path d=\"M8 3v3a2 2 0 0 1-2 2H3\" /> <path d=\"M21 8h-3a2 2 0 0 1-2-2V3\" /> <path d=\"M3 16h3a2 2 0 0 1 2 2v3\" /> <path d=\"M16 21v-3a2 2 0 0 1 2-2h3\" />", "undo-2": "<path d=\"M9 14 4 9l5-5\" /> <path d=\"M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11\" />", "x": "<path d=\"M18 6 6 18\" /> <path d=\"m6 6 12 12\" />"};
 const ic=(n,c)=>`<svg class="ic${c?" "+c:""}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]}</svg>`;
 /* Icônes : Lucide (lucide.dev), licence ISC */
@@ -1994,7 +2890,7 @@ const hl=(t,q)=>{t=String(t);if(!q)return esc(t);const nt=norm(t),nq=norm(q);let
 function renderPicker(hits){
  $("#doms").innerHTML=DOMAINS.map(d=>`<div class="dom" style="--dc:${d.c}"><h3><span class="dic">${ic(DOMICON[d.id])}</span><span class="dq" tabindex="0" role="note" data-note="${esc(domNote(d))}">${esc(d.nom)}</span></h3><div class="chips">${
   NOTIONS.filter(n=>n.dom===d.id).map(n=>{const c=hits?(hits.has(n.id)?" hit":" dim"):"";return `<button class="chip${c}" type="button" data-n="${n.id}" aria-pressed="${n.id===st.n}">${esc(n.nom)}${hits&&hits.has(n.id)?`<small>${hits.get(n.id)}</small>`:""}</button>`}).join("")
- }${PLANNED.filter(p=>p[0]===d.id).map(p=>`<span class="chip soon${hits?" dim":""}" title="Notion à venir">${esc(p[1])}</span>`).join("")}</div></div>`).join("")+`<p class="domleg"><span class="chip">Notion disponible</span><span class="chip soon">Notion à venir</span></p>`;
+ }${PLANNED.filter(p=>p[0]===d.id).map(p=>`<span class="chip soon${hits?" dim":""}" title="Notion à venir">${esc(p[1])}</span>`).join("")}</div></div>`).join("")+(PLANNED.length?`<p class="domleg"><span class="chip">Notion disponible</span><span class="chip soon">Notion à venir</span></p>`:"");
 }
 function search(q){
  const r=$("#results");q=q.trim();
