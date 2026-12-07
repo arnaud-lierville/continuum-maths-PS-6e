@@ -24,8 +24,8 @@ const srcName=k=>{const l=SOURCES[k]||k;return "le "+l[0].toLowerCase()+l.slice(
 const norm=s=>String(s).normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
 const domOf=id=>DOMAINS.find(d=>d.id===id);
 const cycOf=i=>i<3?"Cycle 1":i<6?"Cycle 2":"Cycle 3";
-const st={view:"liste",px:null,origin:null,last:null,n:null,l:null,c:null,hl:"",from:null,full:false,show:{o:true,a:true,m:true,e:true,v:true}};
-try{const v=localStorage.getItem("cont-ps6-view");if(v==="plan")st.view="plan";const s=JSON.parse(localStorage.getItem("cont-ps6-show")||"null");if(s)Object.assign(st.show,s);st.full=localStorage.getItem("cont-ps6-full")==="1"}catch(e){}
+const st={view:"plan",px:null,origin:null,last:null,n:null,l:null,c:null,hl:"",from:null,full:false,show:{o:true,a:true,m:true,e:true,v:true}};
+try{const v=localStorage.getItem("cont-ps6-vue");if(v==="liste")st.view="liste";const s=JSON.parse(localStorage.getItem("cont-ps6-show")||"null");if(s)Object.assign(st.show,s);st.full=localStorage.getItem("cont-ps6-full")==="1"}catch(e){}
 const notion=()=>NOTIONS.find(x=>x.id===st.n);
 const codes=n=>n.f.map(([nm,c])=>({nm,v:[...c].map(Number)}));
 const introAt=v=>v.findIndex(x=>x>=2);
@@ -256,7 +256,7 @@ const NAV={push:false,pl:false,pop:false,popAt:0};
 function navState(){const h=history.state||{};return{n:st.n,l:st.l,c:st.c,view:st.view,px:st.px,origin:st.origin,q:st.n?h.q:$("#q").value,depth:h.depth||0,pl:h.pl||false,y:h.y}}
 function setHash(){
  if(NAV.pop)return;
- let h=st.n?`#${st.n}${st.l!=null?"-"+SLUG[st.l]+(st.c!=null?"-c"+st.c:""):""}`:(st.view==="plan"?"#plan":"");
+ let h=st.n?`#${st.n}${st.l!=null?"-"+SLUG[st.l]+(st.c!=null?"-c"+st.c:""):""}`:(st.view==="liste"?"#liste":"");
  const url=h||location.pathname+location.search;
  try{
   if(NAV.push){const cur=Object.assign({},history.state||{},{y:scrollY});if(!st.n||!cur.n)cur.q=$("#q").value;history.replaceState(cur,"",location.href);
@@ -356,7 +356,7 @@ document.addEventListener("keydown",ev=>{
 });
 $("#q").addEventListener("input",e=>search(e.target.value));
 
-addEventListener("hashchange",()=>{if(Date.now()-NAV.popAt<400&&location.hash===NAV.popHash)return;if(location.hash==="#sources"){openSources(0);return}if(location.hash==="#plan"){if(st.n)goHome();setView("plan");return}const a=st.n;if(fromHash()){if(a!==st.n)renderNotion();apply()}});
+addEventListener("hashchange",()=>{if(Date.now()-NAV.popAt<400&&location.hash===NAV.popHash)return;if(location.hash==="#sources"){openSources(0);return}const hv=location.hash.slice(1);if(hv==="plan"||hv==="liste"){if(st.n)goHome();setView(hv);return}const a=st.n;if(fromHash()){if(a!==st.n)renderNotion();apply()}});
 
 /* ---------- fenêtre Sources ---------- */
 function renderSources(){
@@ -411,7 +411,7 @@ const PLAN_LP="Couleurs, abréviations, tracé et correspondances sont rédigés
 const pmax=n=>Array.from({length:9},(_,i)=>Math.max(0,...n.f.map(f=>+f[1][i])));
 const plFirst=n=>{const m=pmax(n);return m.findIndex(v=>v>=2)};
 const plBadge=id=>{const L=PLAN_LINES[id],n=NOTIONS.find(x=>x.id===id);return `<i class="pbd" style="background:${L.c}">${ic(DOMICON[n.dom])}${esc(L.court)}</i>`};
-function setView(v){st.view=v;try{localStorage.setItem("cont-ps6-view",v)}catch(e){}renderView();setHash()}
+function setView(v){st.view=v;try{localStorage.setItem("cont-ps6-vue",v)}catch(e){}renderView();setHash()}
 function renderView(){
  const pl=st.view==="plan";
  $("#tabList").setAttribute("aria-selected",String(!pl));$("#tabPlan").setAttribute("aria-selected",String(pl));
@@ -484,8 +484,8 @@ function renderPLeg(){
 })();
 const STEPS=[
  {sel:"#q",t:"Chercher dans tous les programmes",x:"Tapez un mot, par exemple « dizaine » ou « bande numérique ». Les résultats s’affichent par notion et par année ; un clic ouvre directement le passage, surligné.",set:()=>{tourHome()}},
- {sel:"#doms",t:"Choisir une notion",x:"Les notions sont classées en huit domaines, ceux du programme du cycle 3, chacun avec sa couleur. Survolez un domaine pour voir ses équivalents aux cycles 1 et 2.",set:()=>{tourHome();setView("liste")}},
  {sel:"#pfig",t:"Le plan des lignes",x:"L’onglet « Plan des lignes » montre chaque notion comme une ligne de métro, de la PS à la 6e. Trait plein : objectif ; pointillés : préparé ou mobilisé. Un clic sur une ligne ouvre la notion, sur une station l’année ; les pastilles numérotées relient des notions qui se travaillent ensemble.",set:()=>{tourHome();setView("plan")}},
+ {sel:"#doms",t:"Choisir une notion",x:"Les notions sont classées en huit domaines, ceux du programme du cycle 3, chacun avec sa couleur. Survolez un domaine pour voir ses équivalents aux cycles 1 et 2.",set:()=>{tourHome();setView("liste")}},
  {sel:"#scroll",t:"Le tableau de la notion",x:"Une ligne par entrée, une colonne par année, de la PS à la 6e. Trait plein : objectif d’apprentissage. Pointillés : préparé ou mobilisé. Gros point : première année. Les traits verticaux marquent les charnières GS→CP et CE2→CM1.",set:()=>{tourNotion(null,null)}},
  {sel:".sum[data-sum='4']",t:"En bref",x:"Survolez le titre d’une année pour lire sa synthèse. Sur tablette, un premier toucher l’affiche, un second ouvre le détail.",set:()=>{tourNotion(null,null);requestAnimationFrame(()=>{const e=document.querySelector(".sum[data-sum='4']");if(e)showTip(e)})},tip:true,right:true},
  {sel:".cell[data-row='6'][data-col='4']",t:"Une case = une entrée, une année",x:"Cliquer sur une case ouvre le détail de cette entrée pour cette année-là : ici « Rang et nombres ordinaux » en CE1. Cliquer sur le nom de l’année ouvre tout le contenu de l’année.",set:()=>{tourNotion(null,null)}},
@@ -541,7 +541,7 @@ addEventListener("resize",()=>{if(T.on)placeStep()});
 addEventListener("scroll",()=>{if(T.on)placeStep()},true);
 $("#tpop").addEventListener("keydown",e=>{if(e.key!=="Tab")return;const f=[...$("#tpop").querySelectorAll("button:not(:disabled)")];const a=f.indexOf(document.activeElement);if(e.shiftKey&&a<=0){f[f.length-1].focus();e.preventDefault()}else if(!e.shiftKey&&a===f.length-1){f[0].focus();e.preventDefault()}});
 const H0=location.hash;
-if(H0==="#plan")st.view="plan";
+if(H0==="#plan")st.view="plan";if(H0==="#liste")st.view="liste";
 renderPicker(null);renderView();
 const deep=fromHash();if(deep)renderNotion();
 apply();try{const s=navState();s.depth=0;history.replaceState(s,"",location.href)}catch(e){}
