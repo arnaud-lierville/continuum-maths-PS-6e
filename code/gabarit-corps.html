@@ -12,7 +12,10 @@
  <div class="search"><div class="slab"><label for="q">Chercher dans tous les programmes</label></div><input id="q" type="search" placeholder="dizaine, comptine, bande numérique…" autocomplete="off"></div>
  <div id="results" aria-live="polite"></div>
 </div></header>
-<nav class="band picker" id="picker" aria-label="Notions"><div class="wrap doms" id="doms"></div></nav>
+<nav class="band picker" id="picker" aria-label="Notions"><div class="wrap vtabs" role="tablist" aria-label="Présentation des notions"><button type="button" role="tab" id="tabList" data-view="liste" aria-selected="true" aria-controls="doms">Liste par domaine</button><button type="button" role="tab" id="tabPlan" data-view="plan" aria-selected="false" aria-controls="planwrap">Plan des lignes</button></div><div class="wrap doms" id="doms" role="tabpanel"></div>
+<div class="wrap" id="planwrap" role="tabpanel" hidden><p class="plede">Chaque notion est une ligne qui descend de la petite section à la 6e ; chaque année où elle figure au programme est une station. Trait plein : objectif d’apprentissage ; pointillés : préparé ou mobilisé ; grosse station : première année d’objectif. Les pastilles numérotées sont des correspondances entre lignes. <span id="plp"></span></p>
+<div class="pgrid"><div class="pfig" id="pfig"><svg id="psvg" role="img" aria-label="Plan des lignes de notions, de la PS à la 6e"></svg></div><aside class="pside"><div class="pxp" id="pxp"></div><div class="pleg" id="pleg"></div></aside></div>
+<div class="pxlist" id="pxlist"></div></div></nav>
 <main id="main">
 <section class="band" id="notion"><div class="wrap">
  <div class="nhead">
@@ -78,7 +81,8 @@
  <section class="hsec"><h3>Naviguer</h3>
   <dl class="hact2">
    <div><dt>Taper un mot dans la recherche</dt><dd>Résultats par notion et par année ; un clic ouvre le passage, surligné</dd></div>
-   <div><dt>Choisir une notion dans le menu</dt><dd>Affiche son tableau ; les notions en pointillés sont à venir</dd></div>
+   <div><dt>Choisir une notion dans le menu</dt><dd>Affiche son tableau</dd></div>
+   <div><dt>Onglet « Plan des lignes »</dt><dd>Chaque notion est une ligne de la PS à la 6e : un clic sur une ligne ouvre la notion, sur une station l’année ; les pastilles numérotées sont des correspondances entre notions</dd></div>
    <div><dt>Survoler un domaine dans le menu</dt><dd>Ses équivalents aux cycles 1 et 2</dd></div>
    <div><dt>Survoler un titre « En bref »</dt><dd>Synthèse de l’année (sur tablette : premier toucher)</dd></div>
    <div><dt>Cliquer sur une case</dt><dd>Détail de cette entrée pour cette année ; « Tout voir pour l’année » retire le filtre</dd></div>

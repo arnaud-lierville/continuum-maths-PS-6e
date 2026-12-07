@@ -276,3 +276,55 @@ body.d-full .dfig svg{max-width:600px}
 .arrive .rvback:hover{border-color:var(--c)}
 .tag.rvt{box-shadow:0 0 0 2px var(--c)}
 li.rvhl{background:color-mix(in srgb,var(--c) 12%,transparent);border-radius:6px;box-shadow:-6px 0 0 color-mix(in srgb,var(--c) 12%,transparent),6px 0 0 color-mix(in srgb,var(--c) 12%,transparent)}
+
+/* vue Plan des lignes */
+.vtabs{display:flex;gap:6px;margin-bottom:12px}
+.vtabs button{border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:7px 16px;min-height:40px;cursor:pointer;font:inherit;font-size:14px;color:var(--soft)}
+.vtabs button[aria-selected=true]{border-color:var(--ink);color:var(--ink);font-weight:600}
+body.s2 .vtabs,body.s2 #planwrap{display:none}
+#picker.vplan #doms{display:none!important}
+.plede{color:var(--soft);font-size:14px;max-width:90ch;margin:0 0 12px}
+.pgrid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:20px;align-items:start}
+.pfig{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+.pfig svg{display:block}
+.pfig text{font-family:inherit}
+#psvg .halo{paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+#psvg .ln{cursor:pointer;transition:opacity .2s}
+#psvg.dim .ln{opacity:.15}#psvg.dim .ln.hl{opacity:1}
+#psvg .stn,#psvg .xc{cursor:pointer}
+#psvg .xc:focus-visible{outline:none}#psvg .xc:focus-visible rect{stroke-width:4}
+.pside{display:grid;gap:14px;position:sticky;top:12px}
+.pxp{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--panel)}
+.pxp .k{font-size:13px;color:var(--soft);margin:0}
+.pxp h3{font-size:18px;margin:2px 0 6px}
+.pxp p{font-size:14px;margin:0}
+.pxp .go{display:grid;gap:6px;margin-top:10px}
+.pxp .go button,.plb{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);background:var(--bg);border-radius:10px;padding:4px 10px 4px 4px;min-height:38px;cursor:pointer;font:inherit;font-size:13px;text-align:left;color:var(--ink)}
+.pxp .go button:hover,.plb:hover{border-color:var(--ink)}
+.pbd{flex:none;display:inline-flex;align-items:center;gap:4px;font-style:normal;font-weight:700;font-size:12px;border-radius:7px;padding:4px 7px;color:#fff}
+.pbd .ic{width:14px;height:14px}
+.pleg{display:grid;gap:10px}
+.pleg h3{font-size:12px;font-weight:600;color:var(--soft);margin:0 0 4px;display:flex;align-items:center;gap:6px}
+.pleg h3 .ic{width:14px;height:14px}
+.plegl{display:flex;flex-wrap:wrap;gap:6px}
+.pxlist{margin-top:16px}
+.pxlist h3{font-size:14px;color:var(--soft);font-weight:600;margin:0 0 8px}
+.pxrow{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;align-items:baseline;font-size:14px;margin-bottom:6px}
+.pxrow div{display:flex;flex-wrap:wrap;gap:6px}
+.pxb{border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:4px 10px;min-height:34px;cursor:pointer;font:inherit;font-size:13px;display:inline-flex;align-items:center;gap:6px;color:var(--ink)}
+.pxb s{text-decoration:none;display:inline-flex;gap:2px}.pxb s i{width:6px;height:14px;border-radius:2px}
+.pxb[aria-pressed=true]{border-color:var(--ink);font-weight:600}
+@media(max-width:1060px){.pgrid{grid-template-columns:minmax(0,1fr)}.pside{position:static}}
+@media(prefers-reduced-motion:reduce){#psvg .ln{transition:none}}
+
+.tip.small{font-size:12.5px;padding:6px 10px;border-radius:8px;text-align:center}
+.pxp{position:relative}
+.pxclose{position:absolute;top:8px;right:8px;border:1.5px solid var(--line);background:var(--bg);border-radius:8px;width:32px;height:32px;display:grid;place-items:center;cursor:pointer;color:var(--ink)}
+.pxclose:hover{border-color:var(--ink)}
+.pxp.on h3{padding-right:34px}
+.pkey{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px;font-size:13px;color:var(--soft)}
+.pkey li{display:flex;align-items:center;gap:8px}
+.pkey i{flex:none;width:34px;height:0;border-top:5px solid var(--ink);position:relative}
+.pkey .kd{border-top-style:dashed}
+.pkey .kb{border:0;height:18px;width:34px}
+.pkey .kb::after{content:"";position:absolute;left:8px;top:0;width:12px;height:12px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}

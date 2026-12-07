@@ -24,8 +24,8 @@ const srcName=k=>{const l=SOURCES[k]||k;return "le "+l[0].toLowerCase()+l.slice(
 const norm=s=>String(s).normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
 const domOf=id=>DOMAINS.find(d=>d.id===id);
 const cycOf=i=>i<3?"Cycle 1":i<6?"Cycle 2":"Cycle 3";
-const st={n:null,l:null,c:null,hl:"",from:null,full:false,show:{o:true,a:true,m:true,e:true,v:true}};
-try{const s=JSON.parse(localStorage.getItem("cont-ps6-show")||"null");if(s)Object.assign(st.show,s);st.full=localStorage.getItem("cont-ps6-full")==="1"}catch(e){}
+const st={view:"liste",px:null,n:null,l:null,c:null,hl:"",from:null,full:false,show:{o:true,a:true,m:true,e:true,v:true}};
+try{const v=localStorage.getItem("cont-ps6-view");if(v==="plan")st.view="plan";const s=JSON.parse(localStorage.getItem("cont-ps6-show")||"null");if(s)Object.assign(st.show,s);st.full=localStorage.getItem("cont-ps6-full")==="1"}catch(e){}
 const notion=()=>NOTIONS.find(x=>x.id===st.n);
 const codes=n=>n.f.map(([nm,c])=>({nm,v:[...c].map(Number)}));
 const introAt=v=>v.findIndex(x=>x>=2);
@@ -110,12 +110,27 @@ function showTip(el){
  tip.style.top=(r.top-th-10>8?r.top-th-10:r.bottom+10)+"px";
 }
 function showNote(el){
- tip.innerHTML=`<span>${esc(el.dataset.note)}</span>`;tip.classList.add("show");tipFor=el;
+ tip.classList.remove("small");tip.innerHTML=`<span>${esc(el.dataset.note)}</span>`;tip.classList.add("show");tipFor=el;
  const r=el.getBoundingClientRect(),w=Math.min(300,innerWidth-24);tip.style.width=w+"px";
  tip.style.left=Math.min(Math.max(12,r.left+r.width/2-w/2),innerWidth-w-12)+"px";
  const th=tip.offsetHeight;tip.style.top=(r.top-th-8>8?r.top-th-8:r.bottom+8)+"px";
 }
 function hideTip(){tip.classList.remove("show");tipFor=null}
+/* Infobulles maison à la place des infobulles natives : l’attribut title (et le <title> des SVG) devient data-tip au premier survol ou focus */
+function tipTarget(t){
+ for(let el=t;el&&el!==document.body&&el.nodeType===1;el=el.parentNode){
+  if(el.dataset&&el.dataset.tip)return el;
+  if(el.hasAttribute&&el.hasAttribute("title")){const v=el.getAttribute("title");el.removeAttribute("title");if(v){el.dataset.tip=v;if(!el.getAttribute("aria-label")&&!el.textContent.trim())el.setAttribute("aria-label",v);return el}}
+  const st=el.querySelector&&el.querySelector(":scope>title");if(st&&el.closest("svg")&&!el.matches("svg[role=img]")){const v=st.textContent;st.remove();el.dataset.tip=v;return el}
+ }
+ return null;
+}
+function showGTip(el){
+ tip.innerHTML=`<span>${esc(el.dataset.tip)}</span>`;tip.classList.add("show","small");tipFor=el;
+ const r=el.getBoundingClientRect(),w=Math.min(Math.max(80,el.dataset.tip.length*7+24),280,innerWidth-24);tip.style.width=w+"px";
+ tip.style.left=Math.min(Math.max(12,r.left+r.width/2-w/2),innerWidth-w-12)+"px";
+ const th=tip.offsetHeight;tip.style.top=(r.top-th-8>8?r.top-th-8:r.bottom+8)+"px";
+}
 
 const FIGS={phases:{cap:"Modèle de résolution de problèmes en quatre phases : schéma repris du programme du cycle 2 (le même schéma figure au programme du cycle 3).",svg:`<svg viewBox="0 0 520 330" role="img" aria-labelledby="figt"><title id="figt">Modèle en quatre phases : problème verbal, comprendre, situation comprise, modéliser, modèle mathématique, calculer, résultat des calculs, répondre, réponse communiquée, régulation</title>
 <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1f6fc0"/></marker></defs>
@@ -226,7 +241,7 @@ function go(o,focus){
  apply(focus);
 }
 function setHash(){
- let h=st.n?`#${st.n}${st.l!=null?"-"+SLUG[st.l]+(st.c!=null?"-c"+st.c:""):""}`:"";
+ let h=st.n?`#${st.n}${st.l!=null?"-"+SLUG[st.l]+(st.c!=null?"-c"+st.c:""):""}`:(st.view==="plan"?"#plan":"");
  if(location.hash!==h)try{history.replaceState(null,"",h||location.pathname+location.search)}catch(e){}
 }
 function fromHash(){
@@ -250,6 +265,12 @@ document.addEventListener("click",ev=>{
  const tg=ev.target.closest("#filt .tag");if(tg){go({c:+tg.dataset.c});return}
  const m=ev.target.closest("#map [data-l]");if(m){hideTip();go({l:+m.dataset.l,c:m.dataset.c!=null?+m.dataset.c:null,hl:""},true);return}
  if(ev.target.closest("#astok")){mark("astuce");const a=document.querySelector(".astuce");if(a)a.remove();return}
+ const vt=ev.target.closest(".vtabs [data-view]");if(vt){setView(vt.dataset.view);return}
+ if(ev.target.closest("#pxclose")){st.px=null;renderPX();drawPlan();return}
+ const pxc=ev.target.closest("#psvg .xc,#pxlist [data-x]");if(pxc){st.px=+pxc.dataset.x;renderPX();drawPlan();if(pxc.closest("#pxlist"))$("#pfig").scrollIntoView({behavior:"smooth",block:"nearest"});return}
+ const pst=ev.target.closest("#psvg .stn");if(pst){go({n:pst.dataset.n,l:+pst.dataset.l,c:null,hl:""},true);return}
+ const pln=ev.target.closest("#psvg .ln");if(pln){go({n:pln.dataset.n,l:null,c:null,hl:""});window.scrollTo(0,0);return}
+ const pg=ev.target.closest("[data-pgo]");if(pg){go({n:pg.dataset.pgo,l:pg.dataset.l!=null?+pg.dataset.l:null,c:null,hl:""},pg.dataset.l!=null);if(pg.dataset.l==null)window.scrollTo(0,0);return}
  const gt=ev.target.closest("[data-goto]");if(gt){const e=gt.dataset.e?gt.dataset.e.split(",").map(Number):[];go({n:gt.dataset.goto,l:+gt.dataset.l,c:null,hl:"",from:{n:st.n,l:st.l,to:gt.dataset.goto,t:gt.dataset.t,e}},true);return}
  const bk=ev.target.closest("#rvback");if(bk&&st.from){const f=st.from;go({n:f.n,l:f.l,c:null,hl:""},true);return}
  if(ev.target.closest("#unfilt,#unfilt2")){go({c:null});return}
@@ -269,8 +290,9 @@ document.addEventListener("click",ev=>{
  if(ev.target.closest("#copy")){const b=$("#copy");Promise.resolve().then(()=>navigator.clipboard.writeText(copyText())).then(()=>{b.textContent="Copié"},()=>{b.textContent="Copie refusée"}).finally(()=>setTimeout(()=>{b.textContent="Copier le continuum"},1800))}
 });
 document.addEventListener("pointerdown",ev=>{const s=ev.target.closest(".sum");if(s&&ev.pointerType==="touch"&&tipFor!==s){showTip(s);s._skip=true}});
-document.addEventListener("mouseover",ev=>{if(T.on)return;const nt=ev.target.closest(".da,.lp,.dq");if(nt){if(tipFor!==nt)showNote(nt);return}const s=ev.target.closest(".sum");if(s&&tipFor!==s)showTip(s);else if(!s&&tipFor)hideTip()});
-document.addEventListener("focusin",ev=>{if(T.on)return;const nt=ev.target.closest(".da,.lp,.dq");if(nt){showNote(nt);return}const s=ev.target.closest(".sum");if(s)showTip(s);else if(tipFor)hideTip()});
+document.addEventListener("mouseover",ev=>{if(T.on)return;const nt=ev.target.closest(".da,.lp,.dq");if(nt){if(tipFor!==nt)showNote(nt);return}const s=ev.target.closest(".sum");if(s){if(tipFor!==s){tip.classList.remove("small");showTip(s)}return}const g=tipTarget(ev.target);if(g){if(tipFor!==g)showGTip(g);return}if(tipFor)hideTip()});
+document.addEventListener("focusin",ev=>{if(T.on)return;const nt=ev.target.closest(".da,.lp,.dq");if(nt){showNote(nt);return}const s=ev.target.closest(".sum");if(s){tip.classList.remove("small");showTip(s);return}const g=tipTarget(ev.target);if(g){showGTip(g);return}if(tipFor)hideTip()});
+document.addEventListener("pointerdown",ev=>{if(tipFor&&tipFor.dataset&&tipFor.dataset.tip&&!ev.target.closest(".sum"))hideTip()},true);
 addEventListener("scroll",()=>{if(!T.on)hideTip()},true);
 document.addEventListener("keydown",ev=>{
  if(T.on){if(ev.key==="Escape"){endTour();ev.preventDefault()}else if(ev.key==="ArrowRight"&&!ev.target.matches("button")){stepTour(1)}else if(ev.key==="ArrowLeft"&&!ev.target.matches("button")){stepTour(-1)}return}
@@ -281,7 +303,7 @@ document.addEventListener("keydown",ev=>{
 });
 $("#q").addEventListener("input",e=>search(e.target.value));
 
-addEventListener("hashchange",()=>{if(location.hash==="#sources"){openSources(0);return}const a=st.n;if(fromHash()){if(a!==st.n)renderNotion();apply()}});
+addEventListener("hashchange",()=>{if(location.hash==="#sources"){openSources(0);return}if(location.hash==="#plan"){if(st.n)goHome();setView("plan");return}const a=st.n;if(fromHash()){if(a!==st.n)renderNotion();apply()}});
 
 /* ---------- fenêtre Sources ---------- */
 function renderSources(){
@@ -330,9 +352,87 @@ function openHelp(){helpFrom=document.activeElement;hideTip();$("#help").showMod
 $("#help").addEventListener("close",()=>{if(helpFrom&&helpFrom.focus)helpFrom.focus({preventScroll:true})});
 $("#help").addEventListener("click",e=>{if(e.target===$("#help"))$("#help").close()});
 const T={on:false,i:0,snap:null};
+
+/* ---------- vue « Plan des lignes » (accueil) ---------- */
+const PLAN_LP="Couleurs, abréviations, tracé et correspondances sont rédigés pour ce continuum à partir des codes des entrées : ce ne sont pas des citations.";
+const pmax=n=>Array.from({length:9},(_,i)=>Math.max(0,...n.f.map(f=>+f[1][i])));
+const plFirst=n=>{const m=pmax(n);return m.findIndex(v=>v>=2)};
+const plBadge=id=>{const L=PLAN_LINES[id],n=NOTIONS.find(x=>x.id===id);return `<i class="pbd" style="background:${L.c}">${ic(DOMICON[n.dom])}${esc(L.court)}</i>`};
+function setView(v){st.view=v;try{localStorage.setItem("cont-ps6-view",v)}catch(e){}renderView();setHash()}
+function renderView(){
+ const pl=st.view==="plan";
+ $("#tabList").setAttribute("aria-selected",String(!pl));$("#tabPlan").setAttribute("aria-selected",String(pl));
+ $("#picker").classList.toggle("vplan",pl);$("#planwrap").hidden=!pl;
+ if(pl){$("#plp").innerHTML=lp(PLAN_LP);drawPlan();renderPX();renderPLeg()}
+}
+function drawPlan(){
+ const svg=$("#psvg"),fig=$("#pfig");if(!fig.clientWidth)return;
+ const ids=PLAN_ORDER.filter(id=>NOTIONS.some(n=>n.id===id)),N=ids.length,W=fig.clientWidth,left=58,right=24;
+ const lane=Math.max(36,Math.min(60,(W-left-right)/N)),width=Math.max(W,Math.round(left+right+lane*N));
+ const X=k=>left+lane/2+k*lane,top=74,laneOf=id=>ids.indexOf(id),lw=lane>=46?6:5,gap=lw+3;
+ const lines=ids.map(id=>NOTIONS.find(n=>n.id===id)),M={};lines.forEach(n=>M[n.id]=pmax(n));
+ /* 1. correspondances : centre, positions serrées des lignes reliées, rangée dans l’année */
+ const pills=CORRESP.map((x,k)=>{const ls=x.lines.slice().sort((p,q)=>laneOf(p)-laneOf(q));let cx=ls.reduce((s,id)=>s+laneOf(id),0)/ls.length;
+  const others=ids.filter(id=>!ls.includes(id)&&M[id][x.l]>0).map(id=>X(laneOf(id))),half=(ls.length-1)/2*gap+14;
+  const base=cx;for(const d of [0,.5,-.5,1,-1,1.5,-1.5]){const c=base+d;if(!others.some(ox=>Math.abs(ox-X(c))<half)){cx=c;break}}
+  const xs=ls.map((id,j)=>X(cx)+(j-(ls.length-1)/2)*gap);return{x,k,ls,xs,a:Math.min(...xs)-11,b:Math.max(...xs)+11}});
+ const ns=[];
+ for(let i=0;i<9;i++){const row=pills.filter(p=>p.x.l===i),slots=[];
+  row.forEach(p=>{let j=0;const clash=q=>q.ls.some(id=>p.ls.includes(id))||!(p.b<q.a-6||p.a>q.b+6);while(slots[j]&&slots[j].some(clash))j++;(slots[j]=slots[j]||[]).push(p);p.j=j});
+  ns[i]=Math.max(1,slots.length);row.forEach(p=>{p.dy=(p.j-(ns[i]-1)/2)*30})}
+ const hh=ns.map(n=>66+n*30),yc=[];let acc=top+8;hh.forEach((h,i)=>{yc[i]=acc+h/2;acc+=h});
+ const Y=i=>yc[i],H=acc+30,bandTop=i=>yc[i]-hh[i]/2,bandBot=i=>yc[i]+hh[i]/2;
+ svg.setAttribute("width",width);svg.setAttribute("height",H);svg.setAttribute("viewBox",`0 0 ${width} ${H}`);
+ let s="";
+ [[0,2,"Cycle 1"],[3,5,"Cycle 2"],[6,8,"Cycle 3"]].forEach(([a,b,nm],z)=>{const y0=bandTop(a),y1=bandBot(b);s+=`<rect x="0" y="${y0}" width="${width}" height="${y1-y0}" fill="${z%2?"var(--bg)":"color-mix(in srgb,var(--ink) 4%,transparent)"}"/><text class="halo" x="8" y="${y0+16}" font-size="12" fill="var(--soft)">${nm}</text>`});
+ for(let i=0;i<9;i++)s+=`<text class="halo" x="8" y="${Y(i)+6}" font-size="15" font-weight="700" fill="var(--ink)">${LBIG[i]}</text>`;
+ /* 2. points de passage de chaque ligne */
+ const wp=id=>{const m=M[id],f=m.findIndex(v=>v>0),last=8-[...m].reverse().findIndex(v=>v>0),pts=[];if(f<0)return pts;
+  for(let i=f;i<=last;i++){const ps=pills.filter(p=>p.x.l===i&&p.ls.includes(id)).sort((p,q)=>p.dy-q.dy);
+   if(ps.length)ps.forEach(p=>pts.push({x:p.xs[p.ls.indexOf(id)],y:Y(i)+p.dy,i,st:false}));
+   else pts.push({x:X(laneOf(id)),y:Y(i),i,st:m[i]>0})}
+  return pts};
+ const seg=(p,q)=>{if(Math.abs(p.x-q.x)<.5)return `M${p.x},${p.y} V${q.y}`;const d=Math.min(26,(q.y-p.y)/3),a=p.y+d,b=q.y-d,m=(a+b)/2;return `M${p.x},${p.y} V${a} C${p.x},${m} ${q.x},${m} ${q.x},${b} V${q.y}`};
+ const order=lines.slice().sort((a,b)=>(a.id===st.n)-(b.id===st.n));
+ order.forEach(n=>{const L=PLAN_LINES[n.id],m=M[n.id],pts=wp(n.id),ia=plFirst(n);if(!pts.length)return;
+  let g=`<g class="ln" data-n="${n.id}"><title>${esc(n.nom)}</title>`;
+  for(let k=0;k<pts.length-1;k++){const p=pts[k],q=pts[k+1],a=m[p.i],b=m[q.i],d=seg(p,q);
+   const sty=p.i===q.i?(a>=2?"":` stroke-dasharray="7 6"`):(!a||!b?` stroke-dasharray="2 7" opacity=".45"`:(a>=2&&b>=2?"":` stroke-dasharray="7 6"`));
+   g+=`<path d="${d}" fill="none" stroke="var(--bg)" stroke-width="${lw+5}"/><path d="${d}" fill="none" stroke="${L.c}" stroke-width="${lw}" stroke-linecap="round"${sty}/><path d="${d}" fill="none" stroke="transparent" stroke-width="14"/>`}
+  const e=pts[pts.length-1];g+=`<path d="M${e.x},${e.y} V${e.y+16} M${e.x-9},${e.y+16} h18" stroke="${L.c}" stroke-width="${lw}" stroke-linecap="round"/>`;
+  pts.forEach(p=>{if(!p.st)return;const big=p.i===ia,r=big?8:m[p.i]>=2?5.5:4;
+   g+=`<circle class="stn" data-n="${n.id}" data-l="${p.i}" cx="${p.x}" cy="${p.y}" r="${r}" fill="${big?L.c:"var(--bg)"}" stroke="${big?"var(--bg)":L.c}" stroke-width="3"><title>${esc(n.nom)} · ${esc(LEVELS[p.i])} : ${esc(n.L[p.i].t)}</title></circle>`;
+   if(big)g+=`<circle cx="${p.x}" cy="${p.y}" r="11" fill="none" stroke="${L.c}" stroke-width="2.5" pointer-events="none"/>`});
+  s+=g+"</g>";
+ });
+ /* 3. pastilles des correspondances, par-dessus les lignes */
+ pills.forEach(p=>{const y=Y(p.x.l)+p.dy,on=p.k===st.px,lab=String(p.k+1),w=Math.max(p.b-p.a,lab.length*8+20),a=(p.a+p.b)/2-w/2;
+  s+=`<g class="xc${on?" on":""}" data-x="${p.k}" tabindex="0" role="button" aria-label="Correspondance ${p.k+1} : ${esc(p.x.nm)}, ${esc(LEVELS[p.x.l])}"><title>${p.k+1}. ${esc(p.x.nm)} (${esc(LEVELS[p.x.l])})</title><rect x="${a}" y="${y-11}" width="${w}" height="22" rx="11" fill="${on?"light-dark(#fff6c7,#3a3412)":"var(--bg)"}" stroke="var(--ink)" stroke-width="${on?3.5:2.5}"/><text x="${a+w/2}" y="${y+4.5}" font-size="12" font-weight="700" text-anchor="middle" fill="var(--ink)">${lab}</text></g>`});
+ lines.forEach(n=>{const L=PLAN_LINES[n.id],x=X(laneOf(n.id)),bw=Math.min(lane-4,52);
+  s+=`<g class="ln" data-n="${n.id}"><title>${esc(n.nom)}</title><rect x="${x-bw/2}" y="8" width="${bw}" height="48" rx="7" fill="${L.c}"/><svg x="${x-9}" y="12" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[DOMICON[n.dom]]}</svg><text x="${x}" y="48" font-size="12" font-weight="700" text-anchor="middle" fill="#fff">${esc(L.court)}</text></g>`});
+ svg.innerHTML=s;
+}
+function renderPX(){
+ const x=st.px==null?null:CORRESP[st.px];
+ if(!x)$("#pxp").innerHTML=`<p class="k">Correspondances</p><p>Cliquez sur une pastille numérotée du plan, ou sur une correspondance de la liste sous le plan, pour voir ce qui relie ces notions cette année-là.</p><ul class="pkey"><li><i class="kp"></i>trait plein : objectif d’apprentissage</li><li><i class="kd"></i>pointillés : préparé ou mobilisé</li><li><i class="kb"></i>grosse station : première année d’objectif</li></ul>`;
+ else $("#pxp").innerHTML=`<button type="button" class="pxclose" id="pxclose" aria-label="Fermer la correspondance">${ic("x")}</button>`+`<p class="k">Correspondance ${st.px+1} · ${esc(LEVELS[x.l])}</p><h3>${esc(x.nm)}</h3><p>${esc(x.t)} ${lp(PLAN_LP)}</p><div class="go">${x.lines.map(id=>{const n=NOTIONS.find(m=>m.id===id);return `<button type="button" data-pgo="${id}" data-l="${x.l}">${plBadge(id)}<span>${esc(n.nom)} · ${esc(LBIG[x.l])}</span></button>`}).join("")}</div>`;
+ $("#pxp").classList.toggle("on",!!x);
+ $("#pxlist").innerHTML=`<h3>Les correspondances</h3>`+Array.from({length:9},(_,i)=>{const r=CORRESP.map((z,k)=>z.l===i?`<button class="pxb" type="button" data-x="${k}" aria-pressed="${k===st.px}"><s>${z.lines.map(id=>`<i style="background:${PLAN_LINES[id].c}"></i>`).join("")}</s>${k+1}. ${esc(z.nm)}</button>`:"").join("");return r?`<div class="pxrow"><b>${LBIG[i]}</b><div>${r}</div></div>`:""}).join("");
+ document.querySelectorAll("#psvg .xc").forEach(g=>g.classList.toggle("on",+g.dataset.x===st.px));
+}
+function renderPLeg(){
+ $("#pleg").innerHTML=DOMAINS.map(d=>{const ns=PLAN_ORDER.map(id=>NOTIONS.find(n=>n.id===id)).filter(n=>n&&n.dom===d.id);return ns.length?`<div><h3>${ic(DOMICON[d.id])}${esc(d.nom)}</h3><div class="plegl">${ns.map(n=>`<button class="plb" type="button" data-pgo="${n.id}">${plBadge(n.id)}<span>${esc(n.nom)}</span></button>`).join("")}</div></div>`:""}).join("");
+}
+(()=>{const svg=$("#psvg");
+ svg.addEventListener("mouseover",e=>{const g=e.target.closest(".ln");svg.classList.toggle("dim",!!g);svg.querySelectorAll(".ln").forEach(x=>x.classList.toggle("hl",!!g&&x.dataset.n===g.dataset.n))});
+ svg.addEventListener("mouseleave",()=>svg.classList.remove("dim"));
+ svg.addEventListener("keydown",e=>{const x=e.target.closest(".xc");if(x&&(e.key==="Enter"||e.key===" ")){e.preventDefault();st.px=+x.dataset.x;renderPX();drawPlan();const g=$(`#psvg .xc[data-x="${st.px}"]`);if(g)g.focus()}});
+ new ResizeObserver(()=>{if(st.view==="plan"&&!$("#planwrap").hidden)drawPlan()}).observe($("#pfig"));
+})();
 const STEPS=[
  {sel:"#q",t:"Chercher dans tous les programmes",x:"Tapez un mot, par exemple « dizaine » ou « bande numérique ». Les résultats s’affichent par notion et par année ; un clic ouvre directement le passage, surligné.",set:()=>{tourHome()}},
- {sel:"#doms",t:"Choisir une notion",x:"Les notions sont classées en huit domaines, ceux du programme du cycle 3, chacun avec sa couleur. Survolez un domaine pour voir ses équivalents aux cycles 1 et 2. Les notions en pointillés sont à venir.",set:()=>{tourHome()}},
+ {sel:"#doms",t:"Choisir une notion",x:"Les notions sont classées en huit domaines, ceux du programme du cycle 3, chacun avec sa couleur. Survolez un domaine pour voir ses équivalents aux cycles 1 et 2.",set:()=>{tourHome();setView("liste")}},
+ {sel:"#pfig",t:"Le plan des lignes",x:"L’onglet « Plan des lignes » montre chaque notion comme une ligne de métro, de la PS à la 6e. Trait plein : objectif ; pointillés : préparé ou mobilisé. Un clic sur une ligne ouvre la notion, sur une station l’année ; les pastilles numérotées relient des notions qui se travaillent ensemble.",set:()=>{tourHome();setView("plan")}},
  {sel:"#scroll",t:"Le tableau de la notion",x:"Une ligne par entrée, une colonne par année, de la PS à la 6e. Trait plein : objectif d’apprentissage. Pointillés : préparé ou mobilisé. Gros point : première année. Les traits verticaux marquent les charnières GS→CP et CE2→CM1.",set:()=>{tourNotion(null,null)}},
  {sel:".sum[data-sum='4']",t:"En bref",x:"Survolez le titre d’une année pour lire sa synthèse. Sur tablette, un premier toucher l’affiche, un second ouvre le détail.",set:()=>{tourNotion(null,null);requestAnimationFrame(()=>{const e=document.querySelector(".sum[data-sum='4']");if(e)showTip(e)})},tip:true,right:true},
  {sel:".cell[data-row='6'][data-col='4']",t:"Une case = une entrée, une année",x:"Cliquer sur une case ouvre le détail de cette entrée pour cette année-là : ici « Rang et nombres ordinaux » en CE1. Cliquer sur le nom de l’année ouvre tout le contenu de l’année.",set:()=>{tourNotion(null,null)}},
@@ -344,12 +444,12 @@ function tourHome(){if(st.n||st.l!=null){st.n=null;st.l=null;st.c=null;st.hl="";
 function tourNotion(l,c,show){st.full=false;st.show=Object.assign({o:true,a:true,m:true,e:true,v:true},show||{});if(st.n!=="entiers"){st.n="entiers";st.l=null;st.c=null;renderNotion()}st.l=l;st.c=c;st.hl="";document.body.classList.remove("pick-open");apply()}
 function startTour(){
  hideTip();
- T.snap={show:Object.assign({},st.show),n:st.n,l:st.l,c:st.c,hl:st.hl,full:st.full,pick:document.body.classList.contains("pick-open"),q:$("#q").value,y:scrollY,focus:document.activeElement};
+ T.snap={view:st.view,show:Object.assign({},st.show),n:st.n,l:st.l,c:st.c,hl:st.hl,full:st.full,pick:document.body.classList.contains("pick-open"),q:$("#q").value,y:scrollY,focus:document.activeElement};
  T.on=true;T.i=0;$("#tour").hidden=false;document.body.classList.add("touring");showStep();
 }
 function endTour(){
  T.on=false;$("#tour").hidden=true;document.body.classList.remove("touring");hideTip();mark("welcome");
- const s=T.snap;st.full=s.full;st.show=s.show;
+ const s=T.snap;st.full=s.full;st.show=s.show;if(s.view!==st.view)setView(s.view);
  if(s.n){if(st.n!==s.n){st.n=s.n;renderNotion()}st.l=s.l;st.c=s.c;st.hl=s.hl;apply()}else{st.n=null;st.l=null;st.c=null;st.hl="";apply()}
  document.body.classList.toggle("pick-open",s.pick);apply();
  $("#q").value=s.q;search(s.q);
@@ -388,7 +488,8 @@ addEventListener("resize",()=>{if(T.on)placeStep()});
 addEventListener("scroll",()=>{if(T.on)placeStep()},true);
 $("#tpop").addEventListener("keydown",e=>{if(e.key!=="Tab")return;const f=[...$("#tpop").querySelectorAll("button:not(:disabled)")];const a=f.indexOf(document.activeElement);if(e.shiftKey&&a<=0){f[f.length-1].focus();e.preventDefault()}else if(!e.shiftKey&&a===f.length-1){f[0].focus();e.preventDefault()}});
 const H0=location.hash;
-renderPicker(null);
+if(H0==="#plan")st.view="plan";
+renderPicker(null);renderView();
 const deep=fromHash();if(deep)renderNotion();
 apply();
 if(H0==="#sources")openSources(0);

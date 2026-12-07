@@ -415,6 +415,58 @@ body.d-full .dfig svg{max-width:600px}
 .tag.rvt{box-shadow:0 0 0 2px var(--c)}
 li.rvhl{background:color-mix(in srgb,var(--c) 12%,transparent);border-radius:6px;box-shadow:-6px 0 0 color-mix(in srgb,var(--c) 12%,transparent),6px 0 0 color-mix(in srgb,var(--c) 12%,transparent)}
 
+/* vue Plan des lignes */
+.vtabs{display:flex;gap:6px;margin-bottom:12px}
+.vtabs button{border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:7px 16px;min-height:40px;cursor:pointer;font:inherit;font-size:14px;color:var(--soft)}
+.vtabs button[aria-selected=true]{border-color:var(--ink);color:var(--ink);font-weight:600}
+body.s2 .vtabs,body.s2 #planwrap{display:none}
+#picker.vplan #doms{display:none!important}
+.plede{color:var(--soft);font-size:14px;max-width:90ch;margin:0 0 12px}
+.pgrid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:20px;align-items:start}
+.pfig{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+.pfig svg{display:block}
+.pfig text{font-family:inherit}
+#psvg .halo{paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+#psvg .ln{cursor:pointer;transition:opacity .2s}
+#psvg.dim .ln{opacity:.15}#psvg.dim .ln.hl{opacity:1}
+#psvg .stn,#psvg .xc{cursor:pointer}
+#psvg .xc:focus-visible{outline:none}#psvg .xc:focus-visible rect{stroke-width:4}
+.pside{display:grid;gap:14px;position:sticky;top:12px}
+.pxp{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--panel)}
+.pxp .k{font-size:13px;color:var(--soft);margin:0}
+.pxp h3{font-size:18px;margin:2px 0 6px}
+.pxp p{font-size:14px;margin:0}
+.pxp .go{display:grid;gap:6px;margin-top:10px}
+.pxp .go button,.plb{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);background:var(--bg);border-radius:10px;padding:4px 10px 4px 4px;min-height:38px;cursor:pointer;font:inherit;font-size:13px;text-align:left;color:var(--ink)}
+.pxp .go button:hover,.plb:hover{border-color:var(--ink)}
+.pbd{flex:none;display:inline-flex;align-items:center;gap:4px;font-style:normal;font-weight:700;font-size:12px;border-radius:7px;padding:4px 7px;color:#fff}
+.pbd .ic{width:14px;height:14px}
+.pleg{display:grid;gap:10px}
+.pleg h3{font-size:12px;font-weight:600;color:var(--soft);margin:0 0 4px;display:flex;align-items:center;gap:6px}
+.pleg h3 .ic{width:14px;height:14px}
+.plegl{display:flex;flex-wrap:wrap;gap:6px}
+.pxlist{margin-top:16px}
+.pxlist h3{font-size:14px;color:var(--soft);font-weight:600;margin:0 0 8px}
+.pxrow{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;align-items:baseline;font-size:14px;margin-bottom:6px}
+.pxrow div{display:flex;flex-wrap:wrap;gap:6px}
+.pxb{border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:4px 10px;min-height:34px;cursor:pointer;font:inherit;font-size:13px;display:inline-flex;align-items:center;gap:6px;color:var(--ink)}
+.pxb s{text-decoration:none;display:inline-flex;gap:2px}.pxb s i{width:6px;height:14px;border-radius:2px}
+.pxb[aria-pressed=true]{border-color:var(--ink);font-weight:600}
+@media(max-width:1060px){.pgrid{grid-template-columns:minmax(0,1fr)}.pside{position:static}}
+@media(prefers-reduced-motion:reduce){#psvg .ln{transition:none}}
+
+.tip.small{font-size:12.5px;padding:6px 10px;border-radius:8px;text-align:center}
+.pxp{position:relative}
+.pxclose{position:absolute;top:8px;right:8px;border:1.5px solid var(--line);background:var(--bg);border-radius:8px;width:32px;height:32px;display:grid;place-items:center;cursor:pointer;color:var(--ink)}
+.pxclose:hover{border-color:var(--ink)}
+.pxp.on h3{padding-right:34px}
+.pkey{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px;font-size:13px;color:var(--soft)}
+.pkey li{display:flex;align-items:center;gap:8px}
+.pkey i{flex:none;width:34px;height:0;border-top:5px solid var(--ink);position:relative}
+.pkey .kd{border-top-style:dashed}
+.pkey .kb{border:0;height:18px;width:34px}
+.pkey .kb::after{content:"";position:absolute;left:8px;top:0;width:12px;height:12px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}
+
 </style>
 </head>
 <body class="s1">
@@ -431,7 +483,10 @@ li.rvhl{background:color-mix(in srgb,var(--c) 12%,transparent);border-radius:6px
  <div class="search"><div class="slab"><label for="q">Chercher dans tous les programmes</label></div><input id="q" type="search" placeholder="dizaine, comptine, bande numérique…" autocomplete="off"></div>
  <div id="results" aria-live="polite"></div>
 </div></header>
-<nav class="band picker" id="picker" aria-label="Notions"><div class="wrap doms" id="doms"></div></nav>
+<nav class="band picker" id="picker" aria-label="Notions"><div class="wrap vtabs" role="tablist" aria-label="Présentation des notions"><button type="button" role="tab" id="tabList" data-view="liste" aria-selected="true" aria-controls="doms">Liste par domaine</button><button type="button" role="tab" id="tabPlan" data-view="plan" aria-selected="false" aria-controls="planwrap">Plan des lignes</button></div><div class="wrap doms" id="doms" role="tabpanel"></div>
+<div class="wrap" id="planwrap" role="tabpanel" hidden><p class="plede">Chaque notion est une ligne qui descend de la petite section à la 6e ; chaque année où elle figure au programme est une station. Trait plein : objectif d’apprentissage ; pointillés : préparé ou mobilisé ; grosse station : première année d’objectif. Les pastilles numérotées sont des correspondances entre lignes. <span id="plp"></span></p>
+<div class="pgrid"><div class="pfig" id="pfig"><svg id="psvg" role="img" aria-label="Plan des lignes de notions, de la PS à la 6e"></svg></div><aside class="pside"><div class="pxp" id="pxp"></div><div class="pleg" id="pleg"></div></aside></div>
+<div class="pxlist" id="pxlist"></div></div></nav>
 <main id="main">
 <section class="band" id="notion"><div class="wrap">
  <div class="nhead">
@@ -497,7 +552,8 @@ li.rvhl{background:color-mix(in srgb,var(--c) 12%,transparent);border-radius:6px
  <section class="hsec"><h3>Naviguer</h3>
   <dl class="hact2">
    <div><dt>Taper un mot dans la recherche</dt><dd>Résultats par notion et par année ; un clic ouvre le passage, surligné</dd></div>
-   <div><dt>Choisir une notion dans le menu</dt><dd>Affiche son tableau ; les notions en pointillés sont à venir</dd></div>
+   <div><dt>Choisir une notion dans le menu</dt><dd>Affiche son tableau</dd></div>
+   <div><dt>Onglet « Plan des lignes »</dt><dd>Chaque notion est une ligne de la PS à la 6e : un clic sur une ligne ouvre la notion, sur une station l’année ; les pastilles numérotées sont des correspondances entre notions</dd></div>
    <div><dt>Survoler un domaine dans le menu</dt><dd>Ses équivalents aux cycles 1 et 2</dd></div>
    <div><dt>Survoler un titre « En bref »</dt><dd>Synthèse de l’année (sur tablette : premier toucher)</dd></div>
    <div><dt>Cliquer sur une case</dt><dd>Détail de cette entrée pour cette année ; « Tout voir pour l’année » retire le filtre</dd></div>
@@ -2849,6 +2905,46 @@ v:[
   ["Concernant les durées, les élèves résolvent des problèmes mobilisant des conversions entre le système décimal et le système sexagésimal, consolidant leurs compétences en gestion des unités de temps",[2,4]]]}
 ]});
 
+/* Plan des lignes (vue « Plan » de l’accueil).
+   Lecture proposée : couleurs, abréviations et correspondances sont rédigées pour ce continuum ;
+   elles ne citent pas les programmes. Niveaux : 0 PS … 8 6e. */
+const PLAN_LINES={
+ entiers:{court:"Ent",c:"#b71c1c"},calcul:{court:"Calc",c:"#e53935"},operations:{court:"Op",c:"#f06292"},resolution:{court:"Rés",c:"#8e1b3f"},
+ fractions:{court:"Frac",c:"#ff7043"},decimaux:{court:"Déc",c:"#c2185b"},
+ algebre:{court:"Alg",c:"#1f5fbf"},proportionnalite:{court:"Prop",c:"#8a6a00"},
+ monnaie:{court:"Mon",c:"#e0a100"},longueurs:{court:"Long",c:"#d97300"},temps:{court:"Tps",c:"#a65200"},aires:{court:"Aire",c:"#f4b860"},angles:{court:"Ang",c:"#7b4a12"},
+ figures:{court:"Fig",c:"#2e7d32"},solides:{court:"Sol",c:"#66bb6a"},reperage:{court:"Rep",c:"#1b5e20"},
+ donnees:{court:"Don",c:"#7a3fb0"},probabilites:{court:"Prob",c:"#b0306f"},programmation:{court:"Prog",c:"#0f8790"}
+};
+/* Ordre des couloirs : calculé pour rapprocher les lignes souvent reliées par une correspondance, en gardant autant que possible les domaines groupés. */
+const PLAN_ORDER=["probabilites","donnees","proportionnalite","resolution","operations","calcul","entiers","fractions","decimaux","monnaie","longueurs","temps","algebre","programmation","figures","angles","aires","solides","reperage"];
+const CORRESP=[
+ {l:0,nm:"Comparer",lines:["entiers","longueurs"],t:"Avant 4 ans, comparer des collections et comparer des objets selon leur longueur relèvent du même geste : percevoir, puis vérifier par une action (correspondance terme à terme, mise à la même origine)."},
+ {l:1,nm:"Piste et bande numérique",lines:["entiers","resolution"],t:"Le rang sur une piste du type jeu de l’oie sert à la fois à construire le nombre-position et à résoudre les premiers problèmes de déplacement."},
+ {l:1,nm:"Partager, grouper",lines:["resolution","operations"],t:"Les problèmes de groupement et de partage équitable donnent un premier sens à ce qui deviendra la multiplication et la division."},
+ {l:2,nm:"Compositions et décompositions",lines:["entiers","calcul","operations"],t:"« Cinq, c’est deux et trois » : les décompositions verbalisées servent à dénombrer, préparent les faits additifs et le sens de l’addition."},
+ {l:3,nm:"Dizaines et euros",lines:["entiers","monnaie"],t:"Après le matériel multibase, la monnaie (dix pièces de 1 € valent un billet de 10 €) est un appui pour la numération décimale."},
+ {l:3,nm:"Problèmes et opérations",lines:["resolution","operations","calcul"],t:"Le modèle en quatre phases relie la compréhension du problème, le choix de l’opération et le calcul, mental ou posé."},
+ {l:4,nm:"Centimes et virgule",lines:["monnaie","decimaux"],t:"L’écriture à virgule d’une somme d’argent (2,05 €) est une première rencontre des décimaux, sans le nom des dixièmes et des centièmes."},
+ {l:4,nm:"Moitiés et quarts",lines:["fractions","temps","calcul"],t:"Moitié, demi et quart circulent entre les fractions d’un tout, la demi-heure et les quarts d’heure, et les moitiés mémorisées en calcul mental."},
+ {l:4,nm:"Angle droit",lines:["angles","figures"],t:"L’angle droit, vérifié à l’équerre et codé, sert à reconnaître et à justifier les carrés, les rectangles et les triangles rectangles."},
+ {l:5,nm:"Mesurer avec des fractions",lines:["fractions","longueurs"],t:"Graduer une bande-unité en quarts ou en dixièmes permet de mesurer des longueurs non entières et donne aux fractions un statut de nombre."},
+ {l:5,nm:"Montants posés",lines:["monnaie","operations","decimaux"],t:"Les additions et soustractions posées s’étendent aux montants en euro écrits avec une virgule."},
+ {l:5,nm:"« Fois plus »",lines:["resolution","proportionnalite"],t:"La comparaison multiplicative installe les expressions « fois plus » et « fois moins », qui porteront les raisonnements de proportionnalité au cours moyen."},
+ {l:5,nm:"Tableaux à double entrée",lines:["resolution","donnees"],t:"Le tableau qui recense les produits cartésiens est aussi celui qui organise des données selon deux critères."},
+ {l:6,nm:"Fractions décimales",lines:["fractions","decimaux"],t:"Les décimaux sont réintroduits comme fractions décimales ; l’écriture à virgule code leur somme (35,78 = 35 + 7/10 + 8/100)."},
+ {l:6,nm:"Conversions et numération",lines:["longueurs","decimaux"],t:"Convertir sans tableau (3,5 m = 350 cm) renforce la compréhension de la numération décimale, et les décimaux mesurent quand les entiers ne suffisent plus."},
+ {l:6,nm:"Schéma en barre",lines:["resolution","algebre"],t:"Le schéma en barre, outil de modélisation des problèmes, représente aussi des relations entre nombres inconnus."},
+ {l:6,nm:"Programmes",lines:["algebre","programmation","figures"],t:"Programmes de calcul et programmes de construction relèvent à la fois de l’algèbre, de la géométrie et de la pensée informatique."},
+ {l:7,nm:"Multiples et diviseurs",lines:["entiers","fractions"],t:"Diviseurs et multiples communs sont renforcés pour comparer, additionner et soustraire des fractions."},
+ {l:7,nm:"Issues en deux étapes",lines:["probabilites","donnees"],t:"Tableaux à double entrée et arbres recensent les issues d’une expérience aléatoire en deux étapes."},
+ {l:8,nm:"Le quotient a/b",lines:["fractions","decimaux","probabilites"],t:"La fraction devient quotient ; « a chances sur b » devient le nombre a/b ; un quotient peut être décimal ou non."},
+ {l:8,nm:"Pourcentages",lines:["proportionnalite","decimaux","fractions"],t:"Le pourcentage est une écriture d’un nombre (25 % = 0,25 = 1/4), une proportion et un opérateur appliqué à une grandeur."},
+ {l:8,nm:"Formules",lines:["aires","longueurs","algebre"],t:"Les formules de périmètre et d’aire sont une première sensibilisation au calcul littéral : on substitue une valeur à une lettre."},
+ {l:8,nm:"Médiatrice et angles",lines:["figures","angles"],t:"Distances et angles sont les deux sujets d’étude de la géométrie de 6e : médiatrice, bissectrice, angles du triangle."},
+ {l:8,nm:"Assemblages de cubes",lines:["solides","aires"],t:"Voir dans l’espace des assemblages de cubes et les dénombrer conduit à déterminer des volumes en centimètres cubes."}
+];
+
 const ICONS={"percent": "<line x1=\"19\" x2=\"5\" y1=\"5\" y2=\"19\" /> <circle cx=\"6.5\" cy=\"6.5\" r=\"2.5\" /> <circle cx=\"17.5\" cy=\"17.5\" r=\"2.5\" />", "dices": "<rect width=\"12\" height=\"12\" x=\"2\" y=\"10\" rx=\"2\" ry=\"2\" /> <path d=\"m17.92 14 3.5-3.5a2.24 2.24 0 0 0 0-3l-5-4.92a2.24 2.24 0 0 0-3 0L10 6\" /> <path d=\"M6 18h.01\" /> <path d=\"M10 14h.01\" /> <path d=\"M15 6h.01\" /> <path d=\"M18 9h.01\" />", "chart-column": "<path d=\"M3 3v16a2 2 0 0 0 2 2h16\" /> <path d=\"M18 17V9\" /> <path d=\"M13 17V5\" /> <path d=\"M8 17v-3\" />", "book-open": "<path d=\"M12 5v16\" /> <path d=\"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z\" />", "calculator": "<rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\" /> <line x1=\"8\" x2=\"16\" y1=\"6\" y2=\"6\" /> <line x1=\"16\" x2=\"16\" y1=\"14\" y2=\"18\" /> <path d=\"M16 10h.01\" /> <path d=\"M12 10h.01\" /> <path d=\"M8 10h.01\" /> <path d=\"M12 14h.01\" /> <path d=\"M8 14h.01\" /> <path d=\"M12 18h.01\" /> <path d=\"M8 18h.01\" />", "puzzle": "<path d=\"M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z\" />", "ruler": "<path d=\"M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z\" /> <path d=\"m14.5 12.5 2-2\" /> <path d=\"m11.5 9.5 2-2\" /> <path d=\"m8.5 6.5 2-2\" /> <path d=\"m17.5 15.5 2-2\" />", "shapes": "<path d=\"M8.3 10a.7.7 0 0 1-.626-1.079L11.4 3a.7.7 0 0 1 1.198-.043L16.3 8.9a.7.7 0 0 1-.572 1.1Z\" /> <rect x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"1\" /> <circle cx=\"17.5\" cy=\"17.5\" r=\"3.5\" />", "variable": "<path d=\"M8 21s-4-3-4-9 4-9 4-9\" /> <path d=\"M16 3s4 3 4 9-4 9-4 9\" /> <line x1=\"15\" x2=\"9\" y1=\"9\" y2=\"15\" /> <line x1=\"9\" x2=\"15\" y1=\"9\" y2=\"15\" />", "code-xml": "<path d=\"m18 16 4-4-4-4\" /> <path d=\"m6 8-4 4 4 4\" /> <path d=\"m14.5 4-5 16\" />", "chevron-left": "<path d=\"m15 18-6-6 6-6\" />", "chevron-right": "<path d=\"m9 18 6-6-6-6\" />", "chevron-down": "<path d=\"m6 9 6 6 6-6\" />", "route": "<path d=\"M9 5h8.5a1 1 0 0 1 0 7h-11a1 1 0 0 0 0 7H15\" /> <circle cx=\"18\" cy=\"19\" r=\"3\" /> <circle cx=\"6\" cy=\"5\" r=\"3\" />", "circle-help": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5\" /> <path d=\"M12 17h.01\" />", "house": "<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\" /> <path d=\"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\" />", "search": "<path d=\"m21 21-4.34-4.34\" /> <circle cx=\"11\" cy=\"11\" r=\"8\" />", "maximize": "<path d=\"M8 3H5a2 2 0 0 0-2 2v3\" /> <path d=\"M21 8V5a2 2 0 0 0-2-2h-3\" /> <path d=\"M3 16v3a2 2 0 0 0 2 2h3\" /> <path d=\"M16 21h3a2 2 0 0 0 2-2v-3\" />", "minimize": "<path d=\"M8 3v3a2 2 0 0 1-2 2H3\" /> <path d=\"M21 8h-3a2 2 0 0 1-2-2V3\" /> <path d=\"M3 16h3a2 2 0 0 1 2 2v3\" /> <path d=\"M16 21v-3a2 2 0 0 1 2-2h3\" />", "undo-2": "<path d=\"M9 14 4 9l5-5\" /> <path d=\"M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11\" />", "x": "<path d=\"M18 6 6 18\" /> <path d=\"m6 6 12 12\" />"};
 const ic=(n,c)=>`<svg class="ic${c?" "+c:""}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]}</svg>`;
 /* Icônes : Lucide (lucide.dev), licence ISC */
@@ -2879,8 +2975,8 @@ const srcName=k=>{const l=SOURCES[k]||k;return "le "+l[0].toLowerCase()+l.slice(
 const norm=s=>String(s).normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
 const domOf=id=>DOMAINS.find(d=>d.id===id);
 const cycOf=i=>i<3?"Cycle 1":i<6?"Cycle 2":"Cycle 3";
-const st={n:null,l:null,c:null,hl:"",from:null,full:false,show:{o:true,a:true,m:true,e:true,v:true}};
-try{const s=JSON.parse(localStorage.getItem("cont-ps6-show")||"null");if(s)Object.assign(st.show,s);st.full=localStorage.getItem("cont-ps6-full")==="1"}catch(e){}
+const st={view:"liste",px:null,n:null,l:null,c:null,hl:"",from:null,full:false,show:{o:true,a:true,m:true,e:true,v:true}};
+try{const v=localStorage.getItem("cont-ps6-view");if(v==="plan")st.view="plan";const s=JSON.parse(localStorage.getItem("cont-ps6-show")||"null");if(s)Object.assign(st.show,s);st.full=localStorage.getItem("cont-ps6-full")==="1"}catch(e){}
 const notion=()=>NOTIONS.find(x=>x.id===st.n);
 const codes=n=>n.f.map(([nm,c])=>({nm,v:[...c].map(Number)}));
 const introAt=v=>v.findIndex(x=>x>=2);
@@ -2965,12 +3061,27 @@ function showTip(el){
  tip.style.top=(r.top-th-10>8?r.top-th-10:r.bottom+10)+"px";
 }
 function showNote(el){
- tip.innerHTML=`<span>${esc(el.dataset.note)}</span>`;tip.classList.add("show");tipFor=el;
+ tip.classList.remove("small");tip.innerHTML=`<span>${esc(el.dataset.note)}</span>`;tip.classList.add("show");tipFor=el;
  const r=el.getBoundingClientRect(),w=Math.min(300,innerWidth-24);tip.style.width=w+"px";
  tip.style.left=Math.min(Math.max(12,r.left+r.width/2-w/2),innerWidth-w-12)+"px";
  const th=tip.offsetHeight;tip.style.top=(r.top-th-8>8?r.top-th-8:r.bottom+8)+"px";
 }
 function hideTip(){tip.classList.remove("show");tipFor=null}
+/* Infobulles maison à la place des infobulles natives : l’attribut title (et le <title> des SVG) devient data-tip au premier survol ou focus */
+function tipTarget(t){
+ for(let el=t;el&&el!==document.body&&el.nodeType===1;el=el.parentNode){
+  if(el.dataset&&el.dataset.tip)return el;
+  if(el.hasAttribute&&el.hasAttribute("title")){const v=el.getAttribute("title");el.removeAttribute("title");if(v){el.dataset.tip=v;if(!el.getAttribute("aria-label")&&!el.textContent.trim())el.setAttribute("aria-label",v);return el}}
+  const st=el.querySelector&&el.querySelector(":scope>title");if(st&&el.closest("svg")&&!el.matches("svg[role=img]")){const v=st.textContent;st.remove();el.dataset.tip=v;return el}
+ }
+ return null;
+}
+function showGTip(el){
+ tip.innerHTML=`<span>${esc(el.dataset.tip)}</span>`;tip.classList.add("show","small");tipFor=el;
+ const r=el.getBoundingClientRect(),w=Math.min(Math.max(80,el.dataset.tip.length*7+24),280,innerWidth-24);tip.style.width=w+"px";
+ tip.style.left=Math.min(Math.max(12,r.left+r.width/2-w/2),innerWidth-w-12)+"px";
+ const th=tip.offsetHeight;tip.style.top=(r.top-th-8>8?r.top-th-8:r.bottom+8)+"px";
+}
 
 const FIGS={phases:{cap:"Modèle de résolution de problèmes en quatre phases : schéma repris du programme du cycle 2 (le même schéma figure au programme du cycle 3).",svg:`<svg viewBox="0 0 520 330" role="img" aria-labelledby="figt"><title id="figt">Modèle en quatre phases : problème verbal, comprendre, situation comprise, modéliser, modèle mathématique, calculer, résultat des calculs, répondre, réponse communiquée, régulation</title>
 <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1f6fc0"/></marker></defs>
@@ -3081,7 +3192,7 @@ function go(o,focus){
  apply(focus);
 }
 function setHash(){
- let h=st.n?`#${st.n}${st.l!=null?"-"+SLUG[st.l]+(st.c!=null?"-c"+st.c:""):""}`:"";
+ let h=st.n?`#${st.n}${st.l!=null?"-"+SLUG[st.l]+(st.c!=null?"-c"+st.c:""):""}`:(st.view==="plan"?"#plan":"");
  if(location.hash!==h)try{history.replaceState(null,"",h||location.pathname+location.search)}catch(e){}
 }
 function fromHash(){
@@ -3105,6 +3216,12 @@ document.addEventListener("click",ev=>{
  const tg=ev.target.closest("#filt .tag");if(tg){go({c:+tg.dataset.c});return}
  const m=ev.target.closest("#map [data-l]");if(m){hideTip();go({l:+m.dataset.l,c:m.dataset.c!=null?+m.dataset.c:null,hl:""},true);return}
  if(ev.target.closest("#astok")){mark("astuce");const a=document.querySelector(".astuce");if(a)a.remove();return}
+ const vt=ev.target.closest(".vtabs [data-view]");if(vt){setView(vt.dataset.view);return}
+ if(ev.target.closest("#pxclose")){st.px=null;renderPX();drawPlan();return}
+ const pxc=ev.target.closest("#psvg .xc,#pxlist [data-x]");if(pxc){st.px=+pxc.dataset.x;renderPX();drawPlan();if(pxc.closest("#pxlist"))$("#pfig").scrollIntoView({behavior:"smooth",block:"nearest"});return}
+ const pst=ev.target.closest("#psvg .stn");if(pst){go({n:pst.dataset.n,l:+pst.dataset.l,c:null,hl:""},true);return}
+ const pln=ev.target.closest("#psvg .ln");if(pln){go({n:pln.dataset.n,l:null,c:null,hl:""});window.scrollTo(0,0);return}
+ const pg=ev.target.closest("[data-pgo]");if(pg){go({n:pg.dataset.pgo,l:pg.dataset.l!=null?+pg.dataset.l:null,c:null,hl:""},pg.dataset.l!=null);if(pg.dataset.l==null)window.scrollTo(0,0);return}
  const gt=ev.target.closest("[data-goto]");if(gt){const e=gt.dataset.e?gt.dataset.e.split(",").map(Number):[];go({n:gt.dataset.goto,l:+gt.dataset.l,c:null,hl:"",from:{n:st.n,l:st.l,to:gt.dataset.goto,t:gt.dataset.t,e}},true);return}
  const bk=ev.target.closest("#rvback");if(bk&&st.from){const f=st.from;go({n:f.n,l:f.l,c:null,hl:""},true);return}
  if(ev.target.closest("#unfilt,#unfilt2")){go({c:null});return}
@@ -3124,8 +3241,9 @@ document.addEventListener("click",ev=>{
  if(ev.target.closest("#copy")){const b=$("#copy");Promise.resolve().then(()=>navigator.clipboard.writeText(copyText())).then(()=>{b.textContent="Copié"},()=>{b.textContent="Copie refusée"}).finally(()=>setTimeout(()=>{b.textContent="Copier le continuum"},1800))}
 });
 document.addEventListener("pointerdown",ev=>{const s=ev.target.closest(".sum");if(s&&ev.pointerType==="touch"&&tipFor!==s){showTip(s);s._skip=true}});
-document.addEventListener("mouseover",ev=>{if(T.on)return;const nt=ev.target.closest(".da,.lp,.dq");if(nt){if(tipFor!==nt)showNote(nt);return}const s=ev.target.closest(".sum");if(s&&tipFor!==s)showTip(s);else if(!s&&tipFor)hideTip()});
-document.addEventListener("focusin",ev=>{if(T.on)return;const nt=ev.target.closest(".da,.lp,.dq");if(nt){showNote(nt);return}const s=ev.target.closest(".sum");if(s)showTip(s);else if(tipFor)hideTip()});
+document.addEventListener("mouseover",ev=>{if(T.on)return;const nt=ev.target.closest(".da,.lp,.dq");if(nt){if(tipFor!==nt)showNote(nt);return}const s=ev.target.closest(".sum");if(s){if(tipFor!==s){tip.classList.remove("small");showTip(s)}return}const g=tipTarget(ev.target);if(g){if(tipFor!==g)showGTip(g);return}if(tipFor)hideTip()});
+document.addEventListener("focusin",ev=>{if(T.on)return;const nt=ev.target.closest(".da,.lp,.dq");if(nt){showNote(nt);return}const s=ev.target.closest(".sum");if(s){tip.classList.remove("small");showTip(s);return}const g=tipTarget(ev.target);if(g){showGTip(g);return}if(tipFor)hideTip()});
+document.addEventListener("pointerdown",ev=>{if(tipFor&&tipFor.dataset&&tipFor.dataset.tip&&!ev.target.closest(".sum"))hideTip()},true);
 addEventListener("scroll",()=>{if(!T.on)hideTip()},true);
 document.addEventListener("keydown",ev=>{
  if(T.on){if(ev.key==="Escape"){endTour();ev.preventDefault()}else if(ev.key==="ArrowRight"&&!ev.target.matches("button")){stepTour(1)}else if(ev.key==="ArrowLeft"&&!ev.target.matches("button")){stepTour(-1)}return}
@@ -3136,7 +3254,7 @@ document.addEventListener("keydown",ev=>{
 });
 $("#q").addEventListener("input",e=>search(e.target.value));
 
-addEventListener("hashchange",()=>{if(location.hash==="#sources"){openSources(0);return}const a=st.n;if(fromHash()){if(a!==st.n)renderNotion();apply()}});
+addEventListener("hashchange",()=>{if(location.hash==="#sources"){openSources(0);return}if(location.hash==="#plan"){if(st.n)goHome();setView("plan");return}const a=st.n;if(fromHash()){if(a!==st.n)renderNotion();apply()}});
 
 /* ---------- fenêtre Sources ---------- */
 function renderSources(){
@@ -3185,9 +3303,87 @@ function openHelp(){helpFrom=document.activeElement;hideTip();$("#help").showMod
 $("#help").addEventListener("close",()=>{if(helpFrom&&helpFrom.focus)helpFrom.focus({preventScroll:true})});
 $("#help").addEventListener("click",e=>{if(e.target===$("#help"))$("#help").close()});
 const T={on:false,i:0,snap:null};
+
+/* ---------- vue « Plan des lignes » (accueil) ---------- */
+const PLAN_LP="Couleurs, abréviations, tracé et correspondances sont rédigés pour ce continuum à partir des codes des entrées : ce ne sont pas des citations.";
+const pmax=n=>Array.from({length:9},(_,i)=>Math.max(0,...n.f.map(f=>+f[1][i])));
+const plFirst=n=>{const m=pmax(n);return m.findIndex(v=>v>=2)};
+const plBadge=id=>{const L=PLAN_LINES[id],n=NOTIONS.find(x=>x.id===id);return `<i class="pbd" style="background:${L.c}">${ic(DOMICON[n.dom])}${esc(L.court)}</i>`};
+function setView(v){st.view=v;try{localStorage.setItem("cont-ps6-view",v)}catch(e){}renderView();setHash()}
+function renderView(){
+ const pl=st.view==="plan";
+ $("#tabList").setAttribute("aria-selected",String(!pl));$("#tabPlan").setAttribute("aria-selected",String(pl));
+ $("#picker").classList.toggle("vplan",pl);$("#planwrap").hidden=!pl;
+ if(pl){$("#plp").innerHTML=lp(PLAN_LP);drawPlan();renderPX();renderPLeg()}
+}
+function drawPlan(){
+ const svg=$("#psvg"),fig=$("#pfig");if(!fig.clientWidth)return;
+ const ids=PLAN_ORDER.filter(id=>NOTIONS.some(n=>n.id===id)),N=ids.length,W=fig.clientWidth,left=58,right=24;
+ const lane=Math.max(36,Math.min(60,(W-left-right)/N)),width=Math.max(W,Math.round(left+right+lane*N));
+ const X=k=>left+lane/2+k*lane,top=74,laneOf=id=>ids.indexOf(id),lw=lane>=46?6:5,gap=lw+3;
+ const lines=ids.map(id=>NOTIONS.find(n=>n.id===id)),M={};lines.forEach(n=>M[n.id]=pmax(n));
+ /* 1. correspondances : centre, positions serrées des lignes reliées, rangée dans l’année */
+ const pills=CORRESP.map((x,k)=>{const ls=x.lines.slice().sort((p,q)=>laneOf(p)-laneOf(q));let cx=ls.reduce((s,id)=>s+laneOf(id),0)/ls.length;
+  const others=ids.filter(id=>!ls.includes(id)&&M[id][x.l]>0).map(id=>X(laneOf(id))),half=(ls.length-1)/2*gap+14;
+  const base=cx;for(const d of [0,.5,-.5,1,-1,1.5,-1.5]){const c=base+d;if(!others.some(ox=>Math.abs(ox-X(c))<half)){cx=c;break}}
+  const xs=ls.map((id,j)=>X(cx)+(j-(ls.length-1)/2)*gap);return{x,k,ls,xs,a:Math.min(...xs)-11,b:Math.max(...xs)+11}});
+ const ns=[];
+ for(let i=0;i<9;i++){const row=pills.filter(p=>p.x.l===i),slots=[];
+  row.forEach(p=>{let j=0;const clash=q=>q.ls.some(id=>p.ls.includes(id))||!(p.b<q.a-6||p.a>q.b+6);while(slots[j]&&slots[j].some(clash))j++;(slots[j]=slots[j]||[]).push(p);p.j=j});
+  ns[i]=Math.max(1,slots.length);row.forEach(p=>{p.dy=(p.j-(ns[i]-1)/2)*30})}
+ const hh=ns.map(n=>66+n*30),yc=[];let acc=top+8;hh.forEach((h,i)=>{yc[i]=acc+h/2;acc+=h});
+ const Y=i=>yc[i],H=acc+30,bandTop=i=>yc[i]-hh[i]/2,bandBot=i=>yc[i]+hh[i]/2;
+ svg.setAttribute("width",width);svg.setAttribute("height",H);svg.setAttribute("viewBox",`0 0 ${width} ${H}`);
+ let s="";
+ [[0,2,"Cycle 1"],[3,5,"Cycle 2"],[6,8,"Cycle 3"]].forEach(([a,b,nm],z)=>{const y0=bandTop(a),y1=bandBot(b);s+=`<rect x="0" y="${y0}" width="${width}" height="${y1-y0}" fill="${z%2?"var(--bg)":"color-mix(in srgb,var(--ink) 4%,transparent)"}"/><text class="halo" x="8" y="${y0+16}" font-size="12" fill="var(--soft)">${nm}</text>`});
+ for(let i=0;i<9;i++)s+=`<text class="halo" x="8" y="${Y(i)+6}" font-size="15" font-weight="700" fill="var(--ink)">${LBIG[i]}</text>`;
+ /* 2. points de passage de chaque ligne */
+ const wp=id=>{const m=M[id],f=m.findIndex(v=>v>0),last=8-[...m].reverse().findIndex(v=>v>0),pts=[];if(f<0)return pts;
+  for(let i=f;i<=last;i++){const ps=pills.filter(p=>p.x.l===i&&p.ls.includes(id)).sort((p,q)=>p.dy-q.dy);
+   if(ps.length)ps.forEach(p=>pts.push({x:p.xs[p.ls.indexOf(id)],y:Y(i)+p.dy,i,st:false}));
+   else pts.push({x:X(laneOf(id)),y:Y(i),i,st:m[i]>0})}
+  return pts};
+ const seg=(p,q)=>{if(Math.abs(p.x-q.x)<.5)return `M${p.x},${p.y} V${q.y}`;const d=Math.min(26,(q.y-p.y)/3),a=p.y+d,b=q.y-d,m=(a+b)/2;return `M${p.x},${p.y} V${a} C${p.x},${m} ${q.x},${m} ${q.x},${b} V${q.y}`};
+ const order=lines.slice().sort((a,b)=>(a.id===st.n)-(b.id===st.n));
+ order.forEach(n=>{const L=PLAN_LINES[n.id],m=M[n.id],pts=wp(n.id),ia=plFirst(n);if(!pts.length)return;
+  let g=`<g class="ln" data-n="${n.id}"><title>${esc(n.nom)}</title>`;
+  for(let k=0;k<pts.length-1;k++){const p=pts[k],q=pts[k+1],a=m[p.i],b=m[q.i],d=seg(p,q);
+   const sty=p.i===q.i?(a>=2?"":` stroke-dasharray="7 6"`):(!a||!b?` stroke-dasharray="2 7" opacity=".45"`:(a>=2&&b>=2?"":` stroke-dasharray="7 6"`));
+   g+=`<path d="${d}" fill="none" stroke="var(--bg)" stroke-width="${lw+5}"/><path d="${d}" fill="none" stroke="${L.c}" stroke-width="${lw}" stroke-linecap="round"${sty}/><path d="${d}" fill="none" stroke="transparent" stroke-width="14"/>`}
+  const e=pts[pts.length-1];g+=`<path d="M${e.x},${e.y} V${e.y+16} M${e.x-9},${e.y+16} h18" stroke="${L.c}" stroke-width="${lw}" stroke-linecap="round"/>`;
+  pts.forEach(p=>{if(!p.st)return;const big=p.i===ia,r=big?8:m[p.i]>=2?5.5:4;
+   g+=`<circle class="stn" data-n="${n.id}" data-l="${p.i}" cx="${p.x}" cy="${p.y}" r="${r}" fill="${big?L.c:"var(--bg)"}" stroke="${big?"var(--bg)":L.c}" stroke-width="3"><title>${esc(n.nom)} · ${esc(LEVELS[p.i])} : ${esc(n.L[p.i].t)}</title></circle>`;
+   if(big)g+=`<circle cx="${p.x}" cy="${p.y}" r="11" fill="none" stroke="${L.c}" stroke-width="2.5" pointer-events="none"/>`});
+  s+=g+"</g>";
+ });
+ /* 3. pastilles des correspondances, par-dessus les lignes */
+ pills.forEach(p=>{const y=Y(p.x.l)+p.dy,on=p.k===st.px,lab=String(p.k+1),w=Math.max(p.b-p.a,lab.length*8+20),a=(p.a+p.b)/2-w/2;
+  s+=`<g class="xc${on?" on":""}" data-x="${p.k}" tabindex="0" role="button" aria-label="Correspondance ${p.k+1} : ${esc(p.x.nm)}, ${esc(LEVELS[p.x.l])}"><title>${p.k+1}. ${esc(p.x.nm)} (${esc(LEVELS[p.x.l])})</title><rect x="${a}" y="${y-11}" width="${w}" height="22" rx="11" fill="${on?"light-dark(#fff6c7,#3a3412)":"var(--bg)"}" stroke="var(--ink)" stroke-width="${on?3.5:2.5}"/><text x="${a+w/2}" y="${y+4.5}" font-size="12" font-weight="700" text-anchor="middle" fill="var(--ink)">${lab}</text></g>`});
+ lines.forEach(n=>{const L=PLAN_LINES[n.id],x=X(laneOf(n.id)),bw=Math.min(lane-4,52);
+  s+=`<g class="ln" data-n="${n.id}"><title>${esc(n.nom)}</title><rect x="${x-bw/2}" y="8" width="${bw}" height="48" rx="7" fill="${L.c}"/><svg x="${x-9}" y="12" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[DOMICON[n.dom]]}</svg><text x="${x}" y="48" font-size="12" font-weight="700" text-anchor="middle" fill="#fff">${esc(L.court)}</text></g>`});
+ svg.innerHTML=s;
+}
+function renderPX(){
+ const x=st.px==null?null:CORRESP[st.px];
+ if(!x)$("#pxp").innerHTML=`<p class="k">Correspondances</p><p>Cliquez sur une pastille numérotée du plan, ou sur une correspondance de la liste sous le plan, pour voir ce qui relie ces notions cette année-là.</p><ul class="pkey"><li><i class="kp"></i>trait plein : objectif d’apprentissage</li><li><i class="kd"></i>pointillés : préparé ou mobilisé</li><li><i class="kb"></i>grosse station : première année d’objectif</li></ul>`;
+ else $("#pxp").innerHTML=`<button type="button" class="pxclose" id="pxclose" aria-label="Fermer la correspondance">${ic("x")}</button>`+`<p class="k">Correspondance ${st.px+1} · ${esc(LEVELS[x.l])}</p><h3>${esc(x.nm)}</h3><p>${esc(x.t)} ${lp(PLAN_LP)}</p><div class="go">${x.lines.map(id=>{const n=NOTIONS.find(m=>m.id===id);return `<button type="button" data-pgo="${id}" data-l="${x.l}">${plBadge(id)}<span>${esc(n.nom)} · ${esc(LBIG[x.l])}</span></button>`}).join("")}</div>`;
+ $("#pxp").classList.toggle("on",!!x);
+ $("#pxlist").innerHTML=`<h3>Les correspondances</h3>`+Array.from({length:9},(_,i)=>{const r=CORRESP.map((z,k)=>z.l===i?`<button class="pxb" type="button" data-x="${k}" aria-pressed="${k===st.px}"><s>${z.lines.map(id=>`<i style="background:${PLAN_LINES[id].c}"></i>`).join("")}</s>${k+1}. ${esc(z.nm)}</button>`:"").join("");return r?`<div class="pxrow"><b>${LBIG[i]}</b><div>${r}</div></div>`:""}).join("");
+ document.querySelectorAll("#psvg .xc").forEach(g=>g.classList.toggle("on",+g.dataset.x===st.px));
+}
+function renderPLeg(){
+ $("#pleg").innerHTML=DOMAINS.map(d=>{const ns=PLAN_ORDER.map(id=>NOTIONS.find(n=>n.id===id)).filter(n=>n&&n.dom===d.id);return ns.length?`<div><h3>${ic(DOMICON[d.id])}${esc(d.nom)}</h3><div class="plegl">${ns.map(n=>`<button class="plb" type="button" data-pgo="${n.id}">${plBadge(n.id)}<span>${esc(n.nom)}</span></button>`).join("")}</div></div>`:""}).join("");
+}
+(()=>{const svg=$("#psvg");
+ svg.addEventListener("mouseover",e=>{const g=e.target.closest(".ln");svg.classList.toggle("dim",!!g);svg.querySelectorAll(".ln").forEach(x=>x.classList.toggle("hl",!!g&&x.dataset.n===g.dataset.n))});
+ svg.addEventListener("mouseleave",()=>svg.classList.remove("dim"));
+ svg.addEventListener("keydown",e=>{const x=e.target.closest(".xc");if(x&&(e.key==="Enter"||e.key===" ")){e.preventDefault();st.px=+x.dataset.x;renderPX();drawPlan();const g=$(`#psvg .xc[data-x="${st.px}"]`);if(g)g.focus()}});
+ new ResizeObserver(()=>{if(st.view==="plan"&&!$("#planwrap").hidden)drawPlan()}).observe($("#pfig"));
+})();
 const STEPS=[
  {sel:"#q",t:"Chercher dans tous les programmes",x:"Tapez un mot, par exemple « dizaine » ou « bande numérique ». Les résultats s’affichent par notion et par année ; un clic ouvre directement le passage, surligné.",set:()=>{tourHome()}},
- {sel:"#doms",t:"Choisir une notion",x:"Les notions sont classées en huit domaines, ceux du programme du cycle 3, chacun avec sa couleur. Survolez un domaine pour voir ses équivalents aux cycles 1 et 2. Les notions en pointillés sont à venir.",set:()=>{tourHome()}},
+ {sel:"#doms",t:"Choisir une notion",x:"Les notions sont classées en huit domaines, ceux du programme du cycle 3, chacun avec sa couleur. Survolez un domaine pour voir ses équivalents aux cycles 1 et 2.",set:()=>{tourHome();setView("liste")}},
+ {sel:"#pfig",t:"Le plan des lignes",x:"L’onglet « Plan des lignes » montre chaque notion comme une ligne de métro, de la PS à la 6e. Trait plein : objectif ; pointillés : préparé ou mobilisé. Un clic sur une ligne ouvre la notion, sur une station l’année ; les pastilles numérotées relient des notions qui se travaillent ensemble.",set:()=>{tourHome();setView("plan")}},
  {sel:"#scroll",t:"Le tableau de la notion",x:"Une ligne par entrée, une colonne par année, de la PS à la 6e. Trait plein : objectif d’apprentissage. Pointillés : préparé ou mobilisé. Gros point : première année. Les traits verticaux marquent les charnières GS→CP et CE2→CM1.",set:()=>{tourNotion(null,null)}},
  {sel:".sum[data-sum='4']",t:"En bref",x:"Survolez le titre d’une année pour lire sa synthèse. Sur tablette, un premier toucher l’affiche, un second ouvre le détail.",set:()=>{tourNotion(null,null);requestAnimationFrame(()=>{const e=document.querySelector(".sum[data-sum='4']");if(e)showTip(e)})},tip:true,right:true},
  {sel:".cell[data-row='6'][data-col='4']",t:"Une case = une entrée, une année",x:"Cliquer sur une case ouvre le détail de cette entrée pour cette année-là : ici « Rang et nombres ordinaux » en CE1. Cliquer sur le nom de l’année ouvre tout le contenu de l’année.",set:()=>{tourNotion(null,null)}},
@@ -3199,12 +3395,12 @@ function tourHome(){if(st.n||st.l!=null){st.n=null;st.l=null;st.c=null;st.hl="";
 function tourNotion(l,c,show){st.full=false;st.show=Object.assign({o:true,a:true,m:true,e:true,v:true},show||{});if(st.n!=="entiers"){st.n="entiers";st.l=null;st.c=null;renderNotion()}st.l=l;st.c=c;st.hl="";document.body.classList.remove("pick-open");apply()}
 function startTour(){
  hideTip();
- T.snap={show:Object.assign({},st.show),n:st.n,l:st.l,c:st.c,hl:st.hl,full:st.full,pick:document.body.classList.contains("pick-open"),q:$("#q").value,y:scrollY,focus:document.activeElement};
+ T.snap={view:st.view,show:Object.assign({},st.show),n:st.n,l:st.l,c:st.c,hl:st.hl,full:st.full,pick:document.body.classList.contains("pick-open"),q:$("#q").value,y:scrollY,focus:document.activeElement};
  T.on=true;T.i=0;$("#tour").hidden=false;document.body.classList.add("touring");showStep();
 }
 function endTour(){
  T.on=false;$("#tour").hidden=true;document.body.classList.remove("touring");hideTip();mark("welcome");
- const s=T.snap;st.full=s.full;st.show=s.show;
+ const s=T.snap;st.full=s.full;st.show=s.show;if(s.view!==st.view)setView(s.view);
  if(s.n){if(st.n!==s.n){st.n=s.n;renderNotion()}st.l=s.l;st.c=s.c;st.hl=s.hl;apply()}else{st.n=null;st.l=null;st.c=null;st.hl="";apply()}
  document.body.classList.toggle("pick-open",s.pick);apply();
  $("#q").value=s.q;search(s.q);
@@ -3243,7 +3439,8 @@ addEventListener("resize",()=>{if(T.on)placeStep()});
 addEventListener("scroll",()=>{if(T.on)placeStep()},true);
 $("#tpop").addEventListener("keydown",e=>{if(e.key!=="Tab")return;const f=[...$("#tpop").querySelectorAll("button:not(:disabled)")];const a=f.indexOf(document.activeElement);if(e.shiftKey&&a<=0){f[f.length-1].focus();e.preventDefault()}else if(!e.shiftKey&&a===f.length-1){f[0].focus();e.preventDefault()}});
 const H0=location.hash;
-renderPicker(null);
+if(H0==="#plan")st.view="plan";
+renderPicker(null);renderView();
 const deep=fromHash();if(deep)renderNotion();
 apply();
 if(H0==="#sources")openSources(0);
