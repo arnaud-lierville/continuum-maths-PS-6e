@@ -24,7 +24,7 @@ const srcName=k=>{const l=SOURCES[k]||k;return "le "+l[0].toLowerCase()+l.slice(
 const norm=s=>String(s).normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
 const domOf=id=>DOMAINS.find(d=>d.id===id);
 const cycOf=i=>i<3?"Cycle 1":i<6?"Cycle 2":"Cycle 3";
-const st={view:"liste",px:null,n:null,l:null,c:null,hl:"",from:null,full:false,show:{o:true,a:true,m:true,e:true,v:true}};
+const st={view:"liste",px:null,origin:null,last:null,n:null,l:null,c:null,hl:"",from:null,full:false,show:{o:true,a:true,m:true,e:true,v:true}};
 try{const v=localStorage.getItem("cont-ps6-view");if(v==="plan")st.view="plan";const s=JSON.parse(localStorage.getItem("cont-ps6-show")||"null");if(s)Object.assign(st.show,s);st.full=localStorage.getItem("cont-ps6-full")==="1"}catch(e){}
 const notion=()=>NOTIONS.find(x=>x.id===st.n);
 const codes=n=>n.f.map(([nm,c])=>({nm,v:[...c].map(Number)}));
@@ -32,10 +32,19 @@ const introAt=v=>v.findIndex(x=>x>=2);
 const hl=(t,q)=>{t=String(t);if(!q)return esc(t);const nt=norm(t),nq=norm(q);let out="",k=0,j;while((j=nt.indexOf(nq,k))>=0){out+=esc(t.slice(k,j))+"<mark>"+esc(t.slice(j,j+nq.length))+"</mark>";k=j+nq.length}return out+esc(t.slice(k))};
 
 /* ---------- étape 1 : menu et recherche ---------- */
+function frise(n){ /* niveau par année : 2 objectif (ou 3 acquis), 1 préparé, 0 absent */
+ const lv=[...Array(9)].map((_,i)=>Math.max(...n.f.map(f=>+f[1][i])));
+ const ob=lv.map((v,i)=>v>=2?LBIG[i]:null).filter(Boolean),pr=lv.map((v,i)=>v===1?LBIG[i]:null).filter(Boolean);
+ return {html:`<span class="frise" aria-hidden="true">${lv.map(v=>`<i class="f${Math.min(v,2)}"></i>`).join("")}</span>`,
+  tip:`En objectif : ${ob.join(", ")||"—"}`+(pr.length?` · préparée : ${pr.join(", ")}`:"")};
+}
 function renderPicker(hits){
- $("#doms").innerHTML=DOMAINS.map(d=>`<div class="dom" style="--dc:${d.c}"><h3><span class="dic">${ic(DOMICON[d.id])}</span><span class="dq" tabindex="0" role="note" data-note="${esc(domNote(d))}">${esc(d.nom)}</span></h3><div class="chips">${
-  NOTIONS.filter(n=>n.dom===d.id).map(n=>{const c=hits?(hits.has(n.id)?" hit":" dim"):"";return `<button class="chip${c}" type="button" data-n="${n.id}" aria-pressed="${n.id===st.n}">${esc(n.nom)}${hits&&hits.has(n.id)?`<small>${hits.get(n.id)}</small>`:""}</button>`}).join("")
- }${PLANNED.filter(p=>p[0]===d.id).map(p=>`<span class="chip soon${hits?" dim":""}" title="Notion à venir">${esc(p[1])}</span>`).join("")}</div></div>`).join("")+(PLANNED.length?`<p class="domleg"><span class="chip">Notion disponible</span><span class="chip soon">Notion à venir</span></p>`:"");
+ const cnt=d=>NOTIONS.filter(n=>n.dom===d.id).length;
+ const doms=[...DOMAINS.filter(d=>cnt(d)>1),...DOMAINS.filter(d=>cnt(d)===1)];
+ $("#doms").innerHTML=doms.map(d=>{const k=cnt(d),sz=k>=6?"xl":k>1?"md k"+k:"sm";return `<div class="dom ${sz}" style="--dc:${d.c};--k:${k}"><h3><span class="dic">${ic(DOMICON[d.id])}</span><span class="dq" tabindex="0" role="note" data-note="${esc(domNote(d))}">${esc(d.nom)}</span></h3><div class="chips">${
+  NOTIONS.filter(n=>n.dom===d.id).map(n=>{const c=hits?(hits.has(n.id)?" hit":" dim"):"",f=frise(n);return `<button class="chip${c}" type="button" data-n="${n.id}" aria-pressed="${n.id===st.n}" title="${esc(f.tip)}"><span class="cn">${esc(n.nom)}${hits&&hits.has(n.id)?`<small>${hits.get(n.id)}</small>`:""}</span>${f.html}</button>`}).join("")
+ }${PLANNED.filter(p=>p[0]===d.id).map(p=>`<span class="chip soon${hits?" dim":""}" title="Notion à venir">${esc(p[1])}</span>`).join("")}</div></div>`}).join("")
+ +`<p class="domleg"><span class="frise"><i class="f2"></i></span> objectif au programme <span class="frise"><i class="f1"></i></span> notion préparée ou mobilisée <span class="frise"><i class="f0"></i></span> absente · neuf points, de la PS à la 6e</p>`;
 }
 function search(q){
  const r=$("#results");q=q.trim();
@@ -66,7 +75,7 @@ function search(q){
 function renderNotion(){
  const n=notion(),d=domOf(n.dom);
  document.documentElement.style.setProperty("--c",`light-dark(${d.c},color-mix(in srgb,${d.c} 70%,#fff))`);
- $("#crumbbar").innerHTML=`<span class="dic">${ic(DOMICON[n.dom])}</span><span>${esc(d.nom)}</span>${ic("chevron-right","sep")}<b>${esc(n.nom)}</b>`;
+ $("#crumbbar").innerHTML=crumbOrigin()+`<span class="dic">${ic(DOMICON[n.dom])}</span><span>${esc(d.nom)}</span>${ic("chevron-right","sep")}<b>${esc(n.nom)}</b>`;
  $(".nname i").innerHTML=ic(DOMICON[n.dom]);
  $("#nname").textContent=n.nom;
  $("#fil").innerHTML=esc(n.fil)+" "+lp("Le fil de la notion est rédigé pour ce continuum : ce n’est pas une citation.");
@@ -231,6 +240,8 @@ function apply(focusDrawer){
  setHash();
 }
 function go(o,focus){
+ NAV.push=("n" in o&&o.n!==st.n)||("l" in o&&(o.l==null)!==(st.l==null));NAV.pl=NAV.push&&!("n" in o&&o.n!==st.n)&&o.l!=null;
+ if("origin" in o)st.origin=o.origin;
  if("n" in o&&o.n!==st.n){st.n=o.n;st.l=null;st.c=null;if(st.n)renderNotion()}
  if("l" in o)st.l=o.l;
  if("c" in o)st.c=o.c;
@@ -240,10 +251,51 @@ function go(o,focus){
  renderPicker(null);if($("#q").value.trim().length>=3)search($("#q").value);
  apply(focus);
 }
+/* Historique : ouvrir une notion, ouvrir ou fermer le panneau ajoutent une étape ; les petits changements la remplacent */
+const NAV={push:false,pl:false,pop:false,popAt:0};
+function navState(){const h=history.state||{};return{n:st.n,l:st.l,c:st.c,view:st.view,px:st.px,origin:st.origin,q:st.n?h.q:$("#q").value,depth:h.depth||0,pl:h.pl||false,y:h.y}}
 function setHash(){
+ if(NAV.pop)return;
  let h=st.n?`#${st.n}${st.l!=null?"-"+SLUG[st.l]+(st.c!=null?"-c"+st.c:""):""}`:(st.view==="plan"?"#plan":"");
- if(location.hash!==h)try{history.replaceState(null,"",h||location.pathname+location.search)}catch(e){}
+ const url=h||location.pathname+location.search;
+ try{
+  if(NAV.push){const cur=Object.assign({},history.state||{},{y:scrollY});if(!st.n||!cur.n)cur.q=$("#q").value;history.replaceState(cur,"",location.href);
+   const s=navState();s.depth=(cur.depth||0)+1;s.pl=NAV.pl;s.y=0;s.q=cur.q;history.pushState(s,"",url)}
+  else{const s=navState();history.replaceState(s,"",url)}
+ }catch(e){}
+ NAV.push=false;NAV.pl=false;
 }
+function crumbOrigin(){
+ const o=st.origin,lab=!o?"Accueil":o.k==="plan"?"Plan des lignes":o.k==="liste"?"Liste des notions":`Recherche « ${o.q} »`;
+ return `<button type="button" class="corig" id="corig">${ic(o&&o.k==="plan"?"route":o&&o.k==="recherche"?"search":"house")}${esc(lab)}</button>${ic("chevron-right","sep")}`;
+}
+function backToOrigin(){
+ const h=history.state||{},d=h.depth||0;
+ if(d>0&&st.origin){history.go(-d);return}
+ const o=st.origin;st.last=st.n;st.origin=null;
+ NAV.push=true;st.n=null;st.l=null;st.c=null;st.hl="";
+ if(o&&(o.k==="plan"||o.k==="liste"))st.view=o.k;
+ $("#q").value=o&&o.k==="recherche"?o.q:"";renderPicker(null);apply();renderView();if($("#q").value)search($("#q").value);else $("#results").innerHTML="";
+ scrollTo(0,0);flashLast();
+}
+function flashLast(){
+ const id=st.last;if(!id)return;
+ if(st.view==="plan"){const svg=$("#psvg");svg.classList.add("dim");svg.querySelectorAll(".ln").forEach(x=>x.classList.toggle("hl",x.dataset.n===id));clearTimeout(flashLast.t);flashLast.t=setTimeout(()=>{svg.classList.remove("dim");svg.querySelectorAll(".ln.hl").forEach(x=>x.classList.remove("hl"))},2600)}
+ const ch=document.querySelector(`#doms .chip[data-n="${id}"]`);document.querySelectorAll("#doms .chip.last").forEach(c=>c.classList.remove("last"));if(ch)ch.classList.add("last");
+}
+addEventListener("popstate",ev=>{
+ const s=ev.state;if(!s)return; /* navigation par une ancre (#plan, #sources, lien) : laissée au gestionnaire hashchange */
+ NAV.pop=true;NAV.popAt=Date.now();NAV.popHash=location.hash;
+ const was=st.n;
+ st.view=s.view||st.view;st.px=s.px==null?null:s.px;st.origin=s.origin||null;st.n=s.n||null;st.l=s.l==null?null:s.l;st.c=s.c==null?null:s.c;
+ st.hl="";st.from=null;
+ if(st.n&&st.n!==was)renderNotion();
+ if(!st.n&&was)st.last=was;
+ document.body.classList.remove("pick-open");
+ if(!st.n){const q=s&&s.q||"";$("#q").value=q;if(q.trim().length>=3)search(q);else{$("#results").innerHTML="";renderPicker(null)}}
+ apply();renderView();NAV.pop=false;
+ requestAnimationFrame(()=>{scrollTo(0,s&&s.y||0);if(!st.n)flashLast()});
+});
 function fromHash(){
  const m=(location.hash||"").slice(1).match(/^([a-z]+)(?:-(ps|ms|gs|cp|ce1|ce2|cm1|cm2|6e)(?:-c(\d+))?)?$/);
  if(m&&NOTIONS.some(n=>n.id===m[1])){st.n=m[1];st.l=m[2]?SLUG.indexOf(m[2]):null;st.c=m[3]!=null&&m[2]?+m[3]:null;return true}
@@ -260,17 +312,17 @@ document.addEventListener("click",ev=>{
  const nt=ev.target.closest(".da,.lp,.dq");if(nt){ev.preventDefault();ev.stopPropagation();if(tipFor===nt)hideTip();else showNote(nt);return}
  const s=ev.target.closest(".sum");
  if(s&&s._skip){s._skip=false;ev.preventDefault();return}
- const ch=ev.target.closest(".chip[data-n]");if(ch){go({n:ch.dataset.n,hl:""});return}
- const r=ev.target.closest(".res button");if(r){const q=$("#q").value.trim();go({n:r.dataset.n,l:r.dataset.l!=null?+r.dataset.l:null,c:r.dataset.c!=null?+r.dataset.c:null,hl:r.dataset.l!=null?q:""},true);return}
+ const ch=ev.target.closest(".chip[data-n]");if(ch){go({n:ch.dataset.n,l:null,c:null,hl:"",origin:{k:"liste"}});window.scrollTo(0,0);return}
+ const r=ev.target.closest(".res button");if(r){const q=$("#q").value.trim();go({origin:{k:"recherche",q},n:r.dataset.n,l:r.dataset.l!=null?+r.dataset.l:null,c:r.dataset.c!=null?+r.dataset.c:null,hl:r.dataset.l!=null?q:""},true);return}
  const tg=ev.target.closest("#filt .tag");if(tg){go({c:+tg.dataset.c});return}
  const m=ev.target.closest("#map [data-l]");if(m){hideTip();go({l:+m.dataset.l,c:m.dataset.c!=null?+m.dataset.c:null,hl:""},true);return}
  if(ev.target.closest("#astok")){mark("astuce");const a=document.querySelector(".astuce");if(a)a.remove();return}
  const vt=ev.target.closest(".vtabs [data-view]");if(vt){setView(vt.dataset.view);return}
  if(ev.target.closest("#pxclose")){st.px=null;renderPX();drawPlan();return}
  const pxc=ev.target.closest("#psvg .xc,#pxlist [data-x]");if(pxc){st.px=+pxc.dataset.x;renderPX();drawPlan();if(pxc.closest("#pxlist"))$("#pfig").scrollIntoView({behavior:"smooth",block:"nearest"});return}
- const pst=ev.target.closest("#psvg .stn");if(pst){go({n:pst.dataset.n,l:+pst.dataset.l,c:null,hl:""},true);return}
- const pln=ev.target.closest("#psvg .ln");if(pln){go({n:pln.dataset.n,l:null,c:null,hl:""});window.scrollTo(0,0);return}
- const pg=ev.target.closest("[data-pgo]");if(pg){go({n:pg.dataset.pgo,l:pg.dataset.l!=null?+pg.dataset.l:null,c:null,hl:""},pg.dataset.l!=null);if(pg.dataset.l==null)window.scrollTo(0,0);return}
+ const pst=ev.target.closest("#psvg .stn");if(pst){go({origin:{k:"plan"},n:pst.dataset.n,l:+pst.dataset.l,c:null,hl:""},true);return}
+ const pln=ev.target.closest("#psvg .ln");if(pln){go({origin:{k:"plan"},n:pln.dataset.n,l:null,c:null,hl:""});window.scrollTo(0,0);return}
+ const pg=ev.target.closest("[data-pgo]");if(pg){go({origin:{k:"plan"},n:pg.dataset.pgo,l:pg.dataset.l!=null?+pg.dataset.l:null,c:null,hl:""},pg.dataset.l!=null);if(pg.dataset.l==null)window.scrollTo(0,0);return}
  const gt=ev.target.closest("[data-goto]");if(gt){const e=gt.dataset.e?gt.dataset.e.split(",").map(Number):[];go({n:gt.dataset.goto,l:+gt.dataset.l,c:null,hl:"",from:{n:st.n,l:st.l,to:gt.dataset.goto,t:gt.dataset.t,e}},true);return}
  const bk=ev.target.closest("#rvback");if(bk&&st.from){const f=st.from;go({n:f.n,l:f.l,c:null,hl:""},true);return}
  if(ev.target.closest("#unfilt,#unfilt2")){go({c:null});return}
@@ -278,9 +330,10 @@ document.addEventListener("click",ev=>{
  if(ev.target.closest("#prev")&&st.l>0){go({l:st.l-1});return}
  if(ev.target.closest("#next")&&st.l<LAST){go({l:st.l+1});return}
  if(ev.target.closest("#full")){st.full=!st.full;try{localStorage.setItem("cont-ps6-full",st.full?"1":"0")}catch(e){}apply();$("#full").focus();return}
- if(ev.target.closest("#close")){const l=st.l;go({l:null,c:null,hl:""});const b=document.querySelector(`#map .lvl[data-col="${l}"]`);if(b)b.focus({preventScroll:true});return}
- if(ev.target.closest("#change")){document.body.classList.toggle("pick-open");apply();if(document.body.classList.contains("pick-open"))$("#q").focus();return}
+ if(ev.target.closest("#close")){const l=st.l;if(history.state&&history.state.pl&&history.state.n===st.n){history.back();setTimeout(()=>{const b=document.querySelector(`#map .lvl[data-col="${l}"]`);if(b)b.focus({preventScroll:true})},60);return}go({l:null,c:null,hl:""});const b=document.querySelector(`#map .lvl[data-col="${l}"]`);if(b)b.focus({preventScroll:true});return}
+ if(ev.target.closest("#change")){document.body.classList.toggle("pick-open");apply();renderView();if(document.body.classList.contains("pick-open"))$("#q").focus();return}
  if(ev.target.closest("#home")){goHome();return}
+ if(ev.target.closest("#corig")){backToOrigin();return}
  if(ev.target.closest("[data-help]")){if($("#sources").open)$("#sources").close();openHelp();return}
  const sb=ev.target.closest("[data-sources]");if(sb){if($("#help").open)$("#help").close();openSources(+sb.dataset.sources||0);return}
  if(ev.target.closest("[data-closesources]")){$("#sources").close();return}
@@ -303,7 +356,7 @@ document.addEventListener("keydown",ev=>{
 });
 $("#q").addEventListener("input",e=>search(e.target.value));
 
-addEventListener("hashchange",()=>{if(location.hash==="#sources"){openSources(0);return}if(location.hash==="#plan"){if(st.n)goHome();setView("plan");return}const a=st.n;if(fromHash()){if(a!==st.n)renderNotion();apply()}});
+addEventListener("hashchange",()=>{if(Date.now()-NAV.popAt<400&&location.hash===NAV.popHash)return;if(location.hash==="#sources"){openSources(0);return}if(location.hash==="#plan"){if(st.n)goHome();setView("plan");return}const a=st.n;if(fromHash()){if(a!==st.n)renderNotion();apply()}});
 
 /* ---------- fenêtre Sources ---------- */
 function renderSources(){
@@ -333,7 +386,7 @@ function renderSources(){
 }
 function openSources(c){
  hideTip();renderSources();const d=$("#sources");if(!d.open)d.showModal();
- try{history.replaceState(null,"","#sources")}catch(e){}
+ try{history.replaceState(history.state,"","#sources")}catch(e){}
  const t=c?document.getElementById("src-c"+c):null;
  document.querySelectorAll("#sources .on").forEach(e=>e.classList.remove("on"));
  if(t){t.classList.add("on");document.querySelector(`#sources .scol[data-c="${c}"]`)?.classList.add("on");t.scrollIntoView({block:"nearest"});t.focus({preventScroll:true})}
@@ -346,7 +399,7 @@ $("#sources").addEventListener("click",e=>{if(e.target===$("#sources"))$("#sourc
 const seen=k=>{try{return localStorage.getItem("cont-ps6-"+k)==="1"}catch(e){return true}};
 const mark=k=>{try{localStorage.setItem("cont-ps6-"+k,"1")}catch(e){}};
 function seenWelcome(){mark("welcome");$("#welcome").hidden=true}
-function goHome(){$("#q").value="";$("#results").innerHTML="";st.n=null;st.l=null;st.c=null;st.hl="";renderPicker(null);apply();window.scrollTo(0,0)}
+function goHome(){if(st.n){st.last=st.n;NAV.push=true}st.origin=null;$("#q").value="";$("#results").innerHTML="";st.n=null;st.l=null;st.c=null;st.hl="";renderPicker(null);apply();renderView();window.scrollTo(0,0);flashLast()}
 let helpFrom=null;
 function openHelp(){helpFrom=document.activeElement;hideTip();$("#help").showModal();$("#help .hhead .close").focus()}
 $("#help").addEventListener("close",()=>{if(helpFrom&&helpFrom.focus)helpFrom.focus({preventScroll:true})});
@@ -362,7 +415,7 @@ function setView(v){st.view=v;try{localStorage.setItem("cont-ps6-view",v)}catch(
 function renderView(){
  const pl=st.view==="plan";
  $("#tabList").setAttribute("aria-selected",String(!pl));$("#tabPlan").setAttribute("aria-selected",String(pl));
- $("#picker").classList.toggle("vplan",pl);$("#planwrap").hidden=!pl;
+ $("#picker").classList.toggle("vplan",pl);$("#planwrap").hidden=!pl;$("#llede").hidden=pl;
  if(pl){$("#plp").innerHTML=lp(PLAN_LP);drawPlan();renderPX();renderPLeg()}
 }
 function drawPlan(){
@@ -395,13 +448,13 @@ function drawPlan(){
  const seg=(p,q)=>{if(Math.abs(p.x-q.x)<.5)return `M${p.x},${p.y} V${q.y}`;const d=Math.min(26,(q.y-p.y)/3),a=p.y+d,b=q.y-d,m=(a+b)/2;return `M${p.x},${p.y} V${a} C${p.x},${m} ${q.x},${m} ${q.x},${b} V${q.y}`};
  const order=lines.slice().sort((a,b)=>(a.id===st.n)-(b.id===st.n));
  order.forEach(n=>{const L=PLAN_LINES[n.id],m=M[n.id],pts=wp(n.id),ia=plFirst(n);if(!pts.length)return;
-  let g=`<g class="ln" data-n="${n.id}"><title>${esc(n.nom)}</title>`;
+  let g=`<g class="ln${n.id===st.n?" cur":""}" data-n="${n.id}"><title>${esc(n.nom)} · ouvrir la notion</title>`;
   for(let k=0;k<pts.length-1;k++){const p=pts[k],q=pts[k+1],a=m[p.i],b=m[q.i],d=seg(p,q);
    const sty=p.i===q.i?(a>=2?"":` stroke-dasharray="7 6"`):(!a||!b?` stroke-dasharray="2 7" opacity=".45"`:(a>=2&&b>=2?"":` stroke-dasharray="7 6"`));
    g+=`<path d="${d}" fill="none" stroke="var(--bg)" stroke-width="${lw+5}"/><path d="${d}" fill="none" stroke="${L.c}" stroke-width="${lw}" stroke-linecap="round"${sty}/><path d="${d}" fill="none" stroke="transparent" stroke-width="14"/>`}
   const e=pts[pts.length-1];g+=`<path d="M${e.x},${e.y} V${e.y+16} M${e.x-9},${e.y+16} h18" stroke="${L.c}" stroke-width="${lw}" stroke-linecap="round"/>`;
   pts.forEach(p=>{if(!p.st)return;const big=p.i===ia,r=big?8:m[p.i]>=2?5.5:4;
-   g+=`<circle class="stn" data-n="${n.id}" data-l="${p.i}" cx="${p.x}" cy="${p.y}" r="${r}" fill="${big?L.c:"var(--bg)"}" stroke="${big?"var(--bg)":L.c}" stroke-width="3"><title>${esc(n.nom)} · ${esc(LEVELS[p.i])} : ${esc(n.L[p.i].t)}</title></circle>`;
+   g+=`<circle class="stn" data-n="${n.id}" data-l="${p.i}" cx="${p.x}" cy="${p.y}" r="${r}" fill="${big?L.c:"var(--bg)"}" stroke="${big?"var(--bg)":L.c}" stroke-width="3"><title>${esc(n.nom)} · ${esc(LEVELS[p.i])} : ${esc(n.L[p.i].t)} · ouvrir l’année</title></circle>`;
    if(big)g+=`<circle cx="${p.x}" cy="${p.y}" r="11" fill="none" stroke="${L.c}" stroke-width="2.5" pointer-events="none"/>`});
   s+=g+"</g>";
  });
@@ -410,7 +463,7 @@ function drawPlan(){
   s+=`<g class="xc${on?" on":""}" data-x="${p.k}" tabindex="0" role="button" aria-label="Correspondance ${p.k+1} : ${esc(p.x.nm)}, ${esc(LEVELS[p.x.l])}"><title>${p.k+1}. ${esc(p.x.nm)} (${esc(LEVELS[p.x.l])})</title><rect x="${a}" y="${y-11}" width="${w}" height="22" rx="11" fill="${on?"light-dark(#fff6c7,#3a3412)":"var(--bg)"}" stroke="var(--ink)" stroke-width="${on?3.5:2.5}"/><text x="${a+w/2}" y="${y+4.5}" font-size="12" font-weight="700" text-anchor="middle" fill="var(--ink)">${lab}</text></g>`});
  lines.forEach(n=>{const L=PLAN_LINES[n.id],x=X(laneOf(n.id)),bw=Math.min(lane-4,52);
   s+=`<g class="ln" data-n="${n.id}"><title>${esc(n.nom)}</title><rect x="${x-bw/2}" y="8" width="${bw}" height="48" rx="7" fill="${L.c}"/><svg x="${x-9}" y="12" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[DOMICON[n.dom]]}</svg><text x="${x}" y="48" font-size="12" font-weight="700" text-anchor="middle" fill="#fff">${esc(L.court)}</text></g>`});
- svg.innerHTML=s;
+ svg.innerHTML=s;svg.classList.toggle("hascur",!!st.n&&document.body.classList.contains("s2"));
 }
 function renderPX(){
  const x=st.px==null?null:CORRESP[st.px];
@@ -491,7 +544,7 @@ const H0=location.hash;
 if(H0==="#plan")st.view="plan";
 renderPicker(null);renderView();
 const deep=fromHash();if(deep)renderNotion();
-apply();
+apply();try{const s=navState();s.depth=0;history.replaceState(s,"",location.href)}catch(e){}
 if(H0==="#sources")openSources(0);
 else if(!seen("welcome")&&!deep)$("#welcome").hidden=false;
 }
